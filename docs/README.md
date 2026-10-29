@@ -120,10 +120,15 @@ UTron garnered major media attention during the golden era of PC gaming:
 
 ### In-Game Beta Screenshots & 3D Models (1999–2003)
 
-| Discs of Tron Net Test (2001) | Light Cycle Wall Collision Crash |
+| Discs of Tron In-Game Net Test (2001) | Light Cycle In-Game Pilot Cockpit HUD (2001) |
 |:---:|:---:|
-| ![DOT Net Test](docs/images/historical/historical_discs_of_tron_nettest.jpg) | ![Light Cycle Crash](docs/images/historical/historical_lightcycle_crash.jpg) |
-| *▲ [1999–2003 Historical Archive] Early closed beta multiplayer test of the elevated pedestal Discs of Tron arena.* | *▲ [1999–2003 Historical Archive] In-engine test of light cycle 90° cornering and wall derez impacts.* |
+| ![DOT Net Test](docs/images/historical/historical_discs_of_tron_nettest.jpg) | ![Light Cycle Cockpit HUD](docs/images/historical/historical_lightcycle_ingame_hud.jpg) |
+| *▲ [1999–2003 Historical Archive] Early closed beta multiplayer test of the elevated pedestal Discs of Tron arena.* | *▲ [1999–2003 Historical Archive] Authentic in-game cockpit & HUD view while piloting the Light Cycle across the arena grid.* |
+
+| Light Cycle UnrealEd 3D Viewport Preview | Light Cycle Combat Pit Arena Map |
+|:---:|:---:|
+| ![Light Cycle UnrealEd Preview](docs/images/historical/historical_lightcycle_ued_preview.jpg) | ![Light Cycle Combat Pit](docs/images/historical/historical_lightcycle_arena_pit.jpg) |
+| *▲ [1999–2003 Historical Archive] UnrealEd 2.0 3D editor viewport preview of the Light Cycle vehicle model on the textured grid.* | *▲ [1999–2003 Historical Archive] In-game arena map screenshot of the dedicated Light Cycle combat pit.* |
 
 | Grid Bug Spider 3D Render | Grid Bug Low-Poly Mesh Wireframe | Grid Bug In-Game Test Arena |
 |:---:|:---:|:---:|
