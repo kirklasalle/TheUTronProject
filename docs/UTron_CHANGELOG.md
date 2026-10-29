@@ -6,6 +6,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [1.1.0-Alpha.1] — 2026-10-29
+
+### Added — Phase 5: Unreal Tournament 2004 (UE2.5) Dual-Track Porting & Jai-Lai Elevation
+- **Master UT2004 Package (`UTron2004.u`):** Successfully authored and compiled 38 UnrealScript classes with **0 Errors and 0 Warnings** targeting Unreal Tournament 2004 (Builds 3369–3374) at `G:\UnrealTournament2004\System`.
+- **Signature Jai-Lai Digital Sport System:**
+  - `UTronJaiLaiCesta.uc`: Curved arm scoop weapon featuring primary velocity sling and secondary magnetic catch/deflection field ($80\%$ damage reduction, up to $3.0\times$ counter-strike escalation).
+  - `UTronJaiLaiBall.uc`: 3D kinetic orb projectile with realistic parabolic reflection, coefficient of restitution ($e = 0.92$), Magnus aerodynamic spin curve, and $+15\%$ kinetic charge increase per ricochet.
+  - `UTronJaiLaiGame.uc`: Dedicated Jai-Lai Arena game type with digital court bounds, round scoring, and announcer sound cues.
+- **Transmedia Motion Picture Vehicle Cross-Pollination (*Tron Re-Digitized*):**
+  - `UTronDigitizedSportsCar.uc`: Performance sports car translated into the Digital Frontier via the handheld portable digitizer, built on `ONSRV` with Karma 4-wheel independent physics, nitro boost, and neon underglow.
+  - `UTronLightCycle.uc`: 90° orthogonal snap steering with dynamic extruded solid light ribbon collision walls (`UTronLightCycleTrailSegment.uc`).
+  - `UTronRecognizer.uc` & `UTronTank.uc`: Heavy military garrison hovercraft and combat tank.
+- **Living Grid Cellular Automata in UE2.5:**
+  - `UTronLifeTile.uc` & `UTronLifeTileClock.uc`: Ported Robin Bussell's Moore 8-neighbor cellular automata matrix with interactive player destabilization and spinout physics.
+- **Social Hubs & I/O Network in UT2004:**
+  - `UTronHubGame.uc`, `UTronIOPort.uc`, `UTronRandomIOPort.uc`, `UTronCustomIOPort.uc`, and `UTronAIMLBridge.uc`.
+- **Dual-Track Source Repository Synchronization:** Mirrored all 38 classes to `TheUTronProject/UTron2004/Classes` and staged release binaries in `TheUTronProject/Release/UT2004/`.
+- **Documentation:** Created comprehensive `docs/UTron2004_Porting_Guide.md`.
+
+---
+
 ## [1.0.0-Beta.5] — 2026-10-29
 
 ### Added — 3D Cyberpunk Three.js Arcade Clones & Jai-Lai Ball Physics

@@ -60,13 +60,22 @@ flowchart TD
 - **Harness Integration:** Added 1-click City Hub palette button and unit test `test_utron_hub_city_generates_social_metropolis_and_io_ports` (132/132 tests passing).
 - **Official Website:** Designed and deployed standalone web portal at `D:\Projects\Websites\TheUTronProject` with interactive I/O terminal simulation and gallery lightbox.
 
-### 🔄 Phase 5: Unreal Tournament 2004 (UE2.5) Porting (Q1–Q2 2027)
-- Dual-track development leveraging the modern global UT2004 resurgence:
-  - Convert `UTron.u` classes to UT2004 native UnrealScript.
-  - Karma vehicle physics for Light Cycles, Recognizers, and Tanks.
-  - Massive Onslaught-scale Game Grid maps with power node networks.
-  - Jai-Lai enhanced ball-physics leveraging Karma sphere colliders.
-  - Cross-pollination of vehicles from the film *Tron Re-Digitized*.
+### 🔄 Phase 5: Unreal Tournament 2004 (UE2.5) Porting (ACTIVE — Oct 2026–Q2 2027)
+- **Dual-Track Engine Strategy:** Running synchronized parallel development between UT99 GOTY and UT2004 (UE2.5 / Builds 3369–3374).
+- **Core Package Compilation (`UTron2004.u`):** Successfully authored and compiled 38 UnrealScript classes with **0 Errors and 0 Warnings** into `G:\UnrealTournament2004\System\UTron2004.u` and staged in `Release/UT2004/`.
+- **Signature Jai-Lai Sport System:**
+  - `UTronJaiLaiCesta.uc`: Curved arm scoop weapon with primary velocity sling and secondary magnetic catch/deflection field.
+  - `UTronJaiLaiBall.uc`: 3D kinetic orb kinematics with $e=0.92$ restitution, Magnus spin vectors, and $+15\%$ kinetic charge escalation per bounce.
+  - `UTronJaiLaiGame.uc`: Dedicated Jai-Lai Arena game type with digital court bounds and scoring.
+- **Motion Picture Vehicle Cross-Pollination (*Tron Re-Digitized*):**
+  - `UTronDigitizedSportsCar.uc`: Exotic performance sports car translated into the Digital Frontier via the portable digitizer, featuring Karma 4-wheel independent physics, nitro boost, and neon underglow.
+  - `UTronLightCycle.uc`: 90° orthogonal snap steering with dynamic extruded solid light ribbon collision walls.
+  - `UTronRecognizer.uc` & `UTronTank.uc`: Heavy military garrison hovercraft and combat tank.
+- **Living Grid Cellular Automata:**
+  - `UTronLifeTile.uc` & `UTronLifeTileClock.uc`: Ported Robin Bussell's Moore 8-neighbor cellular automata matrix to UE2.5 with player destabilization and spinout physics.
+- **Social Hubs & I/O Gateways:**
+  - `UTronHubGame.uc`, `UTronIOPort.uc`, `UTronRandomIOPort.uc`, `UTronCustomIOPort.uc`, and `UTronAIMLBridge.uc`.
+- **Full Porting Guide:** Documented in `docs/UTron2004_Porting_Guide.md`.
 
 ### 📅 Phase 6: Unreal Engine 5.8+ AAA Modernization (Q3 2027–2028)
 - Rebuilding the total conversion in modern Unreal Engine 5.8+:
