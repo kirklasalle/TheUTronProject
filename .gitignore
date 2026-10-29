@@ -1,0 +1,43 @@
+# ============================================================================
+# UTron Project .gitignore
+# ============================================================================
+
+# ── 3GB Historical Archive (DO NOT COMMIT) ──────────────────────────────────
+UTron Archive/
+[Uu]tron [Aa]rchive/
+
+# ── Unreal Engine Temporary / Runtime Files ─────────────────────────────────
+*.log
+*.tmp
+*.bak
+*.dmp
+Running.ini
+Default.ini
+
+# ── Build Artifacts / Installers ───────────────────────────────────────────
+Release/*.umod
+Release/*.zip
+Release/*.exe
+
+# ── Python & Environments ───────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# ── IDE & Operating System ──────────────────────────────────────────────────
+.vs/
+.vscode/
+*.suo
+*.user
+*.sln.docstates
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.lnk
+
+# ── Local Agent Harness / MCP configs ───────────────────────────────────────
+.mcp/
