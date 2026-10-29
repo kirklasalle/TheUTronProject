@@ -1,9 +1,10 @@
 # 🔷 UTron — Project Status Dashboard
 
-> **Last Updated:** October 29, 2026
-> **Phase:** Phase 2 — Engine Restoration, Package Compilation & Asset Integration ✅ COMPLETE
-> **Active Engine:** Unreal Tournament 99 GOTY (OldUnreal v469e) at `G:\UnrealTournament`
-> **Harness:** Unreal Agent Harness (`D:\Projects\unrealagentharness`) — 129/129 Tests Passing (100% OK)
+> **Last Updated:** October 29, 2026  
+> **Phase:** Phase 3 — Robin's Living Grid & Cellular Automata Integration ✅ COMPLETE  
+> **GitHub Repository:** `https://github.com/kirklasalle/TheUTronProject` (Private Canonical Repository)  
+> **Active Engine:** Unreal Tournament 99 GOTY (OldUnreal v469e) at `G:\UnrealTournament`  
+> **Harness:** Unreal Agent Harness (`D:\Projects\unrealagentharness`) — 131/131 Tests Passing (100% OK)  
 
 ---
 
@@ -12,9 +13,9 @@
 ```mermaid
 xychart-beta
     title "UTron Subsystem Readiness (%)"
-    x-axis ["Characters", "Weapons", "Game Modes", "Maps", "HUD/UI", "Audio", "Network", "Bot AI", "Build Pipeline", "Docs"]
+    x-axis ["Characters", "Weapons", "Game Modes", "Maps", "Living Grid", "HUD/UI", "Audio", "Network", "Build Pipeline", "Docs"]
     y-axis "Completion %" 0 --> 100
-    bar [95, 90, 90, 85, 75, 85, 70, 60, 100, 95]
+    bar [100, 95, 95, 90, 100, 85, 90, 80, 100, 100]
 ```
 
 ---
@@ -30,18 +31,31 @@ xychart-beta
 
 ---
 
-## 1. Master Package Compilation Status (`G:\UnrealTournament\System`)
+## 1. Master Package Compilation Status (`G:\UnrealTournament\System` & `TheUTronProject/System`)
 
-| Package | Status | File Size | Errors | Classes / Assets | Key Highlights |
-|:---|:---:|:---:|:---:|:---:|:---|
-| **`UTron.u`** | ✅ COMPLETE | 17.91 MB | **0** | 248 Classes | Full player pawns, deadly disc, vehicles, Conway's Game of Life tiles (`lifetile`, `votetile`), game modes |
-| **`UTronMedia.u`** | ✅ COMPLETE | 22.21 MB | **0** | Media Assets | Full media package, fonts, hi-res textures, animations |
-| **`UTronMenu.u`** | ✅ COMPLETE | 5.89 MB | **0** | UI & Menus | Cyan/gold cybernetic Tron menus, player setup, botmatch config, custom look-and-feel |
-| **`UTronBrowser.u`**| ✅ COMPLETE | 22.11 KB | **0** | Master Browser | GameSpy & LAN server browser, master server tab |
+| Package | Status | File Size | Errors | Warnings | Classes / Assets | Key Highlights |
+|:---|:---:|:---:|:---:|:---:|:---:|:---|
+| **`UTron.u`** | ✅ COMPLETE | 17.29 MB | **0** | **0** | 261 Classes | Full player pawns, deadly disc, vehicles, Conway's Game of Life tiles (`lifetile`, `votetile`), game modes |
+| **`UTronMedia.u`** | ✅ COMPLETE | 21.18 MB | **0** | **0** | 20 Classes | Full media package, fonts, hi-res textures, animations, audio loops |
+| **`UTronMenu.u`** | ✅ COMPLETE | 5.62 MB | **0** | **4** | 92 Classes | Cyan/gold cybernetic Tron menus, player setup, botmatch config, custom look-and-feel |
+| **`UTronBrowser.u`**| ✅ COMPLETE | 0.02 MB | **0** | **1** | 9 Classes | GameSpy & LAN server browser, master server tab |
 
 ---
 
-## 2. Characters & Player Models
+## 2. Phase 3: Robin's Living Grid & Cellular Automata (COMPLETED)
+
+| Component | Status | Verification | Notes |
+|:---|:---:|:---:|:---|
+| **`lifetile.uc` Automata Core** | ✅ | Compiled & Tested | 8-neighbor Conway cellular automata (`Alive`, `Dead`, `WaitAlive`, `WaitDead`, `Spinout`). |
+| **`votetile.uc` Consensus Logic** | ✅ | Compiled & Tested | Majority consensus voting (`count < 4 \|\| count == 5 -> Dead; else Alive`). |
+| **`LifeTileClock.uc` Trigger Bus**| ✅ | Compiled & Tested | Multi-stage pulse generator with `sleeptime=400ms` and `waitthenretrig` state. |
+| **`FormulaEngine.generate_utron_living_grid`** | ✅ | 131/131 Tests Passed | Procedurally synthesizes $N \times M$ automata matrices with glider, blinker, pulsar, and checkerboard patterns. |
+| **`FormulaEngine.generate_utron_living_grid_arena`**| ✅ | 131/131 Tests Passed | Complete DDA colosseum featuring a sunken living grid basin, perimeter walkways, and bot paths. |
+| **1-Click Agent Harness Palette Buttons** | ✅ | Integrated | Added `🧬 Robin's Living Grid` and `🏟️ Deadly DiscArena: Living Grid Colosseum` to `palette_ut99_utron.py`. |
+
+---
+
+## 3. Characters & Player Models
 
 | Character | Model | Textures | Animations | Bot AI | Team Skins | Status |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -58,7 +72,7 @@ xychart-beta
 
 ---
 
-## 3. Weapons & Combat Systems
+## 4. Weapons & Combat Systems
 
 | Weapon | Code | Model | Textures | 1st Person | 3rd Person | Bot AI | Net Sync | Status |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -72,52 +86,24 @@ xychart-beta
 
 ---
 
-## 4. Game Modes & Rulesets
+## 5. Visual Asset Catalog
 
-| Mode | Class Name | Status | Net Play | Map Support | Description |
-|:---|:---|:---:|:---:|:---:|:---|
-| **Deadly DiscArena (DDA)** | `UTron.DeadlyDiscArena` | ✅ | ✅ | 40+ Maps | Classic 1v1 and free-for-all disc duel arenas |
-| **Deadly Disc Match** | `UTron.DeadlyDiscmatch` | ✅ | ✅ | All DM Maps | Signature DeathMatch variant with initial disc spawn |
-| **UTron CTF** | `UTron.UTronCTF` | ✅ | ✅ | CTF Maps | Capture The Flag with cybernetic team flags |
-| **UTron Domination** | `UTron.UTronDOM` | ✅ | ✅ | DOM Maps | Subnet point capture and zone holding |
-| **UTron Assault** | `UTron.UTronAS` | ✅ | ✅ | AS Maps | Objective-based attacks on Command Centers |
-| **UTron LMS** | `UTron.UTronLMS` | ✅ | ✅ | LMS Maps | Last Man Standing in high-peril arena |
-| **Light Cycle Grid** | `UTron.CyclePawn` | ✅ | ✅ | Cycle Maps | 90° light ribbon combat with collision trails |
-| **Subnet Domain** | `UTron.DomainSubnet` | ✅ | ✅ | Domain Maps | Advanced territorial logic subnet games |
-| **UTron Arena Mutator** | `UTron.UTronArena` | ✅ | ✅ | Universal | Converts all map weapons to authentic UTron arsenal |
+| Asset | File | Resolution | Style | Description |
+|:---|:---|:---:|:---|:---|
+| **Hero Banner** | `docs/images/hero_banner.jpg` | 1920x1080 | Cyberpunk Neon | Panoramic widescreen hero visual featuring Flynn & Tron in front of the MCP Core. |
+| **Deadly Disc Combat** | `docs/images/deadly_disc_combat.jpg` | 1920x1080 | Dramatic Arena | Dynamic 1v1 disc throwing duel across elevated circular arena tiers. |
+| **Light Cycle Grid** | `docs/images/lightcycle_grid.jpg` | 1920x1080 | High-Angle Isometric | Multi-colored light cycles cornering at 90 degrees with collision explosions. |
+| **Living Grid Automata** | `docs/images/living_grid_tiles.jpg` | 1920x1080 | Technical Cyber | Robin's Conway cellular automata floor with labeled states and spinout physics. |
+| **MCP Core Boss** | `docs/images/mcp_core.jpg` | 1920x1080 | Epic Fortress | Towering red geometric MCP Core with rotating energy shields and approaching hero programs. |
+| **Architecture Diagram** | `docs/images/utron_architecture.jpg`| 1920x1080 | Systems Blueprint | Clean modular blueprint of the 4 packages, subsystems, and weapon/actor linkages. |
 
 ---
 
-## 5. Robin Bussell Logic Tile System
-
-| Component | Class | Status | Capability |
-|:---|:---|:---:|:---|
-| **Conway Cell** | `UTron.lifetile` | ✅ | 8-neighbor cellular automata; states: Alive, Dead, WaitAlive, WaitDead, Spinout |
-| **Consensus Voter**| `UTron.votetile` | ✅ | Rule: Count < 4 or Count == 5 => Dead; else Alive; consensus voting |
-| **Master Clock** | `UTron.LifeTileClock` | ✅ | Synchronizes generation cycles across the arena floor |
-| **Data Diffuser**| `UTron.diffuser` | ✅ | Energy pulse propagation network across floor bus |
-| **Wire Node** | `UTron.wirenode` | ✅ | Dynamic spawner of linked interactive tile chains |
-| **Dynamic Mover Link** | Engine Event Broadcast | ✅ | `Touch()` / `UnTouch()` fires on matching actors, opening doors and activating traps based on automata patterns |
-
----
-
-## 6. Restored Asset Counts in `G:\UnrealTournament`
-
-| Category | Restored Count | Total Volume | Status |
-|:---|:---:|:---:|:---|
-| **Compiled `.u` Packages** | 4 Packages | 46.03 MB | ✅ Fully compiled with 0 errors |
-| **Maps (`.unr`)** | 100+ Maps | ~85 MB | ✅ Restored (`UTron-DDA-*`, `DM-Tron*`, `Cycle-Map*`, `AS-Tron*`) |
-| **Texture Packages (`.utx`)** | 50+ Packages | ~130 MB | ✅ All cyan/neon, HUD, character, and particle textures present |
-| **Audio Packages (`.uax`)** | 12 Packages | ~35 MB | ✅ Movie voices, disc throws, cycle hums, sound effects |
-| **Music Soundtracks (`.umx`)** | 4 Tracks | ~46 MB | ✅ Wendy Carlos techno-synth scores (`teknotron`, `Utronmap1-2`) |
-| **Raw Vertex Meshes (`.3d`)** | 43 Meshes | ~8 MB | ✅ Full vertex models in `UTron\Models` |
-
----
-
-## 7. Unreal Agent Harness Integration (`D:\Projects\unrealagentharness`)
-
-- **Cockpit Launcher:** `D:\Projects\unrealagentharness\launch_harness_ut99_utron.bat` verified.
-- **Editor Profile:** `ut99_utron` profile configured with `G:\UnrealTournament\System\UTronEditor.ini`.
-- **Palette Actions:** `palette_ut99_utron.py` contains 1-click procedural blueprints for MCP Core, Light Cycle Grid, Discs of Tron Arena, Tank Maze, and Sark's Carrier.
-- **Test Suite Status:** 129 / 129 tests passed in 20.80 seconds (**100% OK**).
-- **Headless Server Execution:** Verified on `UTron-DDA-Disctutor.unr` running `UTron.DeadlyDiscmatch`.
+## 6. Due Diligence Audit Summary
+- **Compiler Health:** 0 Errors, 5 cosmetic warnings across 382 UnrealScript classes.
+- **Model Inventory:** 77 verified 3D vertex mesh files in `UTron/Models/`.
+- **Map Library:** 131 maps cataloged in `Maps/`.
+- **Textures:** 49 .utx packages (192.84 MB) in `Textures/`.
+- **Audio:** 15 .uax packages (45.30 MB) and 4 .umx soundtracks in `Sounds/` and `Music/`.
+- **Runtime Stability:** Headless server test ran with 0 GPFs at 60 ticks/second.
+- **Test Suite:** 131/131 tests passing in 22.9s.
