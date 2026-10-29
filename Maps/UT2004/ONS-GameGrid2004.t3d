@@ -1,0 +1,195 @@
+Begin Map
+Begin Actor Class=Engine.LevelInfo Name=LevelInfo0
+    Location=(X=0.00,Y=0.00,Z=0.00)
+    Title="Game Grid: High-Velocity Sector"
+    Author="Kirk LaSalle & ViRTUAL INTERACTiVE"
+    DefaultGameType="UTron2004.UTronArcadeClassic"
+    IdealPlayerCount="8-16"
+End Actor
+Begin Actor Class=Brush Name=VastGameGrid
+    CsgOper=CSG_Subtract
+    PolyFlags=0
+    Begin Brush Name=VastGameGrid_Brush
+        Begin PolyList
+            Begin Polygon Flags=0
+                Vertex   -4096.0,-4096.0,-750.0
+                Vertex   -4096.0,4096.0,-750.0
+                Vertex   4096.0,4096.0,-750.0
+                Vertex   4096.0,-4096.0,-750.0
+            End Polygon
+            Begin Polygon Flags=0
+                Vertex   -4096.0,-4096.0,750.0
+                Vertex   4096.0,-4096.0,750.0
+                Vertex   4096.0,4096.0,750.0
+                Vertex   -4096.0,4096.0,750.0
+            End Polygon
+            Begin Polygon Flags=0
+                Vertex   -4096.0,-4096.0,-750.0
+                Vertex   4096.0,-4096.0,-750.0
+                Vertex   4096.0,-4096.0,750.0
+                Vertex   -4096.0,-4096.0,750.0
+            End Polygon
+            Begin Polygon Flags=0
+                Vertex   -4096.0,4096.0,-750.0
+                Vertex   -4096.0,4096.0,750.0
+                Vertex   4096.0,4096.0,750.0
+                Vertex   4096.0,4096.0,-750.0
+            End Polygon
+            Begin Polygon Flags=0
+                Vertex   -4096.0,-4096.0,-750.0
+                Vertex   -4096.0,-4096.0,750.0
+                Vertex   -4096.0,4096.0,750.0
+                Vertex   -4096.0,4096.0,-750.0
+            End Polygon
+            Begin Polygon Flags=0
+                Vertex   4096.0,-4096.0,-750.0
+                Vertex   4096.0,4096.0,-750.0
+                Vertex   4096.0,4096.0,750.0
+                Vertex   4096.0,-4096.0,750.0
+            End Polygon
+        End PolyList
+    End Brush
+End Actor
+Begin Actor Class=Engine.Light Name=GridLight_0
+    Location=(X=-2500.00,Y=-2500.00,Z=300.00)
+    LightBrightness=255
+    LightHue=145
+    LightSaturation=25
+    LightRadius=140
+End Actor
+Begin Actor Class=Engine.Light Name=GridLight_1
+    Location=(X=2500.00,Y=-2500.00,Z=300.00)
+    LightBrightness=255
+    LightHue=32
+    LightSaturation=25
+    LightRadius=140
+End Actor
+Begin Actor Class=Engine.Light Name=GridLight_2
+    Location=(X=-2500.00,Y=2500.00,Z=300.00)
+    LightBrightness=255
+    LightHue=32
+    LightSaturation=25
+    LightRadius=140
+End Actor
+Begin Actor Class=Engine.Light Name=GridLight_3
+    Location=(X=2500.00,Y=2500.00,Z=300.00)
+    LightBrightness=255
+    LightHue=145
+    LightSaturation=25
+    LightRadius=140
+End Actor
+Begin Actor Class=Engine.Light Name=GridLight_4
+    Location=(X=0.00,Y=0.00,Z=450.00)
+    LightBrightness=255
+    LightHue=150
+    LightSaturation=25
+    LightRadius=140
+End Actor
+Begin Actor Class=UTron2004.UTronDigitizedSportsCar Name=SportsCar_Cyan
+    Location=(X=-1200.00,Y=-1200.00,Z=-680.00)
+End Actor
+Begin Actor Class=UTron2004.UTronDigitizedSportsCar Name=SportsCar_Gold
+    Location=(X=1200.00,Y=1200.00,Z=-680.00)
+End Actor
+Begin Actor Class=UTron2004.UTronLightCycle Name=LightCycle_0
+    Location=(X=-1200.00,Y=1200.00,Z=-680.00)
+End Actor
+Begin Actor Class=UTron2004.UTronLightCycle Name=LightCycle_1
+    Location=(X=1200.00,Y=-1200.00,Z=-680.00)
+End Actor
+Begin Actor Class=UTron2004.UTronRecognizer Name=Recognizer_0
+    Location=(X=0.00,Y=2400.00,Z=-550.00)
+End Actor
+Begin Actor Class=UTron2004.UTronTank Name=Tank_0
+    Location=(X=0.00,Y=-2400.00,Z=-680.00)
+End Actor
+Begin Actor Class=UTron2004.UTronIOPort Name=CentralIOPort
+    Location=(X=0.00,Y=0.00,Z=-670.00)
+    PortTitle="Central Game Grid Uplink"
+    URL="127.0.0.1:7777"
+End Actor
+Begin Actor Class=Engine.PlayerStart Name=PlayerStart_0
+    Location=(X=-1500.00,Y=-1500.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PlayerStart Name=PlayerStart_1
+    Location=(X=1500.00,Y=1500.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PlayerStart Name=PlayerStart_2
+    Location=(X=-1500.00,Y=1500.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PlayerStart Name=PlayerStart_3
+    Location=(X=1500.00,Y=-1500.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=GridNode_0_0
+    Location=(X=-3000.00,Y=-3000.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=GridNode_0_1
+    Location=(X=-1500.00,Y=-3000.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=GridNode_0_2
+    Location=(X=0.00,Y=-3000.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=GridNode_0_3
+    Location=(X=1500.00,Y=-3000.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=GridNode_0_4
+    Location=(X=3000.00,Y=-3000.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=GridNode_1_0
+    Location=(X=-3000.00,Y=-1500.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=GridNode_1_1
+    Location=(X=-1500.00,Y=-1500.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=GridNode_1_2
+    Location=(X=0.00,Y=-1500.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=GridNode_1_3
+    Location=(X=1500.00,Y=-1500.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=GridNode_1_4
+    Location=(X=3000.00,Y=-1500.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=GridNode_2_0
+    Location=(X=-3000.00,Y=0.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=GridNode_2_1
+    Location=(X=-1500.00,Y=0.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=GridNode_2_3
+    Location=(X=1500.00,Y=0.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=GridNode_2_4
+    Location=(X=3000.00,Y=0.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=GridNode_3_0
+    Location=(X=-3000.00,Y=1500.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=GridNode_3_1
+    Location=(X=-1500.00,Y=1500.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=GridNode_3_2
+    Location=(X=0.00,Y=1500.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=GridNode_3_3
+    Location=(X=1500.00,Y=1500.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=GridNode_3_4
+    Location=(X=3000.00,Y=1500.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=GridNode_4_0
+    Location=(X=-3000.00,Y=3000.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=GridNode_4_1
+    Location=(X=-1500.00,Y=3000.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=GridNode_4_2
+    Location=(X=0.00,Y=3000.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=GridNode_4_3
+    Location=(X=1500.00,Y=3000.00,Z=-680.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=GridNode_4_4
+    Location=(X=3000.00,Y=3000.00,Z=-680.00)
+End Actor
+End Map

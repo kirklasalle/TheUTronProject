@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [1.1.0-Alpha.2] — 2026-10-29
+
+### Added — Transmedia Film Bible, UT2004 Maps & Live AIML Daemon (Options 1, 2, 3)
+- **Option 1: *Tron Re-Digitized* Screenplay & Production Bible (`docs/film/`):**
+  - Completed full 18-minute short film screenplay (`Screenplay_Tron_ReDigitized.md`) in standard industry format, featuring the Portable Digitizer (PD-4), the Apex Digitron sports car, the high-stakes Jai-Lai colosseum match against Sola, and the escape to the Central I/O Spire.
+  - Authored comprehensive `Production_Bible.md` detailing character profiles (Kaien, Sola, Sark-09, Bit), vehicle specifications (`UTronDigitizedSportsCar`), and mapping 30+ visual render assets and motion video clips to specific film scenes.
+- **Option 2: Playable UT2004 Level Architecture (`Maps/UT2004/`):**
+  - `JL-JaiLaiColosseum.t3d`: Dedicated Jai-Lai Arena colosseum with parabolic rear walls, elevated gladiatorial perches, goal scoring rings, living automata floor matrix (`UTronLifeTile`), and `UTronJaiLaiCesta` weapon pickups.
+  - `DOT-DiscsOfTron2004.t3d`: Dual circular combat pedestals, floating deflector plates, and abyss lighting for 1v1 disc combat against Commander Sark.
+  - `ONS-GameGrid2004.t3d`: Colossal $8192 \times 8192$ Game Grid arena for Light Cycles, Digitized Sports Cars, Recognizers, and Tanks.
+  - Automated parametric level synthesizer: `tools/generate_ut2004_maps.py`.
+- **Option 3: Live Python AIML & Neural In-Game Server Daemon (`tools/`):**
+  - `tools/utron_aiml_server.py`: Standalone multi-threaded daemon listening on HTTP port `8088` (REST `/chat` and `/health`) and TCP socket port `8089`.
+  - Context-aware cyber persona routing for `Bit`, `Tron`, `Flynn`, `Sola`, `Commander Sark`, and `MCP`.
+  - Verification test suite: `tools/test_aiml_server.py` — 100% tests passing across HTTP REST and raw TCP socket interfaces.
+
+---
+
 ## [1.1.0-Alpha.1] — 2026-10-29
 
 ### Added — Phase 5: Unreal Tournament 2004 (UE2.5) Dual-Track Porting & Jai-Lai Elevation

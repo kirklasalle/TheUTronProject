@@ -155,3 +155,4 @@ if (Test-Path UTron2004.ucl) { Remove-Item UTron2004.ucl }
 ```
 
 **Verification:** The compiler outputs `Success - 0 error(s), 0 warning(s)` and automatically exports all game types, vehicles, weapons, and mutators to the UT2004 engine registry.
+

@@ -1,0 +1,330 @@
+Begin Map
+Begin Actor Class=Engine.LevelInfo Name=LevelInfo0
+    Location=(X=0.00,Y=0.00,Z=0.00)
+    Title="Sector 7: Jai-Lai Colosseum"
+    Author="Kirk LaSalle & ViRTUAL INTERACTiVE"
+    DefaultGameType="UTron2004.UTronJaiLaiGame"
+    IdealPlayerCount="2-8"
+End Actor
+Begin Actor Class=Brush Name=MainArenaChamber
+    CsgOper=CSG_Subtract
+    PolyFlags=0
+    Begin Brush Name=MainArenaChamber_Brush
+        Begin PolyList
+            Begin Polygon Flags=0
+                Vertex   -1800.0,-1200.0,-500.0
+                Vertex   -1800.0,1200.0,-500.0
+                Vertex   1800.0,1200.0,-500.0
+                Vertex   1800.0,-1200.0,-500.0
+            End Polygon
+            Begin Polygon Flags=0
+                Vertex   -1800.0,-1200.0,500.0
+                Vertex   1800.0,-1200.0,500.0
+                Vertex   1800.0,1200.0,500.0
+                Vertex   -1800.0,1200.0,500.0
+            End Polygon
+            Begin Polygon Flags=0
+                Vertex   -1800.0,-1200.0,-500.0
+                Vertex   1800.0,-1200.0,-500.0
+                Vertex   1800.0,-1200.0,500.0
+                Vertex   -1800.0,-1200.0,500.0
+            End Polygon
+            Begin Polygon Flags=0
+                Vertex   -1800.0,1200.0,-500.0
+                Vertex   -1800.0,1200.0,500.0
+                Vertex   1800.0,1200.0,500.0
+                Vertex   1800.0,1200.0,-500.0
+            End Polygon
+            Begin Polygon Flags=0
+                Vertex   -1800.0,-1200.0,-500.0
+                Vertex   -1800.0,-1200.0,500.0
+                Vertex   -1800.0,1200.0,500.0
+                Vertex   -1800.0,1200.0,-500.0
+            End Polygon
+            Begin Polygon Flags=0
+                Vertex   1800.0,-1200.0,-500.0
+                Vertex   1800.0,1200.0,-500.0
+                Vertex   1800.0,1200.0,500.0
+                Vertex   1800.0,-1200.0,500.0
+            End Polygon
+        End PolyList
+    End Brush
+End Actor
+Begin Actor Class=Engine.Light Name=CyanSpotNorth
+    Location=(X=0.00,Y=900.00,Z=250.00)
+    LightBrightness=255
+    LightHue=145
+    LightSaturation=30
+    LightRadius=90
+End Actor
+Begin Actor Class=Engine.Light Name=CyanSpotSouth
+    Location=(X=0.00,Y=-900.00,Z=250.00)
+    LightBrightness=255
+    LightHue=145
+    LightSaturation=30
+    LightRadius=90
+End Actor
+Begin Actor Class=Engine.Light Name=AmberSpotEast
+    Location=(X=1200.00,Y=0.00,Z=250.00)
+    LightBrightness=255
+    LightHue=32
+    LightSaturation=40
+    LightRadius=90
+End Actor
+Begin Actor Class=Engine.Light Name=AmberSpotWest
+    Location=(X=-1200.00,Y=0.00,Z=250.00)
+    LightBrightness=255
+    LightHue=32
+    LightSaturation=40
+    LightRadius=90
+End Actor
+Begin Actor Class=Engine.Light Name=CentralSupernova
+    Location=(X=0.00,Y=0.00,Z=380.00)
+    LightBrightness=240
+    LightHue=150
+    LightSaturation=20
+    LightRadius=120
+End Actor
+Begin Actor Class=Engine.PlayerStart Name=PlayerStart_East1
+    Location=(X=1000.00,Y=-400.00,Z=-420.00)
+End Actor
+Begin Actor Class=Engine.PlayerStart Name=PlayerStart_East2
+    Location=(X=1000.00,Y=400.00,Z=-420.00)
+End Actor
+Begin Actor Class=Engine.PlayerStart Name=PlayerStart_West1
+    Location=(X=-1000.00,Y=-400.00,Z=-420.00)
+End Actor
+Begin Actor Class=Engine.PlayerStart Name=PlayerStart_West2
+    Location=(X=-1000.00,Y=400.00,Z=-420.00)
+End Actor
+Begin Actor Class=UTron2004.UTronJaiLaiPickup Name=JaiLaiPickup0
+    Location=(X=0.00,Y=-600.00,Z=-430.00)
+End Actor
+Begin Actor Class=UTron2004.UTronJaiLaiPickup Name=JaiLaiPickup1
+    Location=(X=0.00,Y=600.00,Z=-430.00)
+End Actor
+Begin Actor Class=UTron2004.UTronJaiLaiAmmoPickup Name=AmmoPickup0
+    Location=(X=600.00,Y=-800.00,Z=-430.00)
+End Actor
+Begin Actor Class=UTron2004.UTronJaiLaiAmmoPickup Name=AmmoPickup1
+    Location=(X=-600.00,Y=-800.00,Z=-430.00)
+End Actor
+Begin Actor Class=UTron2004.UTronJaiLaiAmmoPickup Name=AmmoPickup2
+    Location=(X=600.00,Y=800.00,Z=-430.00)
+End Actor
+Begin Actor Class=UTron2004.UTronJaiLaiAmmoPickup Name=AmmoPickup3
+    Location=(X=-600.00,Y=800.00,Z=-430.00)
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_0_0
+    Location=(X=-400.00,Y=-400.00,Z=-460.00)
+    InitialState=Alive
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_0_1
+    Location=(X=-240.00,Y=-400.00,Z=-460.00)
+    InitialState=Dead
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_0_2
+    Location=(X=-80.00,Y=-400.00,Z=-460.00)
+    InitialState=Alive
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_0_3
+    Location=(X=80.00,Y=-400.00,Z=-460.00)
+    InitialState=Dead
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_0_4
+    Location=(X=240.00,Y=-400.00,Z=-460.00)
+    InitialState=Alive
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_0_5
+    Location=(X=400.00,Y=-400.00,Z=-460.00)
+    InitialState=Dead
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_1_0
+    Location=(X=-400.00,Y=-240.00,Z=-460.00)
+    InitialState=Dead
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_1_1
+    Location=(X=-240.00,Y=-240.00,Z=-460.00)
+    InitialState=Alive
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_1_2
+    Location=(X=-80.00,Y=-240.00,Z=-460.00)
+    InitialState=Dead
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_1_3
+    Location=(X=80.00,Y=-240.00,Z=-460.00)
+    InitialState=Alive
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_1_4
+    Location=(X=240.00,Y=-240.00,Z=-460.00)
+    InitialState=Dead
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_1_5
+    Location=(X=400.00,Y=-240.00,Z=-460.00)
+    InitialState=Alive
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_2_0
+    Location=(X=-400.00,Y=-80.00,Z=-460.00)
+    InitialState=Alive
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_2_1
+    Location=(X=-240.00,Y=-80.00,Z=-460.00)
+    InitialState=Dead
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_2_2
+    Location=(X=-80.00,Y=-80.00,Z=-460.00)
+    InitialState=Alive
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_2_3
+    Location=(X=80.00,Y=-80.00,Z=-460.00)
+    InitialState=Dead
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_2_4
+    Location=(X=240.00,Y=-80.00,Z=-460.00)
+    InitialState=Alive
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_2_5
+    Location=(X=400.00,Y=-80.00,Z=-460.00)
+    InitialState=Dead
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_3_0
+    Location=(X=-400.00,Y=80.00,Z=-460.00)
+    InitialState=Dead
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_3_1
+    Location=(X=-240.00,Y=80.00,Z=-460.00)
+    InitialState=Alive
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_3_2
+    Location=(X=-80.00,Y=80.00,Z=-460.00)
+    InitialState=Dead
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_3_3
+    Location=(X=80.00,Y=80.00,Z=-460.00)
+    InitialState=Alive
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_3_4
+    Location=(X=240.00,Y=80.00,Z=-460.00)
+    InitialState=Dead
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_3_5
+    Location=(X=400.00,Y=80.00,Z=-460.00)
+    InitialState=Alive
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_4_0
+    Location=(X=-400.00,Y=240.00,Z=-460.00)
+    InitialState=Alive
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_4_1
+    Location=(X=-240.00,Y=240.00,Z=-460.00)
+    InitialState=Dead
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_4_2
+    Location=(X=-80.00,Y=240.00,Z=-460.00)
+    InitialState=Alive
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_4_3
+    Location=(X=80.00,Y=240.00,Z=-460.00)
+    InitialState=Dead
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_4_4
+    Location=(X=240.00,Y=240.00,Z=-460.00)
+    InitialState=Alive
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_4_5
+    Location=(X=400.00,Y=240.00,Z=-460.00)
+    InitialState=Dead
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_5_0
+    Location=(X=-400.00,Y=400.00,Z=-460.00)
+    InitialState=Dead
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_5_1
+    Location=(X=-240.00,Y=400.00,Z=-460.00)
+    InitialState=Alive
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_5_2
+    Location=(X=-80.00,Y=400.00,Z=-460.00)
+    InitialState=Dead
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_5_3
+    Location=(X=80.00,Y=400.00,Z=-460.00)
+    InitialState=Alive
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_5_4
+    Location=(X=240.00,Y=400.00,Z=-460.00)
+    InitialState=Dead
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTile Name=JaiLaiTile_5_5
+    Location=(X=400.00,Y=400.00,Z=-460.00)
+    InitialState=Alive
+    Tag="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=UTron2004.UTronLifeTileClock Name=JaiLaiClock
+    Location=(X=0.00,Y=0.00,Z=-480.00)
+    SleepTime=0.450000
+    GridTargetEvent="JaiLaiLifePulse"
+End Actor
+Begin Actor Class=Engine.PathNode Name=PathNode_0
+    Location=(X=800.00,Y=0.00,Z=-420.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=PathNode_1
+    Location=(X=-800.00,Y=0.00,Z=-420.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=PathNode_2
+    Location=(X=0.00,Y=700.00,Z=-420.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=PathNode_3
+    Location=(X=0.00,Y=-700.00,Z=-420.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=PathNode_4
+    Location=(X=500.00,Y=500.00,Z=-420.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=PathNode_5
+    Location=(X=-500.00,Y=500.00,Z=-420.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=PathNode_6
+    Location=(X=500.00,Y=-500.00,Z=-420.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=PathNode_7
+    Location=(X=-500.00,Y=-500.00,Z=-420.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=PathNode_8
+    Location=(X=0.00,Y=0.00,Z=-420.00)
+End Actor
+End Map

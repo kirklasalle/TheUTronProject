@@ -1,0 +1,92 @@
+Begin Map
+Begin Actor Class=Engine.LevelInfo Name=LevelInfo0
+    Location=(X=0.00,Y=0.00,Z=0.00)
+    Title="Discs of Tron: Sark Colosseum"
+    Author="Kirk LaSalle & ViRTUAL INTERACTiVE"
+    DefaultGameType="UTron2004.UTronDiscArena"
+    IdealPlayerCount="2"
+End Actor
+Begin Actor Class=Brush Name=DiscsAbyssChamber
+    CsgOper=CSG_Subtract
+    PolyFlags=0
+    Begin Brush Name=DiscsAbyssChamber_Brush
+        Begin PolyList
+            Begin Polygon Flags=0
+                Vertex   -1500.0,-1500.0,-800.0
+                Vertex   -1500.0,1500.0,-800.0
+                Vertex   1500.0,1500.0,-800.0
+                Vertex   1500.0,-1500.0,-800.0
+            End Polygon
+            Begin Polygon Flags=0
+                Vertex   -1500.0,-1500.0,800.0
+                Vertex   1500.0,-1500.0,800.0
+                Vertex   1500.0,1500.0,800.0
+                Vertex   -1500.0,1500.0,800.0
+            End Polygon
+            Begin Polygon Flags=0
+                Vertex   -1500.0,-1500.0,-800.0
+                Vertex   1500.0,-1500.0,-800.0
+                Vertex   1500.0,-1500.0,800.0
+                Vertex   -1500.0,-1500.0,800.0
+            End Polygon
+            Begin Polygon Flags=0
+                Vertex   -1500.0,1500.0,-800.0
+                Vertex   -1500.0,1500.0,800.0
+                Vertex   1500.0,1500.0,800.0
+                Vertex   1500.0,1500.0,-800.0
+            End Polygon
+            Begin Polygon Flags=0
+                Vertex   -1500.0,-1500.0,-800.0
+                Vertex   -1500.0,-1500.0,800.0
+                Vertex   -1500.0,1500.0,800.0
+                Vertex   -1500.0,1500.0,-800.0
+            End Polygon
+            Begin Polygon Flags=0
+                Vertex   1500.0,-1500.0,-800.0
+                Vertex   1500.0,1500.0,-800.0
+                Vertex   1500.0,1500.0,800.0
+                Vertex   1500.0,-1500.0,800.0
+            End Polygon
+        End PolyList
+    End Brush
+End Actor
+Begin Actor Class=Engine.PlayerStart Name=PlayerPedestal
+    Location=(X=-600.00,Y=0.00,Z=100.00)
+End Actor
+Begin Actor Class=Engine.PlayerStart Name=SarkPedestal
+    Location=(X=600.00,Y=0.00,Z=100.00)
+End Actor
+Begin Actor Class=UTron2004.UTronIdentityDiscPickup Name=DiscPickup0
+    Location=(X=-500.00,Y=0.00,Z=110.00)
+End Actor
+Begin Actor Class=UTron2004.UTronIdentityDiscPickup Name=DiscPickup1
+    Location=(X=500.00,Y=0.00,Z=110.00)
+End Actor
+Begin Actor Class=Engine.Light Name=AbyssGlowCyan
+    Location=(X=-600.00,Y=0.00,Z=250.00)
+    LightBrightness=255
+    LightHue=145
+    LightSaturation=20
+    LightRadius=80
+End Actor
+Begin Actor Class=Engine.Light Name=AbyssGlowRed
+    Location=(X=600.00,Y=0.00,Z=250.00)
+    LightBrightness=255
+    LightHue=0
+    LightSaturation=20
+    LightRadius=80
+End Actor
+Begin Actor Class=Engine.Light Name=ChasmBottomGlow
+    Location=(X=0.00,Y=0.00,Z=-600.00)
+    LightBrightness=200
+    LightHue=200
+    LightSaturation=40
+    LightRadius=140
+End Actor
+Begin Actor Class=Engine.PathNode Name=PathNode_Player
+    Location=(X=-600.00,Y=0.00,Z=120.00)
+End Actor
+Begin Actor Class=Engine.PathNode Name=PathNode_Sark
+    Location=(X=600.00,Y=0.00,Z=120.00)
+End Actor
+End Map
