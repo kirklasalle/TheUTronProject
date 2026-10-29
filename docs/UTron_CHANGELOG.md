@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [1.0.0-Beta.5] — 2026-10-29
+
+### Added — 3D Cyberpunk Three.js Arcade Clones & Jai-Lai Ball Physics
+- **Deadly Discs 3D Arcade Clone (`arcade.html`):** Faithful recreation of Bally Midway's 1983 *Discs of Tron* arcade classic. Dual elevated circular combat pedestals, floating reflective deflectors, 3D torus disc ricochet mechanics, deflector shield dome, and Sark AI opponent.
+- **Light Cycle 90° Arena 3D Clone (`arcade.html`):** Authentic 1982 arcade Light Cycle simulation with instant 90-degree cornering, solid glowing vertical light ribbon trails, 3D player and opponent vehicle meshes, and boundary collision derez.
+- **Jai-Lai 3D Energy Court with Authentic Ball Physics (`arcade.html`):** Re-engineered Deadly Discs colosseum into high-velocity Jai-Lai digital court. Equipped with 3D **Jai-Lai Cesta** arm launcher, realistic 3D projectile kinematics ($\vec{v} + \vec{g}\Delta t$), coefficient of restitution ($e = 0.92$), Magnus spin curve, parabolic rear-wall banking, and spacebar rebound catch mechanism.
+- **3D Interactive Model Showcase (`arcade.html`):** Real-time Three.js viewer with 360° orbit/pan/zoom for Deadly Disc, Light Cycle, and MCP Core models, complete with wireframe toggles and 4 glowing palette presets.
+- **Glassmorphic Cyberpunk HUD & Web Audio Synth:** Glassmorphic translucent HUD with cyan/gold telemetry, real-time capacitor gauges, and retro 80s arcade chiptune sound synthesis via the Web Audio API.
+
+### Changed — Website UI Refinement & Offline Catalog Resilience
+- **Hero Frame De-cluttering:** Removed redundant middle `<h1>UTRON TOTAL CONVERSION</h1>` text on `index.html` per user feedback. Streamlined hero layout to showcase the authentic FIGlet Tron ASCII banner, subtext, and hero concept illustration cleanly.
+- **123-Image Archival Media Gallery Offline Fix:** Packaged all 123 cataloged historical assets into `scripts/archive_catalog_data.js` (`window.ARCHIVE_GALLERY_CATALOG`). Bypasses browser `file://` protocol CORS limitations, ensuring the full gallery, filters, search, and lightbox modal load instantaneously in offline environments without a local HTTP server.
+
+---
+
 ## [1.0.0-Beta.4] — 2026-10-29
 
 ### Added — Phase 4: Social Hubs, I/O Gateways & AIML Bot Bridge
