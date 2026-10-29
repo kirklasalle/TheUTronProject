@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [1.1.0-Alpha.3] — 2026-10-29
+
+### Added — Phase 6 Modernization Architecture Blueprint & UT2004 Launchers
+- **Phase 6: Unreal Engine 5.8+ AAA Modernization Blueprint (`docs/UTron_UE5_Modernization_Architecture.md`):**
+  - Master architectural specification for recreating UTron with Nanite micro-polygon architecture, Lumen dynamic global illumination, and Substrate multi-layer shaders.
+  - Chaos Physics simulation specifications for the Apex Digitron Sports Car (`BP_ApexDigitron`), 90° Light Cycle ribbon extruders, and Chaos geometry derez voxel fracturing.
+  - Next-gen Niagara VFX and continuous collision detection (CCD) for elevated Jai-Lai ball kinematics.
+  - Autonomous neural NPC agents with local ONNX / Gemini Live integration for procedural emergent storylines.
+- **UT2004 1-Click Game Launchers (`Release/UT2004/` and `G:\UnrealTournament2004`):**
+  - `Launch_UTron2004_JaiLai.bat`: Instantly boots into the high-velocity Jai-Lai arena with the Cesta arm launcher and ball physics.
+  - `Launch_UTron2004_DiscsOfTron.bat`: Instantly boots into the Discs of Tron platform colosseum.
+  - `Launch_UTron2004_HubCity.bat`: Boots into the non-lethal persistent social hub metropolis.
+  - `Launch_UTron2004_Vehicles.bat`: Launches the Onslaught grid with drivable Digitized Sports Cars, 90° Light Cycles, Tanks, and Recognizers.
+- **Website Live AI Integration (`TheUTronProject`):**
+  - Connected the in-browser I/O CRT Terminal to the live `utron_aiml_server.py` daemon (`127.0.0.1:8088/chat`) with quick persona query shortcuts for `[ASK BIT]`, `[ASK TRON]`, `[ASK SOLA]`, `[ASK FLYNN]`, `[CHALLENGE SARK]`, and `[STATUS]`.
+  - Added Phase 5 UT2004 showcase cards and transmedia film callout box on `index.html`.
+
+---
+
 ## [1.1.0-Alpha.2] — 2026-10-29
 
 ### Added — Transmedia Film Bible, UT2004 Maps & Live AIML Daemon (Options 1, 2, 3)
