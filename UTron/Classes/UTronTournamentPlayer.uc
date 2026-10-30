@@ -679,7 +679,37 @@ state Dying
 {
 ignores SeePlayer, HearNoise, KilledBy, Bump, HitWall, HeadZoneChange, FootZoneChange, ZoneChange, SwitchWeapon, Falling, PainTimer;
 
+    function ServerReStartPlayer()
+    {
+        if ( Level.NetMode == NM_Client )
+            return;
+        if ( Level.Game.RestartPlayer(self) )
+        {
+            bHidden = false;
+            SetPhysics(PHYS_Falling);
+            Level.Game.StartPlayer(self);
+            if ( Mesh != None )
+                PlayWaiting();
+            ClientReStart();
+        }
+    }
 
+    exec function Fire( optional float F )
+    {
+        ServerReStartPlayer();
+    }
+
+    exec function AltFire( optional float F )
+    {
+        ServerReStartPlayer();
+    }
+
+    function BeginState()
+    {
+        Super.BeginState();
+        Deadwaittime = Level.TimeSeconds;
+        SetTimer(1.5, false);
+    }
 
     function endstate()
     {
@@ -687,17 +717,9 @@ ignores SeePlayer, HearNoise, KilledBy, Bump, HitWall, HeadZoneChange, FootZoneC
        super.EndState();
     }
 
-
     function timer()
     {
-      log(" *pawn* timer called in 'dying' state time=" $level.timeseconds);
-      super.timer();
-      settimer(1,true);
-      if(level.TimeSeconds - deadwaittime > 20 )
-        {
-         settimer(0,false);
-         fire();
-        }
+       Fire();
     }
 }
              /*

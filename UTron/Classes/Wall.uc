@@ -187,42 +187,40 @@ function SizeWall(int i) {
 
 function float sizewall(vector from ,vector to)
 {
- local float newZ, distance,x,y;
+ local float distance;
  local vector newloc;
- //log(" Sizing, from, to = "@from@to);
- distance = VSize((from * vect(1,1,0)) - (to* vect(1,1,0)));
- if(distance < 32) distance =32;
- wlen=32;
- Mesh=Mesh'panel2x4';
 
- if(distance > 65)
-   {
-     wlen = 64;
-     mesh=mesh'panel4x4';
-   }
- if( distance > 129 )
-   {
+ distance = VSize((from * vect(1,1,0)) - (to* vect(1,1,0)));
+ if(distance < 32) distance = 32;
+
+ wlen = 64;
+ Mesh = Mesh'panel2x4';
+
+ if(distance > 384)
+ {
+     wlen = 512;
+     Mesh = Mesh'panel12x4';
+ }
+ else if(distance > 192)
+ {
+     wlen = 256;
+     Mesh = Mesh'panel8x4';
+ }
+ else if(distance > 96)
+ {
      wlen = 128;
-     mesh=mesh'panel8x4';
-   }
- if( distance >  257)
-   {
-     wlen=192;
-     mesh=mesh'panel12x4';
-   }
- //log(" Sizing wall, distance ="$distance);
- DrawScale = distance/wlen;
- //drawscale=drawscale * 1.05;
- //log("drawscale = "$drawscale);
- newz=drawscale*64 ; // wall mesh is 64 uu high
- newz=(newz/2)-64 ; // we want 64 uu of the wall to poke up above the ground
- //log("newz = "$newz);
- newloc=to - vector(rotation)*drawscale*(wlen/2) ;
- newloc.Z=(to.Z-newz)- 42 ; //current bike model has orign about 42 UU above ground and to is set from bike models location
- //log("newloc="$newloc);
- setlocation(newloc);
- return( distance);
- log(self$"collison properties: radius"@collisionradius@" height"@collisionHeight);
+     Mesh = Mesh'panel4x4';
+ }
+
+ DrawScale = distance / wlen;
+
+ // Origin of 3D wall mesh is at bottom-center (Z = 0)
+ // Bike model origin is ~42 uu above ground floor
+ newloc = to - vector(rotation) * (distance / 2.0);
+ newloc.Z = to.Z - 42.0;
+
+ SetLocation(newloc);
+ return distance;
 }
 
 //-------------------------------------------------------------------------
@@ -251,14 +249,17 @@ defaultproperties
       Creator=None
       endpoint=(X=0.000000,Y=0.000000,Z=0.000000)
       bFading=False
-      wlen=0.000000
+      wlen=64.000000
       TeamWallSkins(0)=Texture'UTron.Skins.WallBlueTexture'
       TeamWallSkins(1)=Texture'UTron.Skins.WallRedTexture'
       DrawType=DT_Mesh
-      Mesh=LodMesh'UTron.panel2x4'
-      ScaleGlow=0.950000
+      Mesh=Mesh'UTron.panel2x4'
+      Skin=Texture'UTron.Skins.WallBlueTexture'
+      MultiSkins(0)=Texture'UTron.Skins.WallBlueTexture'
+      ScaleGlow=1.000000
+      AmbientGlow=255
       bUnlit=True
-      CollisionRadius=400.000000
+      CollisionRadius=35.000000
       CollisionHeight=36.000000
       bCollideActors=True
       bBlockActors=True

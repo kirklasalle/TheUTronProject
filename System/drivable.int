@@ -1,0 +1,6 @@
+[public]
+Object=(Name=drivable.MaleOneDriver,Class=Class,MetaClass=UnrealShare.UnrealiPlayer)
+Object=(Name=drivable.MaleOneDriverBot,Class=Class,MetaClass=UnrealShare.Bots,Description="Male Driver")
+
+[MaleOneDriverBot]
+MenuName="Male 1 Driver"

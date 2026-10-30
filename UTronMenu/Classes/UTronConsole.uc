@@ -74,6 +74,13 @@ event bool KeyEvent( EInputKey Key, EInputAction Action, FLOAT Delta )
 			ManagerMenu = ManagerWindowStub(Root.CreateWindow(class<UWindowWindow>(DynamicLoadObject(ManagerWindowClass, Class'Class')), 100, 100, 200, 200, Root, True));
 			return true;
 		}
+
+		bLocked = False;
+		bQuickKeyEnable = False;
+		LaunchUWindow();
+		if (UTronRootWindow(Root) != None && UTronRootWindow(Root).MenuBar != None)
+			UTronRootWindow(Root).MenuBar.ShowWindow();
+		return true;
 	}
 	return Super.KeyEvent(Key, Action, Delta );
 }

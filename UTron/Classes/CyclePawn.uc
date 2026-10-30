@@ -706,7 +706,11 @@ function DropWall(vector to)
         LastWall=spawn(class'UTron.Wall',,,to);
         bNewwall=false;
         LastWall.Creator=self;
-        LastWall.Multiskins[1]=WallTexture;
+        if (PlayerReplicationInfo != None && PlayerReplicationInfo.Team == 1)
+            LastWall.Skin = Texture'UTron.Skins.WallRedTexture';
+        else
+            LastWall.Skin = Texture'UTron.Skins.WallBlueTexture';
+        LastWall.MultiSkins[0] = LastWall.Skin;
         LastWall.SetTimer(trailtime,false);
       }
 
@@ -1133,7 +1137,7 @@ defaultproperties
       LastWallSpot=(X=0.000000,Y=0.000000,Z=0.000000)
       LastWallSize=0.000000
       bDontDropWallThisTick=False
-      WallTexture=None
+      WallTexture=Texture'UTron.Skins.WallBlueTexture'
       TeamCycleSkins(0)=None
       TeamCycleSkins(1)=None
       TeamCycleSkins(2)=None

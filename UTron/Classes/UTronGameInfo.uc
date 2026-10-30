@@ -1,16 +1,89 @@
 // ====================================================================
 //  Class:  UTron.UTronGameInfo
-//  Parent: Botpack.TournamentGameInfo
+//  Parent: Botpack.DeathMatchPlus
 //
-//  This is a filler file to create a game caagory
+//          -=ViRTUAL INTERACTiVE=-
+//  Canonical UTron Deadly Disc Combat Game Mode
 // ====================================================================
 
-class UTronGameInfo extends TournamentGameInfo;
+class UTronGameInfo extends DeathMatchPlus
+    config(UTronProject);
 
+#exec OBJ LOAD FILE=..\Sounds\UTronAIvoice.uax PACKAGE=UTronAIvoice
+#exec OBJ LOAD FILE=..\Sounds\UTronvoice.uax PACKAGE=UTronVoice
+#exec OBJ LOAD FILE=..\Sounds\UTronMedia1.uax PACKAGE=UTronMedia
 
+function AddDefaultInventory(pawn PlayerPawn)
+{
+    local Weapon NewWeapon;
+    local Inventory Inv, NextInv;
 
+    if (PlayerPawn.IsA('Spectator') || (bRequireReady && (CountDown > 0)))
+        return;
+
+    // Remove default standard UT weapons if present
+    for (Inv = PlayerPawn.Inventory; Inv != None; Inv = NextInv)
+    {
+        NextInv = Inv.Inventory;
+        if (Inv.IsA('ImpactHammer') || Inv.IsA('Enforcer') || Inv.IsA('Translocator'))
+        {
+            PlayerPawn.DeleteInventory(Inv);
+            Inv.Destroy();
+        }
+    }
+
+    // Give signature Deadly Disc
+    GiveWeapon(PlayerPawn, "UTron.DeadlyDisc");
+
+    // Ensure Deadly Disc is set as current active weapon
+    NewWeapon = Weapon(PlayerPawn.FindInventoryType(class'UTron.DeadlyDisc'));
+    if (NewWeapon != None)
+    {
+        PlayerPawn.Weapon = NewWeapon;
+        PlayerPawn.PendingWeapon = None;
+        NewWeapon.Instigator = PlayerPawn;
+        NewWeapon.BringUp();
+        if (PlayerPawn.IsA('PlayerPawn'))
+            PlayerPawn(PlayerPawn).ChangedWeapon();
+    }
+}
+
+event PreBeginPlay()
+{
+    Super.PreBeginPlay();
+    Spawn(class'BloodNotify');
+    Spawn(class'UTron.caLitPlayers');
+    Spawn(class'UTron.RadarHUDMutator');
+}
+
+function bool RestartPlayer(pawn aPlayer)
+{
+    local bool bSuccess;
+    bSuccess = Super.RestartPlayer(aPlayer);
+    if (bSuccess && aPlayer != None)
+    {
+        aPlayer.Health = aPlayer.Default.Health;
+        aPlayer.bHidden = False;
+        AddDefaultInventory(aPlayer);
+    }
+    return bSuccess;
+}
 
 defaultproperties
 {
-
+    DefaultWeapon=Class'UTron.DeadlyDisc'
+    HUDType=Class'UTron.UTronHUD'
+    ScoreBoardType=Class'UTron.UTronTournamentScoreBoard'
+    MapListType=Class'UTron.DDAMaplist'
+    MapPrefix="DDA"
+    BeaconName="DDA"
+    GameName="Deadly Disc Combat"
+    bAlwaysForceRespawn=True
+    bPauseable=False
+    bDeathMatch=True
+    bNoMonsters=True
+    FragLimit=25
+    TimeLimit=15
+    TourneyMessage="Greetings Program!"
+    StartUpMessage="Welcome to the Grid. May the User protect you."
 }
