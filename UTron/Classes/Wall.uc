@@ -45,6 +45,14 @@ class Wall extends Actor;
 #exec MESHMAP SCALE MESHMAP=panel12x4 X=1.0 Y=1.0 Z=1.0
 #exec MESHMAP SETTEXTURE MESHMAP=panel12x4 NUM=0 TEXTURE=WallBlueTexture
 
+#exec MESH IMPORT MESH=panel_lead ANIVFILE=MODELS\panel_lead_a.3d DATAFILE=MODELS\panel_lead_d.3d X=0 Y=0 Z=0
+#exec MESH ORIGIN MESH=panel_lead X=0 Y=0 Z=0
+#exec MESH SEQUENCE MESH=panel_lead SEQ=All STARTFRAME=0 NUMFRAMES=16
+#exec MESH SEQUENCE MESH=panel_lead SEQ=Grow STARTFRAME=0 NUMFRAMES=16
+#exec MESHMAP NEW MESHMAP=panel_lead MESH=panel_lead
+#exec MESHMAP SCALE MESHMAP=panel_lead X=1.0 Y=1.0 Z=1.0
+#exec MESHMAP SETTEXTURE MESHMAP=panel_lead NUM=0 TEXTURE=WallBlueTexture
+
 var float mintrail;
 var Actor Creator;
 var bool bFading;
@@ -108,6 +116,34 @@ State FadingOut {
 	}
 }
 
+function float SizeLeadWall(vector from, vector to)
+{
+	local float distance;
+	local vector newloc;
+	local rotator newrot;
+
+	distance = VSize((to - from) * vect(1,1,0));
+	if (distance < 4.0)
+		distance = 4.0;
+
+	Mesh = Mesh'panel_lead';
+	DrawScale = 1.0;
+	AnimSequence = 'Grow';
+	AnimFrame = FClamp(distance / 128.0, 0.0, 1.0);
+
+	newrot = rotator(to - from);
+	newrot.Pitch = 0;
+	newrot.Roll = 0;
+	SetRotation(newrot);
+
+	newloc = from;
+	newloc.Z = to.Z - 32.0;
+
+	SetLocation(newloc);
+	SetCollisionSize(distance * 0.5 + 4.0, 18.0);
+	return distance;
+}
+
 function float SizeWall(vector from, vector to)
 {
 	local float distance;
@@ -118,23 +154,9 @@ function float SizeWall(vector from, vector to)
 	if (distance < 8.0)
 		distance = 8.0;
 
-	if (distance > 96.0)
-	{
-		wlen = 128.0;
-		Mesh = Mesh'panel4x4';
-	}
-	else if (distance > 48.0)
-	{
-		wlen = 64.0;
-		Mesh = Mesh'panel2x4';
-	}
-	else
-	{
-		wlen = 32.0;
-		Mesh = Mesh'panel20';
-	}
-
-	DrawScale = distance / wlen;
+	Mesh = Mesh'panel4x4';
+	wlen = 128.0;
+	DrawScale = 1.0;
 
 	newrot = rotator(to - from);
 	newrot.Pitch = 0;
@@ -145,7 +167,7 @@ function float SizeWall(vector from, vector to)
 	newloc.Z = to.Z - 32.0;
 
 	SetLocation(newloc);
-	SetCollisionSize(distance * 0.5 + 6.0, 32.0);
+	SetCollisionSize(distance * 0.5 + 4.0, 18.0);
 
 	return distance;
 }
@@ -196,7 +218,7 @@ defaultproperties
       AmbientGlow=255
       bUnlit=True
       CollisionRadius=64.000000
-      CollisionHeight=32.000000
+      CollisionHeight=18.000000
       bCollideActors=True
       bBlockActors=True
       bProjTarget=True

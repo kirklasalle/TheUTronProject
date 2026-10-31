@@ -43,6 +43,15 @@ var string OriginalPlayerClass;
 var byte OriginalPlayerTeam;		// the last wall the player dropped
 var vector LastWallSpot;	// location of the last wall
 var float LastWallSize;		// collision radius of the last wall
+var float BaseArenaSpeed;
+var bool bTurboBoost;
+var float TurboTimer;
+var bool bAirBrake;
+var bool bDroppingTrail;
+var float LastForwardTapTime;
+var float LastBackTapTime;
+var float OldForwardInput;
+var bool bCycleDismounted;
 var bool bDontDropWallThisTick;
 var texture WallTexture, TeamCycleSkins[4], Skins[4];
 var float trailtime; // wall lifetime, if zero then life is as long as players
@@ -56,6 +65,9 @@ replication {
 simulated function BeginPlay() {
 	Super.BeginPlay();
 	Mesh = LodMesh'OffsetLightCycle';
+	BaseArenaSpeed = GroundSpeed;
+	bDroppingTrail = true;
+	PrePivot = vect(0,0,-14.0);
 	setTeamSkin();
 	if (MyRotationActor == None) MyRotationActor = spawn(class'RotationActor');
 	if (Role == ROLE_Authority) {
@@ -224,6 +236,17 @@ ignores SeePlayer, HearNoise;
 		}
 	}
 
+	exec function TurnLeft90()
+	{
+		Dodge(TurnLeft(Rotation));
+	}
+
+	exec function TurnRight90()
+	{
+		Dodge(TurnRight(Rotation));
+	}
+
+
 	function ProcessMove(float DeltaTime, vector NewAccel, eDodgeDir DodgeMove, rotator DeltaRot) {
 		local vector OldAccel, RearWheelLoc;
 		local float distance;
@@ -266,26 +289,83 @@ ignores SeePlayer, HearNoise;
 
 	// runs clientside, reads the player's input, sets their acceleration and dodgemove accordingly
 	// then sends these to the server while simulating the movement locally
-	function PlayerMove( float DeltaTime )
+		function PlayerMove( float DeltaTime )
 	{
 		local vector X,Y,Z, NewAccel;
 		local EDodgeDir OldDodge;
 		local eDodgeDir DodgeMove;
 		local rotator OldRotation;
-		local float Speed2D;
+		local float Speed2D, TargetSpeed;
 		local bool	bSaveJump;
 		local name AnimGroupName;
 		local bool bBoosting, bTurningLeft, bTurningRight;
 
 		GetAxes(Rotation,X,Y,Z);
 
-		// read in the player's inputs to decide certain things
-		if (aForward>0) bBoosting=true; else bBoosting=false;
+		// Double-tap W (Turbo Boost +35% for 4s) and Double-tap S (Airbrake -50%)
+		if (aForward > 500 && OldForwardInput <= 500)
+		{
+			if ((Level.TimeSeconds - LastForwardTapTime) < 0.28)
+			{
+				bTurboBoost = true;
+				TurboTimer = 4.0;
+				bAirBrake = false;
+				PlaySound(Sound(DynamicLoadObject("UTronSFX.DiscCatch", class'Sound')), SLOT_Misc, 2.0);
+			}
+			else if (bAirBrake)
+			{
+				bAirBrake = false;
+			}
+			LastForwardTapTime = Level.TimeSeconds;
+		}
+		else if (aForward < -500 && OldForwardInput >= -500)
+		{
+			if ((Level.TimeSeconds - LastBackTapTime) < 0.28)
+			{
+				bAirBrake = true;
+				bTurboBoost = false;
+				PlaySound(Sound(DynamicLoadObject("UTronSFX.DiscCatch", class'Sound')), SLOT_Misc, 2.0);
+			}
+			LastBackTapTime = Level.TimeSeconds;
+		}
+		OldForwardInput = aForward;
+
+		// Calculate speed based on controls
+		if (bTurboBoost)
+		{
+			TurboTimer -= DeltaTime;
+			if (TurboTimer <= 0.0)
+			{
+				bTurboBoost = false;
+				TurboTimer = 0.0;
+			}
+			TargetSpeed = BaseArenaSpeed * 1.35;
+			if (aForward > 0)
+				TargetSpeed *= 1.20;
+		}
+		else if (bAirBrake)
+		{
+			TargetSpeed = BaseArenaSpeed * 0.50;
+			if (aForward < 0)
+				TargetSpeed *= 0.80;
+		}
+		else
+		{
+			TargetSpeed = BaseArenaSpeed;
+			if (aForward > 0)
+				TargetSpeed *= 1.20;
+			else if (aForward < 0)
+				TargetSpeed *= 0.80;
+		}
+
+		GroundSpeed = TargetSpeed;
+		Velocity = vector(Rotation) * GroundSpeed;
+
+		// Turning logic
 		if (aStrafe<0 && !bTurnedLeftLastTime) { bTurningLeft=true; bTurnedLeftLastTime=true; }
 		if (aStrafe>0 && !bTurnedRightLastTime) { bTurningRight=true; bTurnedRightLastTime=true; }
 		if (aStrafe==0) { bTurnedLeftLastTime=false; bTurnedRightLastTime=false; DodgeDir=DODGE_None; }
 
-		// Bikes can't dodge, but we're going to use this var to pass the special 90 degree turns
 		if ( DodgeDir == DODGE_Active )
 			DodgeMove = DODGE_Active;
 		else if (bTurningLeft) {
@@ -298,21 +378,15 @@ ignores SeePlayer, HearNoise;
 
 		UpdateRotation(DeltaTime, 1);
 
-		// clear all the inputs to standards, bike only travels straight forward
 		aForward = 3000;
 		aStrafe  = 0;
 		aLookup  = 0;
 		aTurn    = 0;
 
-		// Update acceleration.
 		NewAccel = aForward*X + aStrafe*Y;
 		NewAccel.Z = 0;
 
-		// lock the view in the direction you're facing
 		SnapRotation();
-		//ViewRotation=Rotation;
-
-		// Update rotation.
 		OldRotation = Rotation;
 		SnapRotation();
 
@@ -324,14 +398,14 @@ ignores SeePlayer, HearNoise;
 		else
 			bSaveJump = false;
 
-		if ( Role < ROLE_Authority ) // then save this move and replicate it
+		if ( Role < ROLE_Authority )
 			ReplicateMove(DeltaTime, NewAccel, DodgeMove, OldRotation - Rotation);
 		else
 			ProcessMove(DeltaTime, NewAccel, DodgeMove, OldRotation - Rotation);
 		bPressedJump = bSaveJump;
 	}
 
-	function BeginState() {
+function BeginState() {
 		local rotator NewRotation;
 		if ( Mesh == None )
 			SetMesh();
@@ -685,6 +759,8 @@ function SnapRotation() {
 // if player collides with any geometry, he dies
 function CrashedIntoAWall() {
 	log(self$" CrashedIntoAWall()");
+	Spawn(class'UTron.LightCycleCrashFX',,, Location, Rotation);
+	DestroyWalls();
 	TakeDamage(1000, self, Location, vect(0,0,0), 'Wall');
 	bnewwall=true;
 }
@@ -739,6 +815,9 @@ function DropWall(vector to)
 	local rotator dropRot;
 	local Wall newWall;
 
+	if (!bDroppingTrail)
+		return;
+
 	dist = VSize((to - LastWallSpot) * vect(1,1,0));
 	if (dist < 4.0)
 		return;
@@ -762,7 +841,7 @@ function DropWall(vector to)
 			newWall.Mesh = Mesh'panel4x4';
 			newWall.DrawScale = 1.000000;
 			newWall.wlen = 128.0;
-			newWall.SetCollisionSize(64.0, 32.0);
+			newWall.SetCollisionSize(64.0, 18.0);
 			if (trailtime > 0)
 				newWall.SetTimer(trailtime, false);
 		}
@@ -772,11 +851,11 @@ function DropWall(vector to)
 	}
 
 	// Manage active lead between LastWallSpot and rear wheel
-	if (dist >= 8.0)
+	if (dist >= 4.0)
 	{
 		if (ActiveWall == None || ActiveWall.bDeleteMe)
 		{
-			ActiveWall = Spawn(class'UTron.Wall',,, (LastWallSpot + to) * 0.5, dropRot);
+			ActiveWall = Spawn(class'UTron.Wall',,, LastWallSpot, dropRot);
 			if (ActiveWall != None)
 			{
 				ActiveWall.Creator = self;
@@ -789,7 +868,7 @@ function DropWall(vector to)
 
 		if (ActiveWall != None)
 		{
-			ActiveWall.SizeWall(LastWallSpot, to);
+			ActiveWall.SizeLeadWall(LastWallSpot, to);
 		}
 	}
 }
@@ -1198,6 +1277,127 @@ static function SetMultiSkin( Actor SkinActor, string SkinName, string FaceName,
 	if ( Skin != None )
 		SkinActor.Skin = Skin;
 }                  */
+
+exec function ToggleCycleWall()
+{
+	bDroppingTrail = !bDroppingTrail;
+	if (!bDroppingTrail)
+	{
+		if (ActiveWall != None)
+		{
+			ActiveWall.Destroy();
+			ActiveWall = None;
+		}
+		LastWallSpot = vect(0,0,0);
+		ClientMessage("CYCLE TRAIL: [OFF]");
+		PlaySound(Sound(DynamicLoadObject("UTronSFX.DiscReturn", class'Sound')), SLOT_Misc, 2.0);
+	}
+	else
+	{
+		LastWallSpot = Location - vector(Rotation) * 55.0;
+		bDontDropWallThisTick = true;
+		ClientMessage("CYCLE TRAIL: [ACTIVE]");
+		PlaySound(Sound(DynamicLoadObject("UTronSFX.DiscThrow", class'Sound')), SLOT_Misc, 2.0);
+	}
+}
+
+exec function CycleTurbo()
+{
+	bTurboBoost = true;
+	TurboTimer = 4.0;
+	bAirBrake = false;
+	ClientMessage("TURBO BOOST ACTIVATED (+35%)");
+	PlaySound(Sound(DynamicLoadObject("UTronSFX.DiscCatch", class'Sound')), SLOT_Misc, 2.0);
+}
+
+exec function CycleBrake()
+{
+	bAirBrake = true;
+	bTurboBoost = false;
+	ClientMessage("AIRBRAKE ENGAGED (-50%)");
+	PlaySound(Sound(DynamicLoadObject("UTronSFX.DiscCatch", class'Sound')), SLOT_Misc, 2.0);
+}
+
+exec function TurnLeft90()
+{
+}
+
+exec function TurnRight90()
+{
+}
+
+exec function ExitCycle()
+{
+	local Weapon DiscWeapon;
+	if (IsInState('TrailBike'))
+	{
+		Velocity = vect(0,0,0);
+		Acceleration = vect(0,0,0);
+		if (ActiveWall != None)
+		{
+			ActiveWall.Destroy();
+			ActiveWall = None;
+		}
+		bCycleDismounted = true;
+		PrePivot = vect(0,0,0);
+		SetCollisionSize(17.0, 39.0);
+		if (CurrentAppliedTeam == 0)
+			Mesh = LodMesh'Guard';
+		else
+			Mesh = LodMesh'Flynn';
+		setTeamSkin();
+				if (FindInventoryType(class'UTron.DeadlyDisc') == None)
+		{
+			DiscWeapon = Spawn(class'UTron.DeadlyDisc');
+			if (DiscWeapon != None)
+			{
+				DiscWeapon.Instigator = self;
+				DiscWeapon.BecomeItem();
+				AddInventory(DiscWeapon);
+				DiscWeapon.BringUp();
+				Weapon = DiscWeapon;
+			}
+		}
+		GotoState('PlayerWalking');
+		ClientMessage("Dismounted Light Cycle. On-foot mode active.");
+	}
+	else if (bCycleDismounted)
+	{
+		bCycleDismounted = false;
+		Mesh = LodMesh'OffsetLightCycle';
+		SetCollisionSize(35.0, 32.0);
+		PrePivot = vect(0,0,-14.0);
+		setTeamSkin();
+		LastWallSpot = Location - vector(Rotation) * 55.0;
+		bDontDropWallThisTick = true;
+		GotoState('TrailBike');
+		ClientMessage("Mounted Light Cycle. Arena grid mode active.");
+	}
+}
+
+exec function EnterCycle()
+{
+	if (bCycleDismounted)
+		ExitCycle();
+}
+
+state Dying
+{
+	ignores SeePlayer, HearNoise, KilledBy, Bump, HitWall, HeadZoneChange, FootZoneChange, ZoneChange, Falling, TakeDamage, PainTimer;
+
+	exec function Fire( optional float F )
+	{
+		if ( Role < ROLE_Authority )
+			return;
+		ServerReStartPlayer();
+	}
+
+	exec function AltFire( optional float F )
+	{
+		Fire(F);
+	}
+}
+
 
 defaultproperties
 {

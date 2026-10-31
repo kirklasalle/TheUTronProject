@@ -476,6 +476,7 @@ if ( !PlayerOwner.bBehindView)
 			      DrawIdentifyInfo(Canvas);
 	          // Draw Health/Armor status
 			DrawStatus(Canvas);
+			DrawCycleTelemetry(Canvas);
 
     	/*	// Draw Ammo
 			if ( !bHideAmmo )
@@ -771,6 +772,78 @@ if ( PlayerOwner.bBehindView)//do not draw if in 1st person view
 
 
 //-----------------------------------
+
+simulated function DrawCycleTelemetry(Canvas Canvas)
+{
+	local float XPos, YPos, HUDScaleFactor;
+	local CyclePawn CP;
+	local string SpdStr, TrailStr;
+
+	CP = CyclePawn(PlayerOwner);
+	if (CP == None)
+		return;
+
+	HUDScaleFactor = FClamp(Canvas.ClipX / 1280.0, 0.6, 2.0);
+	Canvas.Font = MyFonts.GetSmallFont(Canvas.ClipX);
+	Canvas.Style = ERenderStyle.STY_Normal;
+
+	XPos = 16.0 * HUDScaleFactor;
+	YPos = Canvas.ClipY - 68.0 * HUDScaleFactor;
+
+	// 1. Speed readout
+	if (CP.bTurboBoost)
+	{
+		Canvas.DrawColor.R = 0;
+		Canvas.DrawColor.G = 255;
+		Canvas.DrawColor.B = 255; // Bright Cyan
+		SpdStr = "SPEED: " $ int(CP.GroundSpeed) $ " [TURBO BOOST +35% (" $ Left(string(CP.TurboTimer), 3) $ "s)]";
+	}
+	else if (CP.bAirBrake)
+	{
+		Canvas.DrawColor.R = 255;
+		Canvas.DrawColor.G = 160;
+		Canvas.DrawColor.B = 0; // Bright Orange
+		SpdStr = "SPEED: " $ int(CP.GroundSpeed) $ " [AIRBRAKE ENGAGED -50% (Tap W to release)]";
+	}
+	else
+	{
+		Canvas.DrawColor.R = 100;
+		Canvas.DrawColor.G = 220;
+		Canvas.DrawColor.B = 255;
+		SpdStr = "SPEED: " $ int(CP.GroundSpeed) $ " [NORMAL 100%]";
+	}
+
+	Canvas.SetPos(XPos, YPos);
+	Canvas.DrawText(SpdStr, false);
+
+	// 2. Trail status
+	YPos += 14.0 * HUDScaleFactor;
+	if (CP.bDroppingTrail)
+	{
+		Canvas.DrawColor.R = 0;
+		Canvas.DrawColor.G = 255;
+		Canvas.DrawColor.B = 180;
+		TrailStr = "CYCLE TRAIL: [ACTIVE]";
+	}
+	else
+	{
+		Canvas.DrawColor.R = 255;
+		Canvas.DrawColor.G = 80;
+		Canvas.DrawColor.B = 80;
+		TrailStr = "CYCLE TRAIL: [OFF]";
+	}
+
+	Canvas.SetPos(XPos, YPos);
+	Canvas.DrawText(TrailStr, false);
+
+	// 3. Subtle controls hint
+	YPos += 13.0 * HUDScaleFactor;
+	Canvas.DrawColor.R = 120;
+	Canvas.DrawColor.G = 150;
+	Canvas.DrawColor.B = 180;
+	Canvas.SetPos(XPos, YPos);
+	Canvas.DrawText("CONTROLS: [W/S] +/-20%  [2xW] Turbo  [2xS] Brake  [E] Dismount", false);
+}
 
 defaultproperties
 {

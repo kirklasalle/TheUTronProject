@@ -133,19 +133,59 @@ function bool AddBot() {
 }
 
 
-function bool RestartPlayer( pawn aPlayer )	 {
+function bool RestartPlayer( pawn aPlayer )
+{
 	local bool foundStart;
-	local vector NewLocation;
+	local vector NewLocation, ToCenter, HitLoc, HitNorm;
+	local rotator NewRot;
+	local Actor HitActor;
 
-	foundStart=Super.RestartPlayer(aPlayer);
+	foundStart = Super.RestartPlayer(aPlayer);
 
-	if (aPlayer.IsA('CyclePawn')) {
-		CyclePawn(aPlayer).DistanceTravelledSinceLastTurn=-100;
-		NewLocation.X=int(aPlayer.Location.X/50)*50;
-		NewLocation.Y=int(aPlayer.Location.Y/50)*50;
-		SetLocation(NewLocation);
-		CyclePawn(aPlayer).bDontDropWallThisTick=true;
-		CyclePawn(aPlayer).DistanceTravelledSinceLastTurn=0;
+	if (CyclePawn(aPlayer) != None) {
+		CyclePawn(aPlayer).DistanceTravelledSinceLastTurn = -100;
+		NewLocation = aPlayer.Location;
+		NewLocation.X = int(aPlayer.Location.X / 50.0) * 50.0;
+		NewLocation.Y = int(aPlayer.Location.Y / 50.0) * 50.0;
+		aPlayer.SetLocation(NewLocation);
+
+		// Determine cardinal direction facing toward center of arena (0,0)
+		ToCenter = vect(0,0,0) - aPlayer.Location;
+		ToCenter.Z = 0;
+
+		NewRot.Pitch = 0;
+		NewRot.Roll = 0;
+		if (abs(ToCenter.X) > abs(ToCenter.Y))
+		{
+			if (ToCenter.X > 0)
+				NewRot.Yaw = 0;      // Face East (Right)
+			else
+				NewRot.Yaw = 32768;  // Face West (Left)
+		}
+		else
+		{
+			if (ToCenter.Y > 0)
+				NewRot.Yaw = 16384;  // Face North/Forward
+			else
+				NewRot.Yaw = 49152;  // Face South/Back
+		}
+
+		// Double-check clearance ahead: if obstacle is within 600 units, flip 180 degrees
+		HitActor = aPlayer.Trace(HitLoc, HitNorm, aPlayer.Location + vector(NewRot) * 600.0, aPlayer.Location, true);
+		if (HitActor != None)
+		{
+			NewRot.Yaw = (NewRot.Yaw + 32768) & 65535;
+		}
+
+		aPlayer.SetRotation(NewRot);
+		aPlayer.ViewRotation = NewRot;
+		aPlayer.Velocity = vector(NewRot) * aPlayer.GroundSpeed;
+		aPlayer.Acceleration = vect(0,0,0);
+
+		CyclePawn(aPlayer).bDontDropWallThisTick = true;
+		CyclePawn(aPlayer).DistanceTravelledSinceLastTurn = 0;
+		CyclePawn(aPlayer).LastWallSpot = aPlayer.Location - vector(NewRot) * 55.0;
+		CyclePawn(aPlayer).PrePivot = vect(0,0,-14.0);
 		CyclePawn(aPlayer).setTeamSkin();
 	}
 
