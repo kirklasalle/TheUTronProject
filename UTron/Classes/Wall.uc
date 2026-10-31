@@ -5,50 +5,48 @@
 //-----------------------------------------------------------
 class Wall extends Actor;
 
-#exec texture IMPORT NAME=WallBlueTexture FILE=Textures\BlueTexture.pcx GROUP=Skins FLAGS=2
-#exec TEXTURE IMPORT NAME=WallBlueTexture FILE=Textures\BlueTexture.pcx GROUP=Skins PALETTE=WallBlueTexture
-#exec TEXTURE IMPORT NAME=WallRedTexture FILE=Textures\RedTexture.pcx GROUP=Skins FLAGS=2
-#exec TEXTURE IMPORT NAME=WallRedTexture FILE=Textures\RedTexture.pcx GROUP=Skins PALETTE=WallRedTexture
-//#exec MESHMAP scale MESHMAP=wall X=0.435 Y=0.435 Z=0.87
+#exec TEXTURE IMPORT NAME=WallBlueTexture FILE=Textures\BlueTexture.pcx GROUP=Skins LODSET=2
+#exec TEXTURE IMPORT NAME=WallRedTexture FILE=Textures\RedTexture.pcx GROUP=Skins LODSET=2
+#exec TEXTURE IMPORT NAME=WallGreenTexture FILE=Textures\GreenTexture.pcx GROUP=Skins LODSET=2
+#exec TEXTURE IMPORT NAME=WallYellowTexture FILE=Textures\YellowTexture.pcx GROUP=Skins LODSET=2
 
 #exec MESH IMPORT MESH=panel2x4 ANIVFILE=MODELS\2x4panel_a.3d DATAFILE=MODELS\2x4panel_d.3d X=0 Y=0 Z=0
 #exec MESH ORIGIN MESH=panel2x4 X=0 Y=0 Z=0
 #exec MESH SEQUENCE MESH=panel2x4 SEQ=All STARTFRAME=0 NUMFRAMES=1
 #exec MESHMAP NEW MESHMAP=panel2x4 MESH=panel2x4
-#exec MESHMAP SCALE MESHMAP=panel2x4 X=0.1 Y=0.1 Z=0.2
+#exec MESHMAP SCALE MESHMAP=panel2x4 X=1.0 Y=1.0 Z=1.0
 #exec MESHMAP SETTEXTURE MESHMAP=panel2x4 NUM=0 TEXTURE=WallBlueTexture
 
 #exec MESH IMPORT MESH=20square ANIVFILE=MODELS\2x4panel_a.3d DATAFILE=MODELS\2x4panel_d.3d X=0 Y=0 Z=0
 #exec MESH ORIGIN MESH=20square X=0 Y=0 Z=0
 #exec MESH SEQUENCE MESH=20square SEQ=All STARTFRAME=0 NUMFRAMES=1
 #exec MESHMAP NEW MESHMAP=20square MESH=20square
-#exec MESHMAP SCALE MESHMAP=20square X=0.1 Y=0.1 Z=0.2
+#exec MESHMAP SCALE MESHMAP=20square X=1.0 Y=1.0 Z=1.0
 #exec MESHMAP SETTEXTURE MESHMAP=20square NUM=0 TEXTURE=WallBlueTexture
-
 
 #exec MESH IMPORT MESH=panel4x4 ANIVFILE=MODELS\4x4panel_a.3d DATAFILE=MODELS\4x4panel_d.3d X=0 Y=0 Z=0
 #exec MESH ORIGIN MESH=panel4x4 X=0 Y=0 Z=0
-#exec MESH SEQUENCE MESH=panel4x4 SEQ=All STARTFRAME=0 NUMFRAMES=30
+#exec MESH SEQUENCE MESH=panel4x4 SEQ=All STARTFRAME=0 NUMFRAMES=1
 #exec MESHMAP NEW MESHMAP=panel4x4 MESH=panel4x4
-#exec MESHMAP SCALE MESHMAP=panel4x4 X=0.1 Y=0.1 Z=0.2
+#exec MESHMAP SCALE MESHMAP=panel4x4 X=1.0 Y=1.0 Z=1.0
 #exec MESHMAP SETTEXTURE MESHMAP=panel4x4 NUM=0 TEXTURE=WallBlueTexture
 
 #exec MESH IMPORT MESH=panel8x4 ANIVFILE=MODELS\8x4panel_a.3d DATAFILE=MODELS\8x4panel_d.3d X=0 Y=0 Z=0
 #exec MESH ORIGIN MESH=panel8x4 X=0 Y=0 Z=0
 #exec MESH SEQUENCE MESH=panel8x4 SEQ=All STARTFRAME=0 NUMFRAMES=1
 #exec MESHMAP NEW MESHMAP=panel8x4 MESH=panel8x4
-#exec MESHMAP SCALE MESHMAP=panel8x4 X=0.1 Y=0.1 Z=0.2
+#exec MESHMAP SCALE MESHMAP=panel8x4 X=1.0 Y=1.0 Z=1.0
 #exec MESHMAP SETTEXTURE MESHMAP=panel8x4 NUM=0 TEXTURE=WallBlueTexture
 
 #exec MESH IMPORT MESH=panel12x4 ANIVFILE=MODELS\12x4panel_a.3d DATAFILE=MODELS\12x4panel_d.3d X=0 Y=0 Z=0
 #exec MESH ORIGIN MESH=panel12x4 X=0 Y=0 Z=0
 #exec MESH SEQUENCE MESH=panel12x4 SEQ=All STARTFRAME=0 NUMFRAMES=1
 #exec MESHMAP NEW MESHMAP=panel12x4 MESH=panel12x4
-#exec MESHMAP SCALE MESHMAP=panel12x4 X=0.1 Y=0.1 Z=0.2
+#exec MESHMAP SCALE MESHMAP=panel12x4 X=1.0 Y=1.0 Z=1.0
 #exec MESHMAP SETTEXTURE MESHMAP=panel12x4 NUM=0 TEXTURE=WallBlueTexture
 
 var bool bHorizontal;		// the orientation of the wall (birds eye view)
-var float WallWidth;		// how thick the wall is for collision purposes (player collision done from a point, so extend this to account for wallwidth and player width)
+var float WallWidth;		// how thick the wall is for collision purposes
 var float DistanceFromEndOfLastWall;
 var float mintrail;
 var Actor Creator;		// thing that created this wall
@@ -56,7 +54,7 @@ var vector endpoint;
 var bool bFading;
 var float wlen;       // length of wall mesh used (when drawscale == 1 )
 
-var texture TeamWallSkins[2];
+var texture TeamWallSkins[4];
 
 function BeginPlay() {
 	local rotator NewRotation;
@@ -66,21 +64,12 @@ function BeginPlay() {
 	SetRotation(NewRotation);
 	disable('bump');
 	disable('touch');
-
-	//Multiskins[0] = TeamWallSkins[pawn(owner).PlayerReplicationInfo.Team];//--------testing
 }
 
 function bool Collides(vector v) {
 	local rotator NewRotation;
 	local float X, Y;
 
-/*	log(self$" checking collision with point:");
-	log("P:"$v);
-	log("W:"$Location);
-*/
-    //DropDebugChipAt(v+vect(0,0,50), 255, 0);
-    scaleglow=1.2;
-   // multiskins[0]=texture'wallredtexture';
 	NewRotation=Rotation;
 	NewRotation.Yaw=NewRotation.Yaw & 65535;
 
@@ -90,7 +79,6 @@ function bool Collides(vector v) {
 	} else {
 		bHorizontal=true;
 	}
-	//log("H:"$bHorizontal);
 
 	X=abs(Location.X-v.X);	// horizontal distance from wall centre
 	Y=abs(Location.Y-v.Y);  // vertical distance from wall's centre
@@ -103,47 +91,28 @@ function bool Collides(vector v) {
 
 function bool traces (vector tracestart, vector hitloc)
 {
- // test to see if trace that hits cylinder also hits wall (2D case... assumes trace is
-// parallel to ground and below wall height)
-
-  local vector wallend1, wallend2; //end points of the wall
+  local vector wallend1, wallend2;
   local bool result;
   wallend1 = (location + (wlen*(drawscale/2))*vector(rotation))*vect(1,1,0);
   wallend2 = (location - (wlen*drawscale/2)*vector(rotation))*vect(1,1,0);
-//  DropDebugChipAt(wallend1+vect(0,0,50), 255, 10);
-//  DropDebugChipAt(wallend2+vect(0,0,50), 255, 10);
-//  DropDebugChipAt(hitloc+vect(0,0,50), 255, 10);
   result = (((wallend1-hitloc)dot(hitloc-tracestart)>0) && ((wallend2-hitloc) dot (hitloc-tracestart)>0));
   if(result) scaleglow=1; else scaleglow = 0.75;
   return(result);
 }
 
-
-
-
-
-
-
-
-
 function tick(float deltatime)
 {
- // debug function
-
   if(scaleglow <= default.scaleglow) return;
   else scaleglow = scaleglow - deltatime;
   if(scaleglow <= default.scaleglow){
-   //  multiskins[0]=texture'wallbluetexture';
      scaleglow=default.scaleglow;
-     }
+  }
 }
 
 function timer()
 {
-// set by pawn if needed for auto fadeout i.e. in snake game
-gotostate('FadingOut');
+  gotostate('FadingOut');
 }
-
 
 // when creator of this wall is killed, it fades into the floor
 State FadingOut {
@@ -169,58 +138,56 @@ State FadingOut {
 	}
 }
 
-/*
-function SizeWall(int i) {
-	if (i>5) log("warning, big wall size "$i$" added");
-	switch (i) {
-		case 0:log("warning, 0 sized wall added"); destroy(); break;
-		case 1:SetCollisionSize(25, CollisionHeight); Mesh=LodMesh'Wall1'; break;
-		case 2:SetCollisionSize(50, CollisionHeight); Mesh=LodMesh'Wall2'; break;
-		case 3:SetCollisionSize(75, CollisionHeight); Mesh=LodMesh'Wall3'; break;
-		case 4:SetCollisionSize(100, CollisionHeight); Mesh=LodMesh'Wall4'; break;
-		default:SetCollisionSize(125, CollisionHeight); Mesh=LodMesh'Wall5'; break;
-		//case 6:SetCollisionSize(150, CollisionHeight); DrawScale=1.5; Mesh=LodMesh'Wall1'; break;
-		//case 7:SetCollisionSize(175, CollisionHeight); DrawScale=1.75; Mesh=LodMesh'Wall1'; break;
-	}
-}
- */
-
-function float sizewall(vector from ,vector to)
+function float sizewall(vector from, vector to)
 {
- local float distance;
- local vector newloc;
+	local float distance;
+	local vector newloc;
+	local rotator newrot;
 
- distance = VSize((from * vect(1,1,0)) - (to* vect(1,1,0)));
- if(distance < 32) distance = 32;
+	distance = VSize((to - from) * vect(1,1,0));
+	if (distance < 16.0)
+		distance = 16.0;
 
- wlen = 64;
- Mesh = Mesh'panel2x4';
+	// Pick appropriate panel mesh based on distance
+	if (distance > 384.0)
+	{
+		wlen = 512.0;
+		Mesh = Mesh'panel12x4';
+	}
+	else if (distance > 192.0)
+	{
+		wlen = 256.0;
+		Mesh = Mesh'panel8x4';
+	}
+	else if (distance > 96.0)
+	{
+		wlen = 128.0;
+		Mesh = Mesh'panel4x4';
+	}
+	else
+	{
+		wlen = 64.0;
+		Mesh = Mesh'panel2x4';
+	}
 
- if(distance > 384)
- {
-     wlen = 512;
-     Mesh = Mesh'panel12x4';
- }
- else if(distance > 192)
- {
-     wlen = 256;
-     Mesh = Mesh'panel8x4';
- }
- else if(distance > 96)
- {
-     wlen = 128;
-     Mesh = Mesh'panel4x4';
- }
+	DrawScale = distance / wlen;
 
- DrawScale = distance / wlen;
+	// Orient wall along direction of travel
+	newrot = rotator(to - from);
+	newrot.Pitch = 0;
+	newrot.Roll = 0;
+	SetRotation(newrot);
 
- // Origin of 3D wall mesh is at bottom-center (Z = 0)
- // Bike model origin is ~42 uu above ground floor
- newloc = to - vector(rotation) * (distance / 2.0);
- newloc.Z = to.Z - 42.0;
+	// Center between start and end
+	newloc = (from + to) * 0.5;
+	// Origin of 3D wall mesh is at bottom-center (Z = 0)
+	// Floor is 32 units below bike origin (to.Z - 32)
+	newloc.Z = to.Z - 32.0;
 
- SetLocation(newloc);
- return distance;
+	SetLocation(newloc);
+	SetCollisionSize(distance * 0.5 + 20.0, 32.0);
+
+	return distance;
 }
 
 //-------------------------------------------------------------------------
@@ -250,8 +217,10 @@ defaultproperties
       endpoint=(X=0.000000,Y=0.000000,Z=0.000000)
       bFading=False
       wlen=64.000000
-      TeamWallSkins(0)=Texture'UTron.Skins.WallBlueTexture'
-      TeamWallSkins(1)=Texture'UTron.Skins.WallRedTexture'
+      TeamWallSkins(0)=Texture'UTron.Skins.WallRedTexture'
+      TeamWallSkins(1)=Texture'UTron.Skins.WallBlueTexture'
+      TeamWallSkins(2)=Texture'UTron.Skins.WallGreenTexture'
+      TeamWallSkins(3)=Texture'UTron.Skins.WallYellowTexture'
       DrawType=DT_Mesh
       Mesh=Mesh'UTron.panel2x4'
       Skin=Texture'UTron.Skins.WallBlueTexture'
@@ -260,7 +229,7 @@ defaultproperties
       AmbientGlow=255
       bUnlit=True
       CollisionRadius=35.000000
-      CollisionHeight=36.000000
+      CollisionHeight=32.000000
       bCollideActors=True
       bBlockActors=True
       bProjTarget=True

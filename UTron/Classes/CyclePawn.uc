@@ -12,17 +12,12 @@ class CyclePawn extends UTronTournamentPlayer;
 #exec MESH SEQUENCE MESH=OffsetLightCycle SEQ=Blue                      STARTFRAME=0 NUMFRAMES=1
 #exec MESHMAP SCALE MESHMAP=OffsetLightCycle X=0.1 Y=0.1 Z=0.2
 
-//#exec texture IMPORT NAME=LightCycleBlue FILE=Textures\LightCycleBlue.PCX GROUP=Skins LODSET=2
-//#exec texture IMPORT NAME=LightCycleRed FILE=Textures\LightCycleRed.PCX GROUP=Skins LODSET=2
-/*
-#exec texture IMPORT NAME=LightCycleBlue FILE=Textures\LightCycleBlue.PCX GROUP=Skins LODSET=2
-#exec MESHMAP SETTEXTURE MESHMAP=OffsetLightCycle NUM=0 TEXTURE=LightCycleBlue TLOD=30
-#exec texture IMPORT NAME=LightCycleRed FILE=Textures\LightCycleRed.PCX GROUP=Skins LODSET=2
-#exec MESHMAP SETTEXTURE MESHMAP=OffsetLightCycle NUM=0 TEXTURE=LightCycleRed TLOD=30
+#exec TEXTURE IMPORT NAME=JLightCycleB_01 FILE=Textures\LightCycleB_01.PCX GROUP=Skins LODSET=2
+#exec TEXTURE IMPORT NAME=JLightCycleR_01 FILE=Textures\LightCycleR_01.PCX GROUP=Skins LODSET=2
+#exec TEXTURE IMPORT NAME=JLightCycleG_01 FILE=Textures\LightCycleG_01.PCX GROUP=Skins LODSET=2
+#exec TEXTURE IMPORT NAME=JLightCycleY_01 FILE=Textures\LightCycleY_01.PCX GROUP=Skins LODSET=2
 
-#exec TEXTURE IMPORT NAME=LightCycleGreen FILE=Textures\LightCycleGreen.PCX //GROUP=Skins LODSET=2
-#exec TEXTURE IMPORT NAME=LightCycleYellow FILE=Textures\LightCycleYellow.PCX //GROUP=Skins LODSET=2
-*/
+#exec MESHMAP SETTEXTURE MESHMAP=OffsetLightCycle NUM=1 TEXTURE=JLightCycleB_01
 // import a couple of bike sounds
 #exec AUDIO IMPORT FILE="Sounds\LoopHum.wav" NAME="LoopHum" GROUP="CycleSounds"
 #exec AUDIO IMPORT FILE="Sounds\Turn.wav" NAME="Turn" GROUP="CycleSounds"
@@ -55,18 +50,24 @@ replication {
 }
 // give the player the appearance of a bike
 simulated function BeginPlay() {
-
 	Super.BeginPlay();
-	Mesh=LodMesh'OffsetLightCycle';
+	Mesh = LodMesh'OffsetLightCycle';
+	setTeamSkin();
+	if (MyRotationActor == None) MyRotationActor = spawn(class'RotationActor');
+	if (Role == ROLE_Authority) {
+		PlaySound(Sound(DynamicLoadObject("UTronMedia1.CYCLEstart", class'sound')), SLOT_Interface, 10.0);
+	}
+}
 
-       // Skin = TeamCycleSkins[pawn(owner).PlayerReplicationInfo.Team];
-        //setTeamSkin();
+simulated function PostBeginPlay() {
+	Super.PostBeginPlay();
+	setTeamSkin();
+}
 
-  if (MyRotationActor==none) MyRotationActor=spawn(class'RotationActor');
-  if (Role==ROLE_Authority) {
-  	PlaySound(Sound(DynamicLoadObject("UTronMedia1.CYCLEstart",class'sound')),SLOT_Interface, 10.0);
-
-  }
+simulated function Tick(float DeltaTime) {
+	Super.Tick(DeltaTime);
+	if (MultiSkins[1] == None)
+		setTeamSkin();
 }
 
 static function SetMultiSkin( Actor SkinActor, string SkinName, string FaceName, byte TeamNum )
@@ -99,25 +100,35 @@ static function SetMultiSkin( Actor SkinActor, string SkinName, string FaceName,
 
 simulated function setTeamSkin()
 {
-//	if(pawn(owner).PlayerReplicationInfo.Team == 0)
-//       Skin = Texture'UTronPawnSkins.LightCycleBlue';
-//        else
-//        Skin = Texture'UTronPawnSkins.LightCycleRed';
+	local byte TeamNum;
 
-    //TeamCycleSkins(1)=Texture'UTronPawnSkins.LightCycleRed'
-    //TeamCycleSkins(2)=Texture'LightCycleGreen'
-    //TeamCycleSkins(3)=Texture'LightCycleYellow'
-    //if(pawn(owner).PlayerReplicationInfo.Team != 255)
-    //    Skin = TeamCycleSkins[pawn(owner).PlayerReplicationInfo.Team];
+	TeamNum = 1; // Default Blue (Warrior Elite)
+	if (PlayerReplicationInfo != None && PlayerReplicationInfo.Team < 4)
+		TeamNum = PlayerReplicationInfo.Team;
 
-/*   local Pawn P;
-    P = Pawn(Owner);
-    if(pawn(owner).PlayerReplicationInfo.Team !=255)
-    {
-      P.multiskins[0] = TeamCycleSkins[pawn(owner).PlayerReplicationInfo.Team];
-
-    }
-*/
+	switch (TeamNum)
+	{
+		case 0: // Red / ViRUS
+			Skin = Texture'UTron.Skins.JLightCycleR_01';
+			MultiSkins[1] = Texture'UTron.Skins.JLightCycleR_01';
+			WallTexture = Texture'UTron.Skins.WallRedTexture';
+			break;
+		case 1: // Blue / Warrior Elite
+			Skin = Texture'UTron.Skins.JLightCycleB_01';
+			MultiSkins[1] = Texture'UTron.Skins.JLightCycleB_01';
+			WallTexture = Texture'UTron.Skins.WallBlueTexture';
+			break;
+		case 2: // Green / Video Warrior
+			Skin = Texture'UTron.Skins.JLightCycleG_01';
+			MultiSkins[1] = Texture'UTron.Skins.JLightCycleG_01';
+			WallTexture = Texture'UTron.Skins.WallGreenTexture';
+			break;
+		case 3: // Yellow / Hacker
+			Skin = Texture'UTron.Skins.JLightCycleY_01';
+			MultiSkins[1] = Texture'UTron.Skins.JLightCycleY_01';
+			WallTexture = Texture'UTron.Skins.WallYellowTexture';
+			break;
+	}
 }
 
 // in this state the player will travel forwards in a straight line constantly
@@ -138,54 +149,46 @@ ignores SeePlayer, HearNoise;
 	// use the dodge for the 90 degree turns
 	function Dodge(eDodgeDir DodgeMove) {
 		local rotator NewRotation;
-		local vector NewLocation, TOldLocation;
-		local Effects D;
+		local vector RearWheelLoc;
 
-		NewRotation=Rotation;
-		NewLocation=Location;
+		NewRotation = Rotation;
 
-		if (DodgeMove>DODGE_None && DodgeMove<DODGE_Active) {
-		/*	TOldLocation=Location;
-			NewLocation.X=int(Location.X/50)*50;
-			NewLocation.Y=int(Location.Y/50)*50;
-			if (!SetLocation(NewLocation)) log("Failed to set location");
-         */
-			if (Role==ROLE_Authority)
-				 DropWall(location);
-                 lastwallspot=location;
-                 bNewWall=true;
+		if (DodgeMove > DODGE_None && DodgeMove < DODGE_Active) {
+			RearWheelLoc = Location - vector(Rotation) * 55.0;
 
-		/*	switch(GetCurrentDirection(Rotation)) {
-				case DODGE_Left: DODGE_Right:  LastWallSpot.Y=TOldLocation.Y; break;
-				case DODGE_Forward: DODGE_Back:  LastWallSpot.X=TOldLocation.X; break;
+			if (Role == ROLE_Authority)
+			{
+				if (LastWall != None)
+					LastWall.SizeWall(LastWallSpot, RearWheelLoc);
+				LastWallSpot = RearWheelLoc;
+				bNewWall = true;
 			}
-                 */
 
-			//DropDebugChipAt(LastWallSpot+vect(0,0,50), 255, 0);
-			//log("dodge chip at "$LastWallSpot);
-
-			bDontDropWallThisTick=true;
+			bDontDropWallThisTick = true;
 
 			switch (DodgeMove) {
-				case DODGE_Left: NewRotation.Yaw=32768; break;
-				case DODGE_Right: NewRotation.Yaw=0; break;
-				case DODGE_Forward: NewRotation.Yaw=49152; break;
-				case DODGE_Back: NewRotation.Yaw=16384; break;
+				case DODGE_Left: NewRotation.Yaw = 32768; break;
+				case DODGE_Right: NewRotation.Yaw = 0; break;
+				case DODGE_Forward: NewRotation.Yaw = 49152; break;
+				case DODGE_Back: NewRotation.Yaw = 16384; break;
 			}
-			//NewRotation.Roll=1000;
 			SetRotation(NewRotation);
 
+			// Snap 1st-person camera heading to new cycle direction immediately
+			ViewRotation.Yaw = NewRotation.Yaw;
+			ViewRotation.Pitch = 0;
+			ViewRotation.Roll = 0;
+
 			PlaySound(sound'UTron.Turn', SLOT_Misc, 254,, 1024);
-			Velocity=vector(Rotation)*GroundSpeed;
-			Acceleration=vect(0,0,0);
-			DistanceTravelledSinceLastTurn=0;
+			Velocity = vector(Rotation) * GroundSpeed;
+			Acceleration = vect(0,0,0);
+			DistanceTravelledSinceLastTurn = 0;
 			DodgeDir = DODGE_Active;
 		}
 	}
 
-	// updates the player's acceleration, executes the dodgemoves, checks for collision with walls
 	function ProcessMove(float DeltaTime, vector NewAccel, eDodgeDir DodgeMove, rotator DeltaRot) {
-		local vector OldAccel, NewLocation;
+		local vector OldAccel, RearWheelLoc;
 		local float distance;
 
 		OldAccel = Acceleration;
@@ -198,38 +201,21 @@ ignores SeePlayer, HearNoise;
 			Dodge(DodgeMove);
 		}
 
-		// check you are aligned to the grid
-		/*
-		switch(GetCurrentDirection(Rotation)) {
-			case DODGE_Left: DODGE_Right:
-				if (Location.Y % 50 != 0) {
+		Mesh = LodMesh'OffsetLightCycle';
 
-				}
-				break;
-			case DODGE_Forward: DODGE_Back:  LastWallSpot.X=TOldLocation.X; break;
-		}*/
-
-		Mesh=LodMesh'OffsetLightCycle';		// should put this in a better place
-
-
-
-		if (Role==ROLE_Authority) {
-			If (WallInFront()) {
+		if (Role == ROLE_Authority) {
+			if (WallInFront()) {
 				CrashedIntoAWall();
 			}
-			distance=VSize(Location-CycleOldLocation);
-			if (distance>100) distance=0;
-			DistanceTravelledSinceLastTurn+=distance;
-			//log("dont drop="$bDontThisTick);
-		//	if (DistanceTravelledSinceLastTurn>=150 && !bDontDropWallThisTick) {
-				//log("dropping wall, distance is "$distance$" distancesincelast="$DistanceTravelledSinceLastTurn);
-		//		DistanceTravelledSinceLastTurn-=150;
-				if (Physics==PHYS_Walking) DropWall(Location-vector(Rotation)*100);
-		//	} else if (bDontDropWallThisTick) {
-		//		DistanceTravelledSinceLastTurn=0;
-		//	}
-			CycleOldLocation=Location;
-			bDontDropWallThisTick=false;
+			distance = VSize(Location - CycleOldLocation);
+			if (distance > 100) distance = 0;
+			DistanceTravelledSinceLastTurn += distance;
+
+			RearWheelLoc = Location - vector(Rotation) * 55.0;
+			DropWall(RearWheelLoc);
+
+			CycleOldLocation = Location;
+			bDontDropWallThisTick = false;
 		}
 	}
 
@@ -344,7 +330,7 @@ ignores SeePlayer, HearNoise;
 		local rotator newRotation;
 
 		//DesiredRotation = ViewRotation; //save old rotation
-		ViewRotation.Pitch += 32.0 * DeltaTime * aLookUp;
+		ViewRotation.Pitch += 19.2 * DeltaTime * aLookUp;
 		ViewRotation.Pitch = ViewRotation.Pitch & 65535;
 		If ((ViewRotation.Pitch > 18000) && (ViewRotation.Pitch < 49152)) {
 			If (aLookUp > 0)
@@ -352,7 +338,7 @@ ignores SeePlayer, HearNoise;
 			else
 				ViewRotation.Pitch = 49152;
 		}
-		ViewRotation.Yaw += 32.0 * DeltaTime * aTurn;
+		ViewRotation.Yaw += 19.2 * DeltaTime * aTurn;
 		ViewShake(deltaTime);
 		ViewFlash(deltaTime);
 	}
@@ -696,33 +682,35 @@ function bool WallInFront() {
 // drops a light cycle wall just behind the player, leading up to the last wall dropped
 function DropWall(vector to)
 {
-//	DropDebugChipAt(w+vect(0,0,100), 255, 0);
-//	logstring="drop wall chip at "$w;
-	if (LastWall == none) lastwallspot = to-vector(Rotation)*32;
+	local float dist;
 
-	//log(logstring);
-	if(bNewWall || lastwallsize > maxwall)
-      {
-        LastWall=spawn(class'UTron.Wall',,,to);
-        bNewwall=false;
-        LastWall.Creator=self;
-        if (PlayerReplicationInfo != None && PlayerReplicationInfo.Team == 1)
-            LastWall.Skin = Texture'UTron.Skins.WallRedTexture';
-        else
-            LastWall.Skin = Texture'UTron.Skins.WallBlueTexture';
-        LastWall.MultiSkins[0] = LastWall.Skin;
-        LastWall.SetTimer(trailtime,false);
-      }
+	dist = VSize((to - LastWallSpot) * vect(1,1,0));
+	if (dist < 4.0)
+		return;
 
-	LastWallSize=LastWall.SizeWall(LastWallSpot,to);
+	if (bNewWall || LastWall == None || dist > maxwall)
+	{
+		LastWall = Spawn(class'UTron.Wall',,, (LastWallSpot + to) * 0.5, rotator(to - LastWallSpot));
+		bNewWall = false;
+		if (LastWall != None)
+		{
+			LastWall.Creator = self;
+			LastWall.Skin = WallTexture;
+			LastWall.MultiSkins[0] = WallTexture;
+			if (trailtime > 0)
+				LastWall.SetTimer(trailtime, false);
+		}
+	}
 
-	if(lastwallsize > maxwall || to==location )
-
-	  {
-	    lastwallspot=to;
-	    bNewWall=true;
-	    lastwall.SetCollisionSize(lastwallsize/2,maxwall/2);
-	  }
+	if (LastWall != None)
+	{
+		LastWallSize = LastWall.SizeWall(LastWallSpot, to);
+		if (LastWallSize >= maxwall)
+		{
+			LastWallSpot = to;
+			bNewWall = true;
+		}
+	}
 }
 
 // makes all the player's walls fade out
@@ -1015,7 +1003,7 @@ ignores SeePlayer, HearNoise;
 
 		DesiredRotation = ViewRotation; //save old rotation
 		DesiredRotation.Pitch=0;
-		ViewRotation.Pitch += 32.0 * DeltaTime * aLookUp;
+		ViewRotation.Pitch += 19.2 * DeltaTime * aLookUp;
 		ViewRotation.Pitch = ViewRotation.Pitch & 65535;
 		If ((ViewRotation.Pitch > 18000) && (ViewRotation.Pitch < 49152))
 		{
@@ -1024,7 +1012,7 @@ ignores SeePlayer, HearNoise;
 			else
 				ViewRotation.Pitch = 49152;
 		}
-		ViewRotation.Yaw += 32.0 * DeltaTime * aTurn;
+		ViewRotation.Yaw += 19.2 * DeltaTime * aTurn;
 		ViewShake(deltaTime);
 		ViewFlash(deltaTime);
 
@@ -1126,6 +1114,8 @@ static function SetMultiSkin( Actor SkinActor, string SkinName, string FaceName,
 
 defaultproperties
 {
+      DrawScale=1.800000
+      ScaleGlow=155.000000
       bTurnedLeftLastTime=False
       bTurnedRightLastTime=False
       DistanceTravelledSinceLastTurn=0.000000
@@ -1147,7 +1137,7 @@ defaultproperties
       Skins(2)=None
       Skins(3)=None
       trailtime=0.000000
-      maxwall=4096.000000
+      maxwall=2048.000000
       bNewWall=True
       StatusDoll=None
       StatusBelt=None
@@ -1155,6 +1145,6 @@ defaultproperties
       SelectionMesh="UTron.CyclePawn"
       PlayerReStartState="TrailBike"
       MenuName="LightCycle Vehicle"
-      CollisionRadius=20.000000
-      CollisionHeight=36.000000
+      CollisionRadius=35.000000
+      CollisionHeight=32.000000
 }

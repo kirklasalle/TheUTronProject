@@ -6,10 +6,10 @@
 class LightCycleGame extends TeamGamePlus	//UTronTournamentGameInfo
  Config(UTronProject);
 //----------cycle walls-------------------------------------------------
-#exec texture IMPORT NAME=WallBlueTexture FILE=Textures\BlueTexture.pcx GROUP=Skins FLAGS=2
-#exec texture IMPORT NAME=WallBlueTexture FILE=Textures\BlueTexture.pcx GROUP=Skins PALETTE=WallBlueTexture
-#exec texture IMPORT NAME=WallRedTexture FILE=Textures\RedTexture.pcx GROUP=Skins FLAGS=2
-#exec texture IMPORT NAME=WallRedTexture FILE=Textures\RedTexture.pcx GROUP=Skins PALETTE=WallRedTexture
+#exec TEXTURE IMPORT NAME=WallBlueTexture FILE=Textures\BlueTexture.pcx GROUP=Skins LODSET=2
+#exec TEXTURE IMPORT NAME=WallRedTexture FILE=Textures\RedTexture.pcx GROUP=Skins LODSET=2
+#exec TEXTURE IMPORT NAME=WallGreenTexture FILE=Textures\GreenTexture.pcx GROUP=Skins LODSET=2
+#exec TEXTURE IMPORT NAME=WallYellowTexture FILE=Textures\YellowTexture.pcx GROUP=Skins LODSET=2
 
 //#exec texture IMPORT NAME=LightCycleBlue FILE=Textures\LightCycleBlue.PCX //GROUP=Skins LODSET=2
 //#exec texture IMPORT NAME=LightCycleRed FILE=Textures\LightCycleRed.PCX //GROUP=Skins LODSET=2
@@ -144,14 +144,14 @@ function bool RestartPlayer( pawn aPlayer )	 {
 defaultproperties
 {
       bPause=False
-      WallTexture(0)=Texture'UTron.Skins.WallBlueTexture'
-      WallTexture(1)=None
-      WallTexture(2)=None
-      WallTexture(3)=None
-      TeamCycleSkins(0)=None
-      TeamCycleSkins(1)=None
-      TeamCycleSkins(2)=None
-      TeamCycleSkins(3)=None
+      WallTexture(0)=Texture'UTron.Skins.WallRedTexture'
+      WallTexture(1)=Texture'UTron.Skins.WallBlueTexture'
+      WallTexture(2)=Texture'UTron.Skins.WallGreenTexture'
+      WallTexture(3)=Texture'UTron.Skins.WallYellowTexture'
+      TeamCycleSkins(0)=Texture'UTron.Skins.JLightCycleR_01'
+      TeamCycleSkins(1)=Texture'UTron.Skins.JLightCycleB_01'
+      TeamCycleSkins(2)=Texture'UTron.Skins.JLightCycleG_01'
+      TeamCycleSkins(3)=Texture'UTron.Skins.JLightCycleY_01'
       MaxTeams=4
       GoalTeamScore=0.000000
       MaxTeamSize=4

@@ -82,12 +82,34 @@ function PostBeginPlay()
   showTeammates = true;
 }
 
+simulated function HUDSetup(canvas canvas)
+{
+	Super.HUDSetup(canvas);
+	Scale = FClamp((HUDScale * Canvas.ClipX) / 1280.0, 0.5, 2.5);
+}
+
 simulated function DrawTeam(Canvas Canvas, TeamInfo TI)
 {
-      if (PlayerOwner.bBehindView)
-      {
-        super.DrawTeam(Canvas, TI);
-      }
+	local float XL, YL, IconSize, IconX, IconY, TextX, TextY;
+
+	if (TI != None && TI.Size > 0)
+	{
+		IconSize = 48.0 * FClamp(Scale, 0.6, 2.0);
+		Canvas.Font = MyFonts.GetHugeFont(Canvas.ClipX);
+		Canvas.DrawColor = TeamColor[TI.TeamIndex];
+
+		IconX = Canvas.ClipX - IconSize - 16.0 * Scale;
+		IconY = Canvas.ClipY - (180.0 + 56.0 * TI.TeamIndex) * Scale;
+
+		Canvas.SetPos(IconX, IconY);
+		Canvas.DrawTile(TeamIcon[TI.TeamIndex], IconSize, IconSize, 0, 0, 1024, 1024);
+
+		Canvas.StrLen(int(TI.Score), XL, YL);
+		TextX = IconX - XL - 8.0 * Scale;
+		TextY = IconY + (IconSize - YL) * 0.5;
+		Canvas.SetPos(TextX, TextY);
+		Canvas.DrawText(int(TI.Score), false);
+	}
 }
 
 Function Tick (float Deltatime)
