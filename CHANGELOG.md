@@ -6,6 +6,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [1.0.0-Beta.7] — 2026-10-31
+
+### Added & Enhanced — Three Core Game Domains & Menu Architecture
+- **Discs of UTron Arcade (`UTronDOT`):**
+  - Updated GameName to `"Discs of UTron Arcade"` in Domain Type dropdown.
+  - Multi-combatant arena expansion (up to 4 combatants) with Sark boss level logic.
+  - Guaranteed auto-equipping of signature **Deadly Disc** and **Jai-Lai** weapons upon spawn/restart.
+- **UTron Arcade Classic (`UTronArcadeClassic`):**
+  - Integrated full 4-directional discipline selection: Light Cycles, Battle Tanks, Gridbug Hive, and MCP Core Boss battle penetrating the rotating shield wall.
+  - Arcade 3-life progression with bonus life every 10,000 points, arcade scoreboard integration, and authentic MCP entrance voice lines.
+- **UTron Redigitized (`UTronRedigitized`):**
+  - Open World Server HUB total conversion game mode connecting seamless sector portals.
+  - Integrated Robin Bussell's Living Tile & Automata Manager (`UTronLivingTileManager`) for synchronized logic grids, clock ticks, and environmental puzzles.
+  - Integrated Conversational AI & AIML Bridge (`UTronAIMLBridge`) for interactive NPC dialogue and Central Scrutiniser guidance.
+  - Canonical Short Film storyline quest: escape to the real world through the I/O pipeline using the portable digitizer in a high-performance Tron vehicle while pursued by an upgraded MCP.
+  - Modular open-world/open-source quest architecture allowing community modders and AI agents to author and attach custom sector storylines.
+- **Menu System & Localization Alignment:**
+  - Corrected `"UTron Game Domian"` typo to `"UTron Game Domain"` across `UTronStartMatchCW`, `UTronMenuStartMatchCW`, and `UTronStartGameCW`.
+  - Registered all game types and preferences in `System/UTronProject.int` and `System/UTron.int` across engine (`G:\UnrealTournament\`) and repo paths.
+
+---
+
 ## [1.0.0-Beta.6] — 2026-10-31
 
 ### Added & Fixed — Film-Accurate Wall Geometry, Spawn Clearance, Speed Mechanics & Controls

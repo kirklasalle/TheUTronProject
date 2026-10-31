@@ -66,6 +66,54 @@ function StartMatch()
 	Super.Startmatch();
 }
 
+function AddDefaultInventory(pawn PlayerPawn)
+{
+    local Weapon NewWeapon;
+    local Inventory Inv, NextInv;
+
+    if (PlayerPawn.IsA('Spectator') || (bRequireReady && (CountDown > 0)))
+        return;
+
+    // Clear generic weapons
+    for (Inv = PlayerPawn.Inventory; Inv != None; Inv = NextInv)
+    {
+        NextInv = Inv.Inventory;
+        if (Inv.IsA('ImpactHammer') || Inv.IsA('Enforcer') || Inv.IsA('Translocator'))
+        {
+            PlayerPawn.DeleteInventory(Inv);
+            Inv.Destroy();
+        }
+    }
+
+    // Equip Discs of UTron Arcade signature weapons
+    GiveWeapon(PlayerPawn, "UTron.DeadlyDisc");
+    GiveWeapon(PlayerPawn, "UTron.JaiLai");
+
+    NewWeapon = Weapon(PlayerPawn.FindInventoryType(class'UTron.DeadlyDisc'));
+    if (NewWeapon != None)
+    {
+        PlayerPawn.Weapon = NewWeapon;
+        PlayerPawn.PendingWeapon = None;
+        NewWeapon.Instigator = PlayerPawn;
+        NewWeapon.BringUp();
+        if (PlayerPawn.IsA('PlayerPawn'))
+            PlayerPawn(PlayerPawn).ChangedWeapon();
+    }
+}
+
+function bool RestartPlayer(pawn aPlayer)
+{
+    local bool bSuccess;
+    bSuccess = Super.RestartPlayer(aPlayer);
+    if (bSuccess && aPlayer != None)
+    {
+        aPlayer.Health = aPlayer.Default.Health;
+        aPlayer.bHidden = False;
+        AddDefaultInventory(aPlayer);
+    }
+    return bSuccess;
+}
+
 defaultproperties
 {
       PointsPerKill=100
@@ -75,7 +123,7 @@ defaultproperties
       NumGhosts=0
       AltStartupMessage=""
       LocalPlayer=None
-      maxcombatants=2
+      maxcombatants=4
       WaitTimeout=10
       FriendlyFireScale=1.000000
       MaxTeams=4
@@ -90,5 +138,5 @@ defaultproperties
       BotMenuType="UTronMenu.UTronBotConfigSClient"
       RulesMenuType="UTronMenu.UTronRulesCWindow"
       MapListType=Class'UTron.DOTMaplist'
-      GameName="UTron Arcade"
+      GameName="Discs of UTron Arcade"
 }

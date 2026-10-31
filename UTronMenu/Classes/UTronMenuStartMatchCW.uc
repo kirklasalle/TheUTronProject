@@ -334,6 +334,6 @@ defaultproperties
       CategoryCombo=None
       CategoryText=""
       CategoryHelp=""
-      GeneralText="UTron Game Domian"
+      GeneralText="UTron Game Domain"
       LastCategory=""
 }

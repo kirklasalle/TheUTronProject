@@ -369,6 +369,6 @@ defaultproperties
       CategoryCombo=None
       CategoryText="Category:"
       CategoryHelp="Select a category of gametype!"
-      GeneralText="UTron Game Domian"
+      GeneralText="UTron Game Domain"
       LastCategory=""
 }

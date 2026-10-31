@@ -1,0 +1,43 @@
+[General]
+Start=UTron(Starting)
+Exit=UTron (Exiting)
+Run=UTron (Running)
+Product=UTron
+Copyright=Copyright 2000 ViRTUAL INTERACTiVE
+Engine=Unreal Engine
+
+[Public]
+Object=(Name=UTron.UTronDOT,Class=Class,MetaClass=Botpack.TournamentGameInfo,Description="UTron Game Domain")
+Object=(Name=UTron.UTronArcadeClassic,Class=Class,MetaClass=Botpack.TournamentGameInfo,Description="UTron Game Domain")
+Object=(Name=UTron.UTronRedigitized,Class=Class,MetaClass=Botpack.TournamentGameInfo,Description="UTron Game Domain")
+Object=(Name=UTron.UTronDDA,Class=Class,MetaClass=Botpack.TournamentGameInfo,Description="UTron Game Domain")
+
+Object=(Name=UTron.EnergyORB,Class=Class,MetaClass=UTron.UTronTournamentWeapon,Description="EnergyORB")
+Object=(Name=UTron.MPLP,Class=Class,MetaClass=UTron.UTronTournamentWeapon,Description="MPLP")
+Object=(Name=UTron.DeadlyDisc,Class=Class,MetaClass=UTron.UTronTournamentWeapon,Description="Deadly Disc")
+Object=(Name=UTron.JaiLai,Class=Class,MetaClass=UTron.UTronTournamentWeapon,Description="JaiLai")
+Object=(Name=UTron.GuardStaff,Class=Class,MetaClass=UTron.UTronTournamentWeapon,Description="Guard Staff")
+Object=(Name=UTron.EMP,Class=Class,MetaClass=Botpack.UTronTournamentWeapon,Description="EMP")
+
+Object=(Name=UTron.DiskAmmo,Class=Class,MetaClass=Botpack.TournamentAmmo,Description="Disk Ammo")
+Object=(Name=UTron.DiscArena,Class=Class,MetaClass=Engine.Mutator,Description="UTron Disk Arena")
+
+Preferences=(Caption="Deadly Disc Arena",Parent="GameTypes",Class=UTron.UTronTeamGame,Immediate=True)
+Preferences=(Caption="Discs of UTron Arcade",Parent="GameTypes",Class=UTron.UTronDOT,Immediate=True)
+Preferences=(Caption="UTron Arcade Classic",Parent="GameTypes",Class=UTron.UTronArcadeClassic,Immediate=True)
+Preferences=(Caption="UTron Redigitized",Parent="GameTypes",Class=UTron.UTronRedigitized,Immediate=True)
+Preferences=(Caption="LightCycle Arena",Parent="GameTypes",Class=UTron.LightCycleGame,Immediate=True)
+
+[Public]
+Object=(Name=UTron.Flynn,Class=Class,MetaClass=UTron.UTronTournamentPlayer,Description="Flynn")
+Object=(Name=UTron.Tron,Class=Class,MetaClass=UTron.UTronTournamentPlayer,Description="Tron")
+Object=(Name=UTron.Guard,Class=Class,MetaClass=UTron.UTronTournamentPlayer,Description="Guard")
+Object=(Name=UTron.Sark,Class=Class,MetaClass=UTron.UTronTournamentPlayer,Description="Sark")
+Object=(Name=UTron.Recognizer,Class=Class,MetaClass=UTron.UTronTournamentPlayer,Description="Recognizer")
+
+Object=(Name=UTron.FlynnBot,Class=Class,MetaClass=UTron.UTronMaleBotPlus,Description="Flynn Beta")
+Object=(Name=UTron.TronBot,Class=Class,MetaClass=UTron.UTronMaleBotPlus,Description="Tron Beta")
+Object=(Name=UTron.GuardBot,Class=Class,MetaClass=UTron.UTronMaleBotPlus,Description="Guard Beta")
+Object=(Name=UTron.SarkBot,Class=Class,MetaClass=UTron.UTronMaleBotPlus,Description="Sark Beta")
+Object=(Name=UTron.RecognizerBot,Class=Class,MetaClass=UTron.UTronMaleBotPlus,Description="Recognzer Beta")
+
