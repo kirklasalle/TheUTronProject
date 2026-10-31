@@ -155,16 +155,77 @@ function AddMapsByPrefix(string Prefix)
 
 function IterateMaps(string DefaultMap)
 {
+	local string GName;
+
 	MapCombo.Clear();
 
-	// Add maps for current GameClass prefix
-	if (BotmatchParent.GameClass != None && BotmatchParent.GameClass.Default.MapPrefix != "")
-		AddMapsByPrefix(BotmatchParent.GameClass.Default.MapPrefix);
+	if (BotmatchParent.GameClass != None)
+		GName = BotmatchParent.GameClass.Default.GameName;
 
-	// Ensure all UTron project map categories are populated
-	AddMapsByPrefix("DOT");
-	AddMapsByPrefix("DM-UTron");
-	AddMapsByPrefix("UTron");
+	if (GName ~= "UTron Arcade Classic" || (BotmatchParent.GameClass != None && ClassIsChildOf(BotmatchParent.GameClass, class'UTron.UTronArcadeClassic')))
+	{
+		// UTron Arcade Classic: Tank maps, Gridbug maps, Light cycle maps, and MCP maps
+		AddMapsByPrefix("UTron-Tank-");
+		AddMapsByPrefix("Tank-");
+		AddMapsByPrefix("Cycle-");
+		AddMapsByPrefix("UTron-LC-");
+		AddMapsByPrefix("DDA-Tron_BikeGame_");
+		AddMapsByPrefix("UTron-DDA-LC-");
+		AddMapsByPrefix("Gridbug-");
+		AddMapsByPrefix("UTron-Gridbug-");
+		AddMapsByPrefix("Bug-");
+		AddMapsByPrefix("AS-Tron-Command-Center");
+		AddMapsByPrefix("AS-UTron-Beta-CommandCenter");
+		AddMapsByPrefix("UTron-AST-");
+		AddMapsByPrefix("MCP-");
+		AddMapsByPrefix("UTron-MCP-");
+	}
+	else if (GName ~= "Discs of UTron Arcade" || (BotmatchParent.GameClass != None && ClassIsChildOf(BotmatchParent.GameClass, class'UTron.UTronDOT')))
+	{
+		// Discs of UTron Arcade: DOT maps, Discs of Tron maps, and Jai-Lai maps
+		AddMapsByPrefix("DOT-");
+		AddMapsByPrefix("DM-Discs_Of_Tron");
+		AddMapsByPrefix("UTron-DDA-Discs_Of_Tron");
+		AddMapsByPrefix("UTron-DDA-Disc_of_UTron");
+		AddMapsByPrefix("JL-");
+		AddMapsByPrefix("UTron-JL-");
+	}
+	else if (GName ~= "Deadly Disc Arena" || (BotmatchParent.GameClass != None && ClassIsChildOf(BotmatchParent.GameClass, class'UTron.UTronDDA')))
+	{
+		// Deadly Discs Arena: DDA maps
+		AddMapsByPrefix("DDA-");
+		AddMapsByPrefix("UTron-DDA-");
+	}
+	else if (GName ~= "UTron Redigitized" || (BotmatchParent.GameClass != None && ClassIsChildOf(BotmatchParent.GameClass, class'UTron.UTronRedigitized')) || GName ~= "UTron Match" || (BotmatchParent.GameClass != None && ClassIsChildOf(BotmatchParent.GameClass, class'UTron.UTronGameInfo')))
+	{
+		// UTron Redigitized: IO maps, hub maps, and all other UTron / Tron adventure & DM maps
+		AddMapsByPrefix("UTron-IO-");
+		AddMapsByPrefix("UTronIntro-IO-");
+		AddMapsByPrefix("DM-Tron-IOTower-42");
+		AddMapsByPrefix("DM-UTron-IOTower-42");
+		AddMapsByPrefix("UTron-BootSector-");
+		AddMapsByPrefix("DC-");
+		AddMapsByPrefix("UTron-DC-");
+		AddMapsByPrefix("DM-Tron-Citytest");
+		AddMapsByPrefix("DM-UTron-Citytest");
+		AddMapsByPrefix("DOM-UTron");
+		AddMapsByPrefix("DOM-UTRON");
+		AddMapsByPrefix("Dom-UTron");
+		AddMapsByPrefix("Dom-Tron");
+		AddMapsByPrefix("DOM-Utron");
+		AddMapsByPrefix("DM-UTron");
+		AddMapsByPrefix("DM-Tron");
+		AddMapsByPrefix("UTron-DiskArena");
+		AddMapsByPrefix("UTron1-");
+		AddMapsByPrefix("UTron5-");
+	}
+	else
+	{
+		if (BotmatchParent.GameClass != None && BotmatchParent.GameClass.Default.MapPrefix != "")
+			AddMapsByPrefix(BotmatchParent.GameClass.Default.MapPrefix);
+		else
+			AddMapsByPrefix("DM");
+	}
 
 	MapCombo.Sort();
 

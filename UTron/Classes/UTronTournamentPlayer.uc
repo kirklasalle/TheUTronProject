@@ -73,6 +73,68 @@ replication
 */
 //---------------------------------------------------------------------------------------
 
+event PostBeginPlay()
+{
+    Super.PostBeginPlay();
+    EnsureDeadlyDisc();
+}
+
+event Possess()
+{
+    Super.Possess();
+    EnsureDeadlyDisc();
+}
+
+event TravelPostAccept()
+{
+    Super.TravelPostAccept();
+    EnsureDeadlyDisc();
+}
+
+function EnsureDeadlyDisc()
+{
+    local Weapon Disc;
+    local Inventory Inv, NextInv;
+
+    if (Role < ROLE_Authority || IsA('Spectator') || IsA('CyclePawn'))
+        return;
+
+    // Delete any generic UT weapons if present
+    for (Inv = Inventory; Inv != None; Inv = NextInv)
+    {
+        NextInv = Inv.Inventory;
+        if (Inv.IsA('ImpactHammer') || Inv.IsA('Enforcer') || Inv.IsA('Translocator'))
+        {
+            DeleteInventory(Inv);
+            Inv.Destroy();
+        }
+    }
+
+    // Find or spawn the Deadly Disc
+    Disc = Weapon(FindInventoryType(class'UTron.DeadlyDisc'));
+    if (Disc == None)
+    {
+        Disc = Spawn(class'UTron.DeadlyDisc', Self);
+        if (Disc != None)
+        {
+            Disc.Instigator = Self;
+            Disc.BecomeItem();
+            AddInventory(Disc);
+            Disc.GiveAmmo(Self);
+            Disc.SetHand(Handedness);
+        }
+    }
+
+    if (Disc != None && (Weapon == None || !Weapon.IsA('DeadlyDisc')))
+    {
+        PendingWeapon = None;
+        Weapon = Disc;
+        Disc.Instigator = Self;
+        Disc.BringUp();
+        ChangedWeapon();
+    }
+}
+
 function ReplicateMove
 (
 	float DeltaTime,
@@ -691,6 +753,7 @@ ignores SeePlayer, HearNoise, KilledBy, Bump, HitWall, HeadZoneChange, FootZoneC
             if ( Mesh != None )
                 PlayWaiting();
             ClientReStart();
+            EnsureDeadlyDisc();
         }
     }
 

@@ -6,6 +6,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [1.0.0-Beta.8] — 2026-10-31
+
+### Added & Fixed — Map Filtering by Game Domain, Tronmatch Legacy Fix & Universal Deadly Disc Auto-Equip
+- **Legacy `UTron.Tronmatch` Game Class (`Tronmatch.uc`):**
+  - Created compatibility class `UTron.Tronmatch` extending `UTronGameInfo`.
+  - Instantly resolves package import failures across **22 classic UTron maps** (e.g. `DM-UTron1-Beta7`, `DM-Tron1-Beta3`, `DM-UTron-DiskArena-BETA4`, `UTron-BootSector-1`, `UTron-DiskArena`, etc.) that stored `DefaultGameType=Class'UTron.Tronmatch'` in their `LevelInfo`.
+  - Resolves UnrealEd 2.2 crashes when opening or previewing legacy maps.
+- **Game Domain Map Filtering (`UTronMenu`):**
+  - Updated `IterateMaps()` in `UTronMenuStartMatchClientWindow`, `UTronStartGameCW`, and `LoadMapList()` in `UTronMenuMapListCW` to filter maps strictly by the active Domain Type:
+    - **UTron Arcade Classic:** Displays exclusively Tank maps (`UTron-Tank-`), Gridbug maps (`Gridbug-`, `Bug-`), Light Cycle maps (`Cycle-`, `UTron-LC-`, `DDA-Tron_BikeGame_`), and MCP Boss maps (`AS-Tron-Command-Center`, `AS-UTron-Beta-CommandCenter`, `UTron-AST-`, `MCP-`).
+    - **Discs of UTron Arcade:** Displays exclusively DOT maps (`DOT-`), Discs of Tron maps (`DM-Discs_Of_Tron`, `UTron-DDA-Discs_Of_Tron`, `UTron-DDA-Disc_of_UTron`), and Jai-Lai series battle maps (`JL-`, `UTron-JL-`).
+    - **Deadly Discs Arena:** Displays exclusively DDA maps (`DDA-` and `UTron-DDA-`).
+    - **UTron Redigitized:** Displays IO pipeline maps (`UTron-IO-`, `*IOTower*`, `UTron-BootSector-`), City & Hub maps (`DC-`, `UTron-DC-`, `*Citytest*`), and all digital frontier / adventure / DOM / DM maps.
+- **Universal Deadly Disc Auto-Equip & Weapon Priority:**
+  - Implemented authoritative `EnsureDeadlyDisc()` in `UTronTournamentPlayer.uc` executing across `PostBeginPlay()`, `Possess()`, `TravelPostAccept()`, and respawn, guaranteeing the Deadly Disc is always present and active on all player pawns.
+  - Corrected empty `AddDefaultInventory` in `UTronDDA.uc`, stripping generic UT weapons (`ImpactHammer`, `Enforcer`, `Translocator`) and auto-equipping `DeadlyDisc`.
+  - Added clean default weapon provisioning to `UTronArcadeGame.uc` and `UTronDM.uc`.
+
+---
+
 ## [1.0.0-Beta.7] — 2026-10-31
 
 ### Added & Enhanced — Three Core Game Domains & Menu Architecture

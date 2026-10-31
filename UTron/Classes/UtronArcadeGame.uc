@@ -150,13 +150,35 @@ function PreCacheReferences()
 function AddDefaultInventory( pawn PlayerPawn )
 {
      local Weapon NewWeapon;
+     local Inventory Inv, NextInv;
      local Bot B;
 
      if ( PlayerPawn.IsA('UTronSpectator') || (bRequireReady && (CountDown > 0)) )
           return;
 
+     // Clear generic weapons
+     for (Inv = PlayerPawn.Inventory; Inv != None; Inv = NextInv)
+     {
+         NextInv = Inv.Inventory;
+         if (Inv.IsA('ImpactHammer') || Inv.IsA('Enforcer') || Inv.IsA('Translocator'))
+         {
+             PlayerPawn.DeleteInventory(Inv);
+             Inv.Destroy();
+         }
+     }
+
      // Spawn Deadly Disc
-    GiveWeapon(PlayerPawn, "UTron.DeadlyDisc");
+     GiveWeapon(PlayerPawn, "UTron.DeadlyDisc");
+     NewWeapon = Weapon(PlayerPawn.FindInventoryType(class'UTron.DeadlyDisc'));
+     if (NewWeapon != None)
+     {
+         PlayerPawn.Weapon = NewWeapon;
+         PlayerPawn.PendingWeapon = None;
+         NewWeapon.Instigator = PlayerPawn;
+         NewWeapon.BringUp();
+         if (PlayerPawn.IsA('PlayerPawn'))
+             PlayerPawn(PlayerPawn).ChangedWeapon();
+     }
 
 
 /*		//no translocator in UTron - may do something later

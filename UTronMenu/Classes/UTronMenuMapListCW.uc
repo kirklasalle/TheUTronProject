@@ -151,18 +151,75 @@ function AddMapsByPrefixToExclude(string Prefix)
 
 function LoadMapList()
 {
-	local string MapName;
+	local string MapName, GName;
 	local int i, IncludeCount;
 	local UMenuMapList L;
 
 	Exclude.Items.Clear();
 
-	if (BotmatchParent.GameClass != None && BotmatchParent.GameClass.Default.MapPrefix != "")
-		AddMapsByPrefixToExclude(BotmatchParent.GameClass.Default.MapPrefix);
+	if (BotmatchParent.GameClass != None)
+		GName = BotmatchParent.GameClass.Default.GameName;
 
-	AddMapsByPrefixToExclude("DOT");
-	AddMapsByPrefixToExclude("DM-UTron");
-	AddMapsByPrefixToExclude("UTron");
+	if (GName ~= "UTron Arcade Classic" || (BotmatchParent.GameClass != None && ClassIsChildOf(BotmatchParent.GameClass, class'UTron.UTronArcadeClassic')))
+	{
+		AddMapsByPrefixToExclude("UTron-Tank-");
+		AddMapsByPrefixToExclude("Tank-");
+		AddMapsByPrefixToExclude("Cycle-");
+		AddMapsByPrefixToExclude("UTron-LC-");
+		AddMapsByPrefixToExclude("DDA-Tron_BikeGame_");
+		AddMapsByPrefixToExclude("UTron-DDA-LC-");
+		AddMapsByPrefixToExclude("Gridbug-");
+		AddMapsByPrefixToExclude("UTron-Gridbug-");
+		AddMapsByPrefixToExclude("Bug-");
+		AddMapsByPrefixToExclude("AS-Tron-Command-Center");
+		AddMapsByPrefixToExclude("AS-UTron-Beta-CommandCenter");
+		AddMapsByPrefixToExclude("UTron-AST-");
+		AddMapsByPrefixToExclude("MCP-");
+		AddMapsByPrefixToExclude("UTron-MCP-");
+	}
+	else if (GName ~= "Discs of UTron Arcade" || (BotmatchParent.GameClass != None && ClassIsChildOf(BotmatchParent.GameClass, class'UTron.UTronDOT')))
+	{
+		AddMapsByPrefixToExclude("DOT-");
+		AddMapsByPrefixToExclude("DM-Discs_Of_Tron");
+		AddMapsByPrefixToExclude("UTron-DDA-Discs_Of_Tron");
+		AddMapsByPrefixToExclude("UTron-DDA-Disc_of_UTron");
+		AddMapsByPrefixToExclude("JL-");
+		AddMapsByPrefixToExclude("UTron-JL-");
+	}
+	else if (GName ~= "Deadly Disc Arena" || (BotmatchParent.GameClass != None && ClassIsChildOf(BotmatchParent.GameClass, class'UTron.UTronDDA')))
+	{
+		AddMapsByPrefixToExclude("DDA-");
+		AddMapsByPrefixToExclude("UTron-DDA-");
+	}
+	else if (GName ~= "UTron Redigitized" || (BotmatchParent.GameClass != None && ClassIsChildOf(BotmatchParent.GameClass, class'UTron.UTronRedigitized')) || GName ~= "UTron Match" || (BotmatchParent.GameClass != None && ClassIsChildOf(BotmatchParent.GameClass, class'UTron.UTronGameInfo')))
+	{
+		AddMapsByPrefixToExclude("UTron-IO-");
+		AddMapsByPrefixToExclude("UTronIntro-IO-");
+		AddMapsByPrefixToExclude("DM-Tron-IOTower-42");
+		AddMapsByPrefixToExclude("DM-UTron-IOTower-42");
+		AddMapsByPrefixToExclude("UTron-BootSector-");
+		AddMapsByPrefixToExclude("DC-");
+		AddMapsByPrefixToExclude("UTron-DC-");
+		AddMapsByPrefixToExclude("DM-Tron-Citytest");
+		AddMapsByPrefixToExclude("DM-UTron-Citytest");
+		AddMapsByPrefixToExclude("DOM-UTron");
+		AddMapsByPrefixToExclude("DOM-UTRON");
+		AddMapsByPrefixToExclude("Dom-UTron");
+		AddMapsByPrefixToExclude("Dom-Tron");
+		AddMapsByPrefixToExclude("DOM-Utron");
+		AddMapsByPrefixToExclude("DM-UTron");
+		AddMapsByPrefixToExclude("DM-Tron");
+		AddMapsByPrefixToExclude("UTron-DiskArena");
+		AddMapsByPrefixToExclude("UTron1-");
+		AddMapsByPrefixToExclude("UTron5-");
+	}
+	else
+	{
+		if (BotmatchParent.GameClass != None && BotmatchParent.GameClass.Default.MapPrefix != "")
+			AddMapsByPrefixToExclude(BotmatchParent.GameClass.Default.MapPrefix);
+		else
+			AddMapsByPrefixToExclude("DM");
+	}
 
 	// Now load the current maplist into Include, and remove them from Exclude.
 	Include.Items.Clear();

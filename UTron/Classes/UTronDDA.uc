@@ -41,7 +41,39 @@ function bool CheckReplacement(Actor Other, out byte bSuperRelevant)
 
 
 // player gets no equip by default
-function AddDefaultInventory( pawn PlayerPawn ) { }
+function AddDefaultInventory(pawn PlayerPawn)
+{
+    local Weapon NewWeapon;
+    local Inventory Inv, NextInv;
+
+    if (PlayerPawn.IsA('Spectator') || (bRequireReady && (CountDown > 0)))
+        return;
+
+    // Clear generic weapons
+    for (Inv = PlayerPawn.Inventory; Inv != None; Inv = NextInv)
+    {
+        NextInv = Inv.Inventory;
+        if (Inv.IsA('ImpactHammer') || Inv.IsA('Enforcer') || Inv.IsA('Translocator'))
+        {
+            PlayerPawn.DeleteInventory(Inv);
+            Inv.Destroy();
+        }
+    }
+
+    // Give signature Deadly Disc
+    GiveWeapon(PlayerPawn, "UTron.DeadlyDisc");
+
+    NewWeapon = Weapon(PlayerPawn.FindInventoryType(class'UTron.DeadlyDisc'));
+    if (NewWeapon != None)
+    {
+        PlayerPawn.Weapon = NewWeapon;
+        PlayerPawn.PendingWeapon = None;
+        NewWeapon.Instigator = PlayerPawn;
+        NewWeapon.BringUp();
+        if (PlayerPawn.IsA('PlayerPawn'))
+            PlayerPawn(PlayerPawn).ChangedWeapon();
+    }
+}
 
 event prebeginplay()
 {
@@ -107,9 +139,11 @@ event PostLogin( playerpawn NewPlayer )
 function bool RestartPlayer( pawn aPlayer )	
 {
 	local Bot B;
-	local bool bDDAPlayer;
+	local bool bSuccess;
 	
-	//bBehindViewAll=False;
+	if (aPlayer == None)
+		return false;
+
 	aPlayer.DamageScaling = aPlayer.Default.DamageScaling;
 	B = Bot(aPlayer);
 	if ( (B != None) 
@@ -119,12 +153,14 @@ function bool RestartPlayer( pawn aPlayer )
 		aPlayer.Destroy();
 		return false;
 	}
-	return Super.RestartPlayer(aPlayer);
-	
-	bDDAPlayer = BringRoleWindow(aPlayer);
-	
-	if (aPlayer.IsA('UTronTournamentPlayer') && bDDAPlayer)
-		TournamentPlayer(aPlayer).StartSpot = FindWaitingRoom(); // Go to waiting room when die
+	bSuccess = Super.RestartPlayer(aPlayer);
+	if (bSuccess && aPlayer != None)
+	{
+		aPlayer.Health = aPlayer.Default.Health;
+		aPlayer.bHidden = False;
+		AddDefaultInventory(aPlayer);
+	}
+	return bSuccess;
 }
 
 function bool BringRoleWindow(pawn aPlayer)
