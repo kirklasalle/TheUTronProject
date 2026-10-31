@@ -28,21 +28,31 @@ event playerpawn Login
 )
 {
 	local PlayerPawn NewPlayer;
+	local string InClass, InTeam;
 
-	//need to handle this login differently so a player can spawn and use a lighcycle pickup
-	// and then call the cycle spawn effect.
+	InClass = ParseOption(Options, "Class");
+	InTeam = ParseOption(Options, "Team");
+
 	if (class<CyclePawn>(SpawnClass)==none)
 		SpawnClass=class'CyclePawn';
 
-    //Let player login as cyclepawn and hide mesh in tick.
-	//spawn temp player mesh with ownerskin, CycleMorphmesh
-	//call cycle spawn effect, destroy CycleMorphmesh
-	//and end tick, then show cycle, I hope that makes sence.
-
 	NewPlayer = Super.Login(Portal, Options, Error, SpawnClass);
+
+	if (CyclePawn(NewPlayer) != None)
+	{
+		CyclePawn(NewPlayer).OriginalPlayerClass = InClass;
+		if (InTeam != "")
+			CyclePawn(NewPlayer).OriginalPlayerTeam = byte(InTeam);
+		else if (InClass ~= "UTron.Guard" || InClass ~= "UTron.Sark" || InClass ~= "Guard" || InClass ~= "Sark")
+			CyclePawn(NewPlayer).OriginalPlayerTeam = 0; // Red
+		else
+			CyclePawn(NewPlayer).OriginalPlayerTeam = 1; // Default Blue
+		CyclePawn(NewPlayer).setTeamSkin();
+	}
 
 	return NewPlayer;
 }
+
 /*
 //--------------------------------------------
 // Don't know if we'll need to use a pickup or just some decoration
@@ -136,6 +146,7 @@ function bool RestartPlayer( pawn aPlayer )	 {
 		SetLocation(NewLocation);
 		CyclePawn(aPlayer).bDontDropWallThisTick=true;
 		CyclePawn(aPlayer).DistanceTravelledSinceLastTurn=0;
+		CyclePawn(aPlayer).setTeamSkin();
 	}
 
 	return foundStart;

@@ -36,7 +36,11 @@ var float RotationMomentum;		// rotation builds up
 var rotator OldActorRotation;
 
 // light cycle trail vars
-var Wall LastWall;		// the last wall the player dropped
+var Wall LastWall;
+var Wall ActiveWall;
+var byte CurrentAppliedTeam;
+var string OriginalPlayerClass;
+var byte OriginalPlayerTeam;		// the last wall the player dropped
 var vector LastWallSpot;	// location of the last wall
 var float LastWallSize;		// collision radius of the last wall
 var bool bDontDropWallThisTick;
@@ -66,69 +70,87 @@ simulated function PostBeginPlay() {
 
 simulated function Tick(float DeltaTime) {
 	Super.Tick(DeltaTime);
-	if (MultiSkins[1] == None)
-		setTeamSkin();
+	if (PlayerReplicationInfo != None)
+	{
+		if (CurrentAppliedTeam != PlayerReplicationInfo.Team && PlayerReplicationInfo.Team < 4)
+			ApplyTeamSkin(PlayerReplicationInfo.Team);
+	}
+	else if (CurrentAppliedTeam != OriginalPlayerTeam && OriginalPlayerTeam < 4)
+	{
+		ApplyTeamSkin(OriginalPlayerTeam);
+	}
 }
 
 static function SetMultiSkin( Actor SkinActor, string SkinName, string FaceName, byte TeamNum )
 {
-	local Texture NewSkin;
-	local string MeshName;
-	local int i;
-	local string TeamColor[4];
+	local CyclePawn CP;
+	CP = CyclePawn(SkinActor);
+	if (CP != None)
+		CP.ApplyTeamSkin(TeamNum);
+}
 
-	TeamColor[0]="Red";
-    TeamColor[1]="Blue";
-    TeamColor[2]="Green";
-    TeamColor[3]="Gold";
+simulated function ApplyTeamSkin(byte TeamNum)
+{
+	CurrentAppliedTeam = TeamNum;
 
+	switch (TeamNum)
+	{
+		case 0: // Red / ViRUS (Guard / Sark)
+			Skin = Texture'UTron.Skins.JLightCycleR_01';
+			MultiSkins[0] = Texture'UTron.Skins.JLightCycleR_01';
+			MultiSkins[1] = Texture'UTron.Skins.JLightCycleR_01';
+			WallTexture = Texture'UTron.Skins.WallRedTexture';
+			break;
+		case 1: // Blue / Warrior Elite (Flynn / Tron)
+			Skin = Texture'UTron.Skins.JLightCycleB_01';
+			MultiSkins[0] = Texture'UTron.Skins.JLightCycleB_01';
+			MultiSkins[1] = Texture'UTron.Skins.JLightCycleB_01';
+			WallTexture = Texture'UTron.Skins.WallBlueTexture';
+			break;
+		case 2: // Green / Video Warrior
+			Skin = Texture'UTron.Skins.JLightCycleG_01';
+			MultiSkins[0] = Texture'UTron.Skins.JLightCycleG_01';
+			MultiSkins[1] = Texture'UTron.Skins.JLightCycleG_01';
+			WallTexture = Texture'UTron.Skins.WallGreenTexture';
+			break;
+		case 3: // Yellow / Hacker
+			Skin = Texture'UTron.Skins.JLightCycleY_01';
+			MultiSkins[0] = Texture'UTron.Skins.JLightCycleY_01';
+			MultiSkins[1] = Texture'UTron.Skins.JLightCycleY_01';
+			WallTexture = Texture'UTron.Skins.WallYellowTexture';
+			break;
+	}
 
-	MeshName = SkinActor.GetItemName(string(SkinActor.Mesh));
-
-	if( InStr(SkinName, ".") == -1 )
-		SkinName = MeshName$"Skins."$SkinName;
-
-	if(TeamNum >=0 && TeamNum <= 3)
-		NewSkin = texture(DynamicLoadObject(MeshName$"Skins.T_"$TeamColor[TeamNum], class'Texture'));
-	else if( Left(SkinName, Len(MeshName)) ~= MeshName )
-		NewSkin = texture(DynamicLoadObject(SkinName, class'Texture'));
-
-	// Set skin
-	if ( NewSkin != None )
-		SkinActor.Skin = NewSkin;
+	if (ActiveWall != None)
+	{
+		ActiveWall.Skin = WallTexture;
+		ActiveWall.MultiSkins[0] = WallTexture;
+	}
 }
 
 simulated function setTeamSkin()
 {
 	local byte TeamNum;
 
-	TeamNum = 1; // Default Blue (Warrior Elite)
+	TeamNum = 1; // Default Blue
 	if (PlayerReplicationInfo != None && PlayerReplicationInfo.Team < 4)
 		TeamNum = PlayerReplicationInfo.Team;
+	else if (OriginalPlayerTeam < 4)
+		TeamNum = OriginalPlayerTeam;
 
-	switch (TeamNum)
-	{
-		case 0: // Red / ViRUS
-			Skin = Texture'UTron.Skins.JLightCycleR_01';
-			MultiSkins[1] = Texture'UTron.Skins.JLightCycleR_01';
-			WallTexture = Texture'UTron.Skins.WallRedTexture';
-			break;
-		case 1: // Blue / Warrior Elite
-			Skin = Texture'UTron.Skins.JLightCycleB_01';
-			MultiSkins[1] = Texture'UTron.Skins.JLightCycleB_01';
-			WallTexture = Texture'UTron.Skins.WallBlueTexture';
-			break;
-		case 2: // Green / Video Warrior
-			Skin = Texture'UTron.Skins.JLightCycleG_01';
-			MultiSkins[1] = Texture'UTron.Skins.JLightCycleG_01';
-			WallTexture = Texture'UTron.Skins.WallGreenTexture';
-			break;
-		case 3: // Yellow / Hacker
-			Skin = Texture'UTron.Skins.JLightCycleY_01';
-			MultiSkins[1] = Texture'UTron.Skins.JLightCycleY_01';
-			WallTexture = Texture'UTron.Skins.WallYellowTexture';
-			break;
-	}
+	ApplyTeamSkin(TeamNum);
+}
+
+function ClientChangeTeam(int N)
+{
+	Super.ClientChangeTeam(N);
+	ApplyTeamSkin(byte(N));
+}
+
+function ChangeTeam(int N)
+{
+	Super.ChangeTeam(N);
+	ApplyTeamSkin(byte(N));
 }
 
 // in this state the player will travel forwards in a straight line constantly
@@ -137,16 +159,29 @@ state TrailBike
 {
 ignores SeePlayer, HearNoise;
 
-	// if two players collide, they both die
 	event Bump( Actor Other ) {
-		//log(self$" bump "$Other);
 		if (Other.IsA('Pawn')) {
 			Other.TakeDamage(1000, self, Location, Velocity, 'RunDown');
 			TakeDamage(1000, Pawn(Other), Other.Location, Other.Velocity, 'RunDown');
 		}
+		else if (Other.IsA('Wall') && Other != ActiveWall) {
+			CrashedIntoAWall();
+		}
+		else if (Other == Level || Other.IsA('Mover')) {
+			CrashedIntoAWall();
+		}
 	}
 
-	// use the dodge for the 90 degree turns
+	event Touch( Actor Other ) {
+		if (Other.IsA('Wall') && Other != ActiveWall) {
+			CrashedIntoAWall();
+		}
+	}
+
+	event HitWall( vector HitNormal, actor WallActor ) {
+		CrashedIntoAWall();
+	}
+
 	function Dodge(eDodgeDir DodgeMove) {
 		local rotator NewRotation;
 		local vector RearWheelLoc;
@@ -158,10 +193,12 @@ ignores SeePlayer, HearNoise;
 
 			if (Role == ROLE_Authority)
 			{
-				if (LastWall != None)
-					LastWall.SizeWall(LastWallSpot, RearWheelLoc);
+				if (ActiveWall != None)
+				{
+					ActiveWall.SizeWall(LastWallSpot, RearWheelLoc);
+					ActiveWall = None; // Seal corner segment
+				}
 				LastWallSpot = RearWheelLoc;
-				bNewWall = true;
 			}
 
 			bDontDropWallThisTick = true;
@@ -204,7 +241,7 @@ ignores SeePlayer, HearNoise;
 		Mesh = LodMesh'OffsetLightCycle';
 
 		if (Role == ROLE_Authority) {
-			if (WallInFront()) {
+			if (CheckObstaclesAhead(DeltaTime)) {
 				CrashedIntoAWall();
 			}
 			distance = VSize(Location - CycleOldLocation);
@@ -330,7 +367,7 @@ ignores SeePlayer, HearNoise;
 		local rotator newRotation;
 
 		//DesiredRotation = ViewRotation; //save old rotation
-		ViewRotation.Pitch += 19.2 * DeltaTime * aLookUp;
+		ViewRotation.Pitch += 11.52 * DeltaTime * aLookUp;
 		ViewRotation.Pitch = ViewRotation.Pitch & 65535;
 		If ((ViewRotation.Pitch > 18000) && (ViewRotation.Pitch < 49152)) {
 			If (aLookUp > 0)
@@ -338,7 +375,7 @@ ignores SeePlayer, HearNoise;
 			else
 				ViewRotation.Pitch = 49152;
 		}
-		ViewRotation.Yaw += 19.2 * DeltaTime * aTurn;
+		ViewRotation.Yaw += 11.52 * DeltaTime * aTurn;
 		ViewShake(deltaTime);
 		ViewFlash(deltaTime);
 	}
@@ -652,63 +689,107 @@ function CrashedIntoAWall() {
 	bnewwall=true;
 }
 
-function bool WallInFront() {
-	local Actor a;
-	local Wall w;
-	local vector HitLocation, HitNormal, EndTrace, StartTrace;
-	local Effects D;
+function bool CheckObstaclesAhead(float DeltaTime)
+{
+	local vector StartTrace, EndTrace, HitLocation, HitNormal;
+	local Actor HitActor;
+	local float TraceDist;
+	local Wall W;
 
-	EndTrace=Location+vector(Rotation)*CollisionRadius*1.5;
+	TraceDist = FMax(CollisionRadius + 50.0, VSize(Velocity) * DeltaTime + 35.0);
+	StartTrace = Location;
+	EndTrace = Location + vector(Rotation) * TraceDist;
 
-	//DropDebugChipAt(EndTrace+vect(0,0,100), 255, 1.0);
-
-  StartTrace=Location;
-	//a=Trace(HitLocation, HitNormal, EndTrace, Location, true);
-	foreach TraceActors(class'Wall', w, HitLocation, HitNormal, EndTrace, StartTrace) {
-		if (W.IsA('LevelInfo'))
+	// 1. Trace world geometry (arena outer walls, obstacles)
+	HitActor = Trace(HitLocation, HitNormal, EndTrace, StartTrace, true);
+	if (HitActor != None)
+	{
+		if (HitActor == Level || HitActor.IsA('Mover') || HitActor.IsA('LevelInfo'))
 			return true;
-		if (w.IsA('Wall') && w!=LastWall && w.Collides(Location+vector(Rotation)*CollisionRadius*1.5))
+		if (HitActor.IsA('Wall') && HitActor != ActiveWall)
 			return true;
 	}
 
-	//TraceActors( class BaseClass, out actor Actor, out vector HitLoc, out vector HitNorm, vector End, optional vector Start, option vector Extent );
+	// 2. Trace against Wall actors
+	foreach TraceActors(class'Wall', W, HitLocation, HitNormal, EndTrace, StartTrace)
+	{
+		if (W != None && W != ActiveWall)
+			return true;
+	}
 
-	//if (a==none) return false;	// hit nothing
-	//if (a.IsA('LevelInfo')) return true;		// hit geometry
-	//if (a.IsA('Wall')) return Wall(a).Collides(Location+vector(Rotation)*CollisionRadius*1.5);  // hit a special wall actor
-	return false;		// hit something else, let the player go through it
+	// 3. Proximity check around front bumper
+	foreach VisibleCollidingActors(class'Wall', W, CollisionRadius + 25.0, Location + vector(Rotation) * (CollisionRadius * 0.8))
+	{
+		if (W != None && W != ActiveWall)
+			return true;
+	}
+
+	return false;
+}
+
+function bool WallInFront() {
+	return CheckObstaclesAhead(0.016);
 }
 
 // drops a light cycle wall just behind the player, leading up to the last wall dropped
 function DropWall(vector to)
 {
 	local float dist;
+	local vector dropLoc;
+	local rotator dropRot;
+	local Wall newWall;
 
 	dist = VSize((to - LastWallSpot) * vect(1,1,0));
 	if (dist < 4.0)
 		return;
 
-	if (bNewWall || LastWall == None || dist > maxwall)
+	dropRot = rotator(to - LastWallSpot);
+	dropRot.Pitch = 0;
+	dropRot.Roll = 0;
+
+	// Drop permanent 128 uu wall blocks
+	while (dist >= 128.0)
 	{
-		LastWall = Spawn(class'UTron.Wall',,, (LastWallSpot + to) * 0.5, rotator(to - LastWallSpot));
-		bNewWall = false;
-		if (LastWall != None)
+		dropLoc = LastWallSpot + vector(dropRot) * 64.0;
+		dropLoc.Z = to.Z - 32.0;
+
+		newWall = Spawn(class'UTron.Wall',,, dropLoc, dropRot);
+		if (newWall != None)
 		{
-			LastWall.Creator = self;
-			LastWall.Skin = WallTexture;
-			LastWall.MultiSkins[0] = WallTexture;
+			newWall.Creator = self;
+			newWall.Skin = WallTexture;
+			newWall.MultiSkins[0] = WallTexture;
+			newWall.Mesh = Mesh'panel4x4';
+			newWall.DrawScale = 1.000000;
+			newWall.wlen = 128.0;
+			newWall.SetCollisionSize(64.0, 32.0);
 			if (trailtime > 0)
-				LastWall.SetTimer(trailtime, false);
+				newWall.SetTimer(trailtime, false);
 		}
+
+		LastWallSpot = LastWallSpot + vector(dropRot) * 128.0;
+		dist = VSize((to - LastWallSpot) * vect(1,1,0));
 	}
 
-	if (LastWall != None)
+	// Manage active lead between LastWallSpot and rear wheel
+	if (dist >= 8.0)
 	{
-		LastWallSize = LastWall.SizeWall(LastWallSpot, to);
-		if (LastWallSize >= maxwall)
+		if (ActiveWall == None || ActiveWall.bDeleteMe)
 		{
-			LastWallSpot = to;
-			bNewWall = true;
+			ActiveWall = Spawn(class'UTron.Wall',,, (LastWallSpot + to) * 0.5, dropRot);
+			if (ActiveWall != None)
+			{
+				ActiveWall.Creator = self;
+				ActiveWall.Skin = WallTexture;
+				ActiveWall.MultiSkins[0] = WallTexture;
+				if (trailtime > 0)
+					ActiveWall.SetTimer(trailtime, false);
+			}
+		}
+
+		if (ActiveWall != None)
+		{
+			ActiveWall.SizeWall(LastWallSpot, to);
 		}
 	}
 }
@@ -717,8 +798,14 @@ function DropWall(vector to)
 function DestroyWalls() {
 	local Wall w;
 
+	if (ActiveWall != None)
+	{
+		ActiveWall.GotoState('FadingOut');
+		ActiveWall = None;
+	}
+
 	foreach AllActors(class'Wall', w) {
-		if (w.Creator==self) w.GotoState('FadingOut');
+		if (w.Creator == self) w.GotoState('FadingOut');
 	}
 }
 
@@ -1003,7 +1090,7 @@ ignores SeePlayer, HearNoise;
 
 		DesiredRotation = ViewRotation; //save old rotation
 		DesiredRotation.Pitch=0;
-		ViewRotation.Pitch += 19.2 * DeltaTime * aLookUp;
+		ViewRotation.Pitch += 11.52 * DeltaTime * aLookUp;
 		ViewRotation.Pitch = ViewRotation.Pitch & 65535;
 		If ((ViewRotation.Pitch > 18000) && (ViewRotation.Pitch < 49152))
 		{
@@ -1012,7 +1099,7 @@ ignores SeePlayer, HearNoise;
 			else
 				ViewRotation.Pitch = 49152;
 		}
-		ViewRotation.Yaw += 19.2 * DeltaTime * aTurn;
+		ViewRotation.Yaw += 11.52 * DeltaTime * aTurn;
 		ViewShake(deltaTime);
 		ViewFlash(deltaTime);
 
@@ -1114,6 +1201,8 @@ static function SetMultiSkin( Actor SkinActor, string SkinName, string FaceName,
 
 defaultproperties
 {
+      CurrentAppliedTeam=255
+      OriginalPlayerTeam=255
       DrawScale=1.800000
       ScaleGlow=155.000000
       bTurnedLeftLastTime=False

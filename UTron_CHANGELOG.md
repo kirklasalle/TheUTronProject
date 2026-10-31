@@ -15,6 +15,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [1.0.0-Beta.4] — 2026-10-31
+
+### Fixed — Light Cycle Arena Mechanics & Visual Presentation
+- **Player Selection & MultiSkin Synchronization:** Fixed `CyclePawn.ApplyTeamSkin` and `CyclePawn.Tick` to dynamically monitor `PlayerReplicationInfo.Team` and player options. When selecting Guard / Red (Team 0), Warrior Elite / Blue (Team 1), Video Warrior / Green (Team 2), or Hacker / Yellow (Team 3), both cycle body texture (`Skin`, `MultiSkins[0]`, `MultiSkins[1]`) and light trail wall textures seamlessly update to the matching team color.
+- **Fixed-Height Modular Wall System:** Resolved stepped/growing wall height distortion. Generated 3D wall models (`20square`, `2x4panel`, `4x4panel`, `8x4panel`, `12x4panel`) maintaining a strictly uniform 64 uu height and 4 uu thickness with `DrawScale = 1.0`, preventing vertical stretching and height stepping.
+- **Glowing Neon Wall Textures:** Authored vibrant high-contrast 256-color PCX textures (`BlueTexture.pcx`, `RedTexture.pcx`, `GreenTexture.pcx`, `YellowTexture.pcx`) with bright glowing top energy cores, translucent lower barriers, and full `bUnlit=True` glow.
+- **Four-Layer Collision & Crash System:** Implemented instant cycle crashes on both player trail walls and arena boundary geometry:
+  1. `HitWall(HitNormal, WallActor)`: Catches BSP perimeter boundary collisions.
+  2. `Bump(Other)`: Catches actor collisions against opponent walls, player cycles, and movers.
+  3. `Touch(Other)`: Catches trigger and overlapping volume collisions.
+  4. `CheckObstaclesAhead(DeltaTime)`: Proactive forward lookahead trace preventing high-speed clipping through geometry.
+- **1st-Person Camera & Mouse Look Refinements:**
+  - Snapped 1st-person view heading instantly on 90° turns (`Dodge`), aligning with 3rd-person behavior.
+  - Reduced mouse look sensitivity by 40% (`11.52` multiplier) while piloting the Light Cycle for tight cinematic arena navigation.
+
+---
+
 ## [1.0.0-Beta.3] — 2026-10-29
 
 ### Added — Phase 3: Robin's Living Grid & Cellular Automata
