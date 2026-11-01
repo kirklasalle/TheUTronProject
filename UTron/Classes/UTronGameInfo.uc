@@ -18,7 +18,7 @@ function AddDefaultInventory(pawn PlayerPawn)
     local Weapon NewWeapon;
     local Inventory Inv, NextInv;
 
-    if (PlayerPawn.IsA('Spectator') || (bRequireReady && (CountDown > 0)))
+    if (PlayerPawn.IsA('Spectator'))
         return;
 
     // Remove default standard UT weapons if present
@@ -32,11 +32,22 @@ function AddDefaultInventory(pawn PlayerPawn)
         }
     }
 
-    // Give signature Deadly Disc
-    GiveWeapon(PlayerPawn, "UTron.DeadlyDisc");
-
-    // Ensure Deadly Disc is set as current active weapon
+    // Ensure signature Deadly Disc is in inventory and equipped
     NewWeapon = Weapon(PlayerPawn.FindInventoryType(class'UTron.DeadlyDisc'));
+    if (NewWeapon == None)
+    {
+        NewWeapon = Spawn(class'UTron.DeadlyDisc');
+        if (NewWeapon != None)
+        {
+            NewWeapon.Instigator = PlayerPawn;
+            NewWeapon.BecomeItem();
+            PlayerPawn.AddInventory(NewWeapon);
+            NewWeapon.GiveAmmo(PlayerPawn);
+            NewWeapon.SetSwitchPriority(PlayerPawn);
+            NewWeapon.WeaponSet(PlayerPawn);
+        }
+    }
+
     if (NewWeapon != None)
     {
         PlayerPawn.Weapon = NewWeapon;
@@ -53,7 +64,7 @@ event PreBeginPlay()
     Super.PreBeginPlay();
     Spawn(class'BloodNotify');
     Spawn(class'UTron.caLitPlayers');
-    Spawn(class'UTron.RadarHUDMutator');
+    // Spawn(class'UTron.RadarHUDMutator'); // Disabled rogue radar HUD widget
 }
 
 function bool RestartPlayer(pawn aPlayer)

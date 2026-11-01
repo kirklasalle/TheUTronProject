@@ -46,6 +46,7 @@ var class<UTronCriticalEventPlus> UTronTimeMessageClass;
 var PlayerPawn Player;
 var FontInfo Fonts;
 var float ScaleX, ScaleY;
+var float TileW, TileH;
 
 // Whether or not Team Beacon is enabled
 var config bool bTeamBeacon;
@@ -338,38 +339,41 @@ simulated function DrawStatus(Canvas Canvas)
 
                         //===================================================
                         //This is our HUDfx or HUDstatic as I like to call it
-                       	canvas.SetPos( 0, 0 );
-                        canvas.DrawIcon( Texture'UTronHUD.FX.UTronHUDFX1_1x1', Scale );
+                        TileW = canvas.ClipX / 5.0;
+                        TileH = canvas.ClipY / 4.0;
 
-                        canvas.SetPos( canvas.SizeX/5.0, 0 );
-                        canvas.DrawIcon( Texture'UTronHUD.FX.UTronHUDFX1_1x2', Scale );
+                        canvas.SetPos( 0, 0 );
+                        canvas.DrawTile( Texture'UTronHUD.FX.UTronHUDFX1_1x1', TileW, TileH, 0, 0, 256, 256 );
 
-                        canvas.SetPos( 2.0 * canvas.SizeX/5.0, 0 );
-                        canvas.DrawIcon( Texture'UTronHUD.FX.UTronHUDFX1_1x3', Scale );
+                        canvas.SetPos( TileW, 0 );
+                        canvas.DrawTile( Texture'UTronHUD.FX.UTronHUDFX1_1x2', TileW, TileH, 0, 0, 256, 256 );
 
-                        canvas.SetPos( 3.0 * canvas.SizeX/5.0, 0 );
-                        canvas.DrawIcon( Texture'UTronHUD.FX.UTronHUDFX1_1x4', Scale );
+                        canvas.SetPos( 2.0 * TileW, 0 );
+                        canvas.DrawTile( Texture'UTronHUD.FX.UTronHUDFX1_1x3', TileW, TileH, 0, 0, 256, 256 );
 
-                        canvas.SetPos( 4.0 * canvas.SizeX/5.0, 0 );
-                        canvas.DrawIcon( Texture'UTronHUD.FX.UTronHUDFX1_1x5', Scale );
+                        canvas.SetPos( 3.0 * TileW, 0 );
+                        canvas.DrawTile( Texture'UTronHUD.FX.UTronHUDFX1_1x4', TileW, TileH, 0, 0, 256, 256 );
 
-                        canvas.SetPos( 4.0 * canvas.SizeX/5.0, canvas.SizeX/5.0 );
-                        canvas.DrawIcon( Texture'UTronHUD.FX.UTronHUDFX1_2x5', Scale );
+                        canvas.SetPos( 4.0 * TileW, 0 );
+                        canvas.DrawTile( Texture'UTronHUD.FX.UTronHUDFX1_1x5', TileW, TileH, 0, 0, 256, 256 );
 
-                        canvas.SetPos( 0, 2 * canvas.SizeX/5.0 );
-                        canvas.DrawIcon( Texture'UTronHUD.FX.UTronHUDFX1_3x1', Scale );
+                        canvas.SetPos( 4.0 * TileW, TileH );
+                        canvas.DrawTile( Texture'UTronHUD.FX.UTronHUDFX1_2x5', TileW, TileH, 0, 0, 256, 256 );
 
-                        canvas.SetPos( 4.0 * canvas.SizeX/5.0, 2 * canvas.SizeX/5.0 );
-                        canvas.DrawIcon( Texture'UTronHUD.FX.UTronHUDFX1_3x5', Scale );
+                        canvas.SetPos( 0, 2.0 * TileH );
+                        canvas.DrawTile( Texture'UTronHUD.FX.UTronHUDFX1_3x1', TileW, TileH, 0, 0, 256, 256 );
 
-                        canvas.SetPos( 0, 3.0 * canvas.SizeX/5.0 );
-                        canvas.DrawIcon( Texture'UTronHUD.FX.UTronHUDFX1_4x1', Scale );
+                        canvas.SetPos( 4.0 * TileW, 2.0 * TileH );
+                        canvas.DrawTile( Texture'UTronHUD.FX.UTronHUDFX1_3x5', TileW, TileH, 0, 0, 256, 256 );
 
-                        canvas.SetPos( canvas.SizeX/5.0, 3.0 * canvas.SizeX/5.0 );
-                        canvas.DrawIcon( Texture'UTronHUD.FX.UTronHUDFX1_4x2', Scale );
+                        canvas.SetPos( 0, 3.0 * TileH );
+                        canvas.DrawTile( Texture'UTronHUD.FX.UTronHUDFX1_4x1', TileW, TileH, 0, 0, 256, 256 );
 
-                        canvas.SetPos( 4.0 * canvas.SizeX/5.0, 3.0 * canvas.SizeX/5.0 );
-                        canvas.DrawIcon( Texture'UTronHUD.FX.UTronHUDFX1_4x5', Scale );
+                        canvas.SetPos( TileW, 3.0 * TileH );
+                        canvas.DrawTile( Texture'UTronHUD.FX.UTronHUDFX1_4x2', TileW, TileH, 0, 0, 256, 256 );
+
+                        canvas.SetPos( 4.0 * TileW, 3.0 * TileH );
+                        canvas.DrawTile( Texture'UTronHUD.FX.UTronHUDFX1_4x5', TileW, TileH, 0, 0, 256, 256 );
 			
                     }
                 }
@@ -708,7 +712,6 @@ simulated function DrawTypingPrompt( canvas Canvas, console Console )
     local float MyOldClipX, OldClipY, OldOrgX, OldOrgY;
 
     MyOldClipX = Canvas.ClipX;
-    OldClipY = Canvas.ClipY;
     OldOrgX = Canvas.OrgX;
     OldOrgY = Canvas.OrgY;
 
@@ -840,6 +843,7 @@ simulated function PostRender( Canvas canvas )
     }
 
     Canvas.Font = MyFonts.GetSmallFont( Canvas.ClipX );
+    OldClipX = Canvas.ClipX;
     OldOriginX = Canvas.OrgX;
         OldOriginY = Canvas.OrgY;
     // Master message short queue control loop.
@@ -1037,6 +1041,7 @@ simulated function PostRender( Canvas canvas )
   //END OF COPY
   //===================================================================
   canvas.SetOrigin(0, 0 );
+  canvas.SetClip(canvas.ClipX, canvas.ClipY);
 
   if( !bHideHUD )
   {
@@ -1045,45 +1050,48 @@ simulated function PostRender( Canvas canvas )
       canvas.Style = Style;
       canvas.DrawColor = HUDColor;
 
+      TileW = canvas.ClipX / 5.0;
+      TileH = canvas.ClipY / 4.0;
+
       canvas.SetPos( 0, 0 );
-      canvas.DrawIcon( Texture'UTronHUD.HUD.HUD1x1', Scale );
+      canvas.DrawTile( Texture'UTronHUD.HUD.HUD1x1', TileW, TileH, 0, 0, 256, 256 );
 
-      canvas.SetPos( canvas.SizeX/5.0, 0 );
-      canvas.DrawIcon( Texture'UTronHUD.HUD.HUD1x2', Scale );
+      canvas.SetPos( TileW, 0 );
+      canvas.DrawTile( Texture'UTronHUD.HUD.HUD1x2', TileW, TileH, 0, 0, 256, 256 );
 
-      canvas.SetPos( 2.0 * canvas.SizeX/5.0, 0 );
-      canvas.DrawIcon( Texture'UTronHUD.HUD.HUD1x3', Scale );
+      canvas.SetPos( 2.0 * TileW, 0 );
+      canvas.DrawTile( Texture'UTronHUD.HUD.HUD1x3', TileW, TileH, 0, 0, 256, 256 );
 
-      canvas.SetPos( 3.0 * canvas.SizeX/5.0, 0 );
-      canvas.DrawIcon( Texture'UTronHUD.HUD.HUD1x4', Scale );
+      canvas.SetPos( 3.0 * TileW, 0 );
+      canvas.DrawTile( Texture'UTronHUD.HUD.HUD1x4', TileW, TileH, 0, 0, 256, 256 );
 
-      canvas.SetPos( 4.0 * canvas.SizeX/5.0, 0 );
-      canvas.DrawIcon( Texture'UTronHUD.HUD.HUD1x5', Scale );
+      canvas.SetPos( 4.0 * TileW, 0 );
+      canvas.DrawTile( Texture'UTronHUD.HUD.HUD1x5', TileW, TileH, 0, 0, 256, 256 );
 
-      canvas.SetPos( 4.0 * canvas.SizeX/5.0, canvas.SizeX/5.0 );
-      canvas.DrawIcon( Texture'UTronHUD.HUD.HUD2x5', Scale );
+      canvas.SetPos( 4.0 * TileW, TileH );
+      canvas.DrawTile( Texture'UTronHUD.HUD.HUD2x5', TileW, TileH, 0, 0, 256, 256 );
 
-      canvas.SetPos( 0, 2 * canvas.SizeX/5.0 );
-      canvas.DrawIcon( Texture'UTronHUD.HUD.HUD3x1', Scale );
+      canvas.SetPos( 0, 2.0 * TileH );
+      canvas.DrawTile( Texture'UTronHUD.HUD.HUD3x1', TileW, TileH, 0, 0, 256, 256 );
 
-      canvas.SetPos( 4.0 * canvas.SizeX/5.0, 2 * canvas.SizeX/5.0 );
-      canvas.DrawIcon( Texture'UTronHUD.HUD.HUD3x5', Scale );
+      canvas.SetPos( 4.0 * TileW, 2.0 * TileH );
+      canvas.DrawTile( Texture'UTronHUD.HUD.HUD3x5', TileW, TileH, 0, 0, 256, 256 );
 
-      canvas.SetPos( 0, 3.0 * canvas.SizeX/5.0 );
-      canvas.DrawIcon( Texture'UTronHUD.HUD.HUD4x1', Scale );
+      canvas.SetPos( 0, 3.0 * TileH );
+      canvas.DrawTile( Texture'UTronHUD.HUD.HUD4x1', TileW, TileH, 0, 0, 256, 256 );
 
-      canvas.SetPos( canvas.SizeX/5.0, 3.0 * canvas.SizeX/5.0 );
-      canvas.DrawIcon( Texture'UTronHUD.HUD.HUD4x2', Scale );
+      canvas.SetPos( TileW, 3.0 * TileH );
+      canvas.DrawTile( Texture'UTronHUD.HUD.HUD4x2', TileW, TileH, 0, 0, 256, 256 );
 
-      canvas.SetPos( 4.0 * canvas.SizeX/5.0, 3.0 * canvas.SizeX/5.0 );
-      canvas.DrawIcon( Texture'UTronHUD.HUD.HUD4x5', Scale );
+      canvas.SetPos( 4.0 * TileW, 3.0 * TileH );
+      canvas.DrawTile( Texture'UTronHUD.HUD.HUD4x5', TileW, TileH, 0, 0, 256, 256 );
 
       //=====================================================
       //testing HUDText
       //Setting texture color
-      Canvas.DrawColor = GreenColor; //<=== this  a lot easier then the RGB values, who woulda thunk it :-)
-      canvas.SetPos( 3.59 * canvas.SizeX/5.0, 145*Scale );
-      canvas.DrawIcon( Texture'UTronHUD.HUDText.PowerCycles', Scale );
+      Canvas.DrawColor = GreenColor;
+      canvas.SetPos( 3.62 * TileW, 0.58 * TileH );
+      canvas.DrawIcon( Texture'UTronHUD.HUDText.PowerCycles', Scale * (TileH / 256.0) );
       //=====================================================
 
       // Draw Ammo

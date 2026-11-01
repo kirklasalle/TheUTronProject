@@ -46,7 +46,7 @@ function AddDefaultInventory(pawn PlayerPawn)
     local Weapon NewWeapon;
     local Inventory Inv, NextInv;
 
-    if (PlayerPawn.IsA('Spectator') || (bRequireReady && (CountDown > 0)))
+    if (PlayerPawn.IsA('Spectator'))
         return;
 
     // Clear generic weapons
@@ -60,10 +60,22 @@ function AddDefaultInventory(pawn PlayerPawn)
         }
     }
 
-    // Give signature Deadly Disc
-    GiveWeapon(PlayerPawn, "UTron.DeadlyDisc");
-
+    // Ensure signature Deadly Disc is in inventory and equipped
     NewWeapon = Weapon(PlayerPawn.FindInventoryType(class'UTron.DeadlyDisc'));
+    if (NewWeapon == None)
+    {
+        NewWeapon = Spawn(class'UTron.DeadlyDisc');
+        if (NewWeapon != None)
+        {
+            NewWeapon.Instigator = PlayerPawn;
+            NewWeapon.BecomeItem();
+            PlayerPawn.AddInventory(NewWeapon);
+            NewWeapon.GiveAmmo(PlayerPawn);
+            NewWeapon.SetSwitchPriority(PlayerPawn);
+            NewWeapon.WeaponSet(PlayerPawn);
+        }
+    }
+
     if (NewWeapon != None)
     {
         PlayerPawn.Weapon = NewWeapon;
@@ -78,10 +90,12 @@ function AddDefaultInventory(pawn PlayerPawn)
 event prebeginplay()
 {
 	super.prebeginplay();
+	bRequireReady = False;
+	bSpawnInTeamArea = False;
 	Spawn(class'BloodNotify');
 	Spawn(Class'UTron.EMSMutator');
 	Spawn(Class'UTron.caLitPlayers');
-	Spawn(Class'UTron.RadarHUDMutator');
+	// Spawn(Class'UTron.RadarHUDMutator'); // Disabled rogue radar HUD widget
 
   class'Bot'.Default.PlayerReplicationInfoClass = class'UTronPRI';
   class'Pawn'.Default.PlayerReplicationInfoClass = class'UTronBotPRI';
@@ -127,12 +141,8 @@ function PlayTeleportEffect( actor Incoming, bool bOut, bool bSound)
 
 event PostLogin( playerpawn NewPlayer )
 {
-	local bool bDDAPlayer;
 	Super.PostLogin(NewPlayer);
-	
-	if (NewPlayer.IsA('UTronTournamentPlayer'))
-    		//Spawn(class'UTron.UTronArenaSelect', NewPlayer);
-		bDDAPlayer = BringRoleWindow(NewPlayer);
+	// Direct play - bypassed extraneous UTronArenaSelect speech window
 }
 
 
@@ -211,22 +221,8 @@ function playerpawn Login
 	//-------------------------
 		return None;
 
-	if ( bSpawnInTeamArea )
-	{
-		StartSpot = FindWaitingRoom();	// Send to waiting room on Login  //Maybe an index.unr until arenselect
-		
-		if ( StartSpot != None )
-		{
-			NewPlayer.SetLocation(StartSpot.Location);
-			NewPlayer.SetRotation(StartSpot.Rotation);
-			NewPlayer.ViewRotation = StartSpot.Rotation;
-			NewPlayer.ClientSetRotation(NewPlayer.Rotation);
-			StartSpot.PlayTeleportEffect( NewPlayer, true );
-			log("*****FOUND********StartSPot = FindWaitingRoom*************FOUND************");
-		}
-		else 
-		log("*****NOT FOUND********StartSPot = FindWaitingRoom**********NOT FOUND***************");
-	}
+	// Direct arena spawn - bypassed waiting room redirect
+	bSpawnInTeamArea = False;
 	PlayerTeamNum = NewPlayer.PlayerReplicationInfo.Team;
 
 	return newPlayer;
@@ -432,6 +428,8 @@ function EndSpree(Pawn Killer, Pawn Other)
 
 defaultproperties
 {
+      bRequireReady=False
+      bSpawnInTeamArea=False
       UTronDDAPRI=None
       MaxTeams=4
       TeamColor(0)="Warrior Elite"

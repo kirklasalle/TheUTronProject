@@ -114,7 +114,7 @@ function EnsureDeadlyDisc()
     Disc = Weapon(FindInventoryType(class'UTron.DeadlyDisc'));
     if (Disc == None)
     {
-        Disc = Spawn(class'UTron.DeadlyDisc', Self);
+        Disc = Spawn(class'UTron.DeadlyDisc');
         if (Disc != None)
         {
             Disc.Instigator = Self;
@@ -122,13 +122,15 @@ function EnsureDeadlyDisc()
             AddInventory(Disc);
             Disc.GiveAmmo(Self);
             Disc.SetHand(Handedness);
+            Disc.SetSwitchPriority(Self);
+            Disc.WeaponSet(Self);
         }
     }
 
-    if (Disc != None && (Weapon == None || !Weapon.IsA('DeadlyDisc')))
+    if (Disc != None)
     {
-        PendingWeapon = None;
         Weapon = Disc;
+        PendingWeapon = None;
         Disc.Instigator = Self;
         Disc.BringUp();
         ChangedWeapon();

@@ -1067,6 +1067,7 @@ defaultproperties
       TimeAway=0
       TimeHeld=0
       WeaponDescription="Classification: Identity Disk"
+      AmmoName=Class'UTron.DiscAmmo'
       PickupAmmoCount=1
       bCanThrow=False
       FiringSpeed=4.000000

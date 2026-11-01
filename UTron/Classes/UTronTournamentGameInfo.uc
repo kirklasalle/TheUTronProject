@@ -240,7 +240,7 @@ function GiveDefaultInventory(pawn P)
   {
     if (TempUTronBotPRI == None)
     {
-      log("Pawn's PRI incorrect");
+      GiveWeapon(P, "UTron.DeadlyDisc");
       return;
     }
     else
@@ -281,17 +281,17 @@ function GiveDefaultInventory(pawn P)
       // Tron
       case 2:
         inv.Charge = 200;
-	GiveWeapon(P, "UTron.DealyDisc");
+	GiveWeapon(P, "UTron.DeadlyDisc");
 	break;
       // Flynn
       case 3:
         inv.Charge = 20;
-        GiveWeapon(P, "UTron.DealyDisc");
+        GiveWeapon(P, "UTron.DeadlyDisc");
 	break;
      // Recognizer
       case 4:
         inv.Charge = 600;
-	//GiveWeapon(P, "UTron.DealyDisc");
+	//GiveWeapon(P, "UTron.DeadlyDisc");
         GiveWeapon(P, "Botpack.SUperShockRifle");
 	break;
     }
@@ -309,24 +309,24 @@ function GiveDefaultInventory(pawn P)
       // Guard
       case 1:
         inv.Charge = 400;
-        GiveWeapon(P, "UTron.DealyDisc");
+        GiveWeapon(P, "UTron.DeadlyDisc");
 
         break;
       // Tron
       case 2:
         inv.Charge = 200;
-	GiveWeapon(P, "UTron.DealyDisc");
+	GiveWeapon(P, "UTron.DeadlyDisc");
 	break;
       // Flynn
       case 3:
         inv.Charge = 20;
-        GiveWeapon(P, "UTron.DealyDisc");
+        GiveWeapon(P, "UTron.DeadlyDisc");
 	break;
      // Recognizer
       case 4:
         inv.Charge = 600;
         //GiveWeapon(P, "Botpack.SUperShockRifle");
-	GiveWeapon(P, "UTron.DealyDisc");
+	GiveWeapon(P, "UTron.DeadlyDisc");
 	break;
     }
   }
@@ -341,14 +341,14 @@ function GiveDefaultInventory(pawn P)
         inv.Charge = 150;
 	//GiveWeapon(P, "Botpack.UT_Biorifle");
 	//GiveWeapon(P, "UTron.EMP");
-	GiveWeapon(P, "UTron.DealyDisc");
+	GiveWeapon(P, "UTron.DeadlyDisc");
         break;
       // ViRii Female
       case 1:
         inv.Charge = 150;
         //GiveWeapon(P, "Botpack.UT_Biorifle");
 	//GiveWeapon(P, "UTron.EMP");
-	GiveWeapon(P, "UTron.DealyDisc");
+	GiveWeapon(P, "UTron.DeadlyDisc");
         break;
 
     }
@@ -363,25 +363,25 @@ function GiveDefaultInventory(pawn P)
       case 0:
         inv.Charge = 150;
 	//GiveWeapon(P, "UTron.NPO");
-	GiveWeapon(P, "UTron.DealyDisc");
+	GiveWeapon(P, "UTron.DeadlyDisc");
         break;
       // Hacker Female
       case 1:
         inv.Charge = 150;
         //GiveWeapon(P, "UTron.NPO");
-	GiveWeapon(P, "UTron.DealyDisc");
+	GiveWeapon(P, "UTron.DeadlyDisc");
         break;
 	// None
       case 2:
         inv.Charge = 150;
         //GiveWeapon(P, "UTron.NPO");
-	GiveWeapon(P, "UTron.DealyDisc");
+	GiveWeapon(P, "UTron.DeadlyDisc");
         break;
 	// None
       case 3:
         inv.Charge = 150;
         //GiveWeapon(P, "UTron.NPO");
-	GiveWeapon(P, "UTron.DealyDisc");
+	GiveWeapon(P, "UTron.DeadlyDisc");
         break;
     }
   }
@@ -402,7 +402,7 @@ function SetupClass(pawn P)
   {
     if (TempUTronBotPRI == None)
     {
-      log("Pawn's PRI incorrect");
+      GiveWeapon(P, "UTron.DeadlyDisc");
       return;
     }
     else
