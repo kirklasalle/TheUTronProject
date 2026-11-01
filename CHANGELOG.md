@@ -6,45 +6,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
-## [1.0.0-Beta.8] — 2026-10-31
-
-### Added & Fixed — Map Filtering by Game Domain, Tronmatch Legacy Fix & Universal Deadly Disc Auto-Equip
-- **Legacy `UTron.Tronmatch` Game Class (`Tronmatch.uc`):**
-  - Created compatibility class `UTron.Tronmatch` extending `UTronGameInfo`.
-  - Instantly resolves package import failures across **22 classic UTron maps** (e.g. `DM-UTron1-Beta7`, `DM-Tron1-Beta3`, `DM-UTron-DiskArena-BETA4`, `UTron-BootSector-1`, `UTron-DiskArena`, etc.) that stored `DefaultGameType=Class'UTron.Tronmatch'` in their `LevelInfo`.
-  - Resolves UnrealEd 2.2 crashes when opening or previewing legacy maps.
-- **Game Domain Map Filtering (`UTronMenu`):**
-  - Updated `IterateMaps()` in `UTronMenuStartMatchClientWindow`, `UTronStartGameCW`, and `LoadMapList()` in `UTronMenuMapListCW` to filter maps strictly by the active Domain Type:
-    - **UTron Arcade Classic:** Displays exclusively Tank maps (`UTron-Tank-`), Gridbug maps (`Gridbug-`, `Bug-`), Light Cycle maps (`Cycle-`, `UTron-LC-`, `DDA-Tron_BikeGame_`), and MCP Boss maps (`AS-Tron-Command-Center`, `AS-UTron-Beta-CommandCenter`, `UTron-AST-`, `MCP-`).
-    - **Discs of UTron Arcade:** Displays exclusively DOT maps (`DOT-`), Discs of Tron maps (`DM-Discs_Of_Tron`, `UTron-DDA-Discs_Of_Tron`, `UTron-DDA-Disc_of_UTron`), and Jai-Lai series battle maps (`JL-`, `UTron-JL-`).
-    - **Deadly Discs Arena:** Displays exclusively DDA maps (`DDA-` and `UTron-DDA-`).
-    - **UTron Redigitized:** Displays IO pipeline maps (`UTron-IO-`, `*IOTower*`, `UTron-BootSector-`), City & Hub maps (`DC-`, `UTron-DC-`, `*Citytest*`), and all digital frontier / adventure / DOM / DM maps.
-- **Universal Deadly Disc Auto-Equip & Weapon Priority:**
-  - Implemented authoritative `EnsureDeadlyDisc()` in `UTronTournamentPlayer.uc` executing across `PostBeginPlay()`, `Possess()`, `TravelPostAccept()`, and respawn, guaranteeing the Deadly Disc is always present and active on all player pawns.
-  - Corrected empty `AddDefaultInventory` in `UTronDDA.uc`, stripping generic UT weapons (`ImpactHammer`, `Enforcer`, `Translocator`) and auto-equipping `DeadlyDisc`.
-  - Added clean default weapon provisioning to `UTronArcadeGame.uc` and `UTronDM.uc`.
-
----
-
 ## [1.0.0-Beta.7] — 2026-10-31
 
-### Added & Enhanced — Three Core Game Domains & Menu Architecture
-- **Discs of UTron Arcade (`UTronDOT`):**
-  - Updated GameName to `"Discs of UTron Arcade"` in Domain Type dropdown.
-  - Multi-combatant arena expansion (up to 4 combatants) with Sark boss level logic.
-  - Guaranteed auto-equipping of signature **Deadly Disc** and **Jai-Lai** weapons upon spawn/restart.
-- **UTron Arcade Classic (`UTronArcadeClassic`):**
-  - Integrated full 4-directional discipline selection: Light Cycles, Battle Tanks, Gridbug Hive, and MCP Core Boss battle penetrating the rotating shield wall.
-  - Arcade 3-life progression with bonus life every 10,000 points, arcade scoreboard integration, and authentic MCP entrance voice lines.
-- **UTron Redigitized (`UTronRedigitized`):**
-  - Open World Server HUB total conversion game mode connecting seamless sector portals.
-  - Integrated Robin Bussell's Living Tile & Automata Manager (`UTronLivingTileManager`) for synchronized logic grids, clock ticks, and environmental puzzles.
-  - Integrated Conversational AI & AIML Bridge (`UTronAIMLBridge`) for interactive NPC dialogue and Central Scrutiniser guidance.
-  - Canonical Short Film storyline quest: escape to the real world through the I/O pipeline using the portable digitizer in a high-performance Tron vehicle while pursued by an upgraded MCP.
-  - Modular open-world/open-source quest architecture allowing community modders and AI agents to author and attach custom sector storylines.
-- **Menu System & Localization Alignment:**
-  - Corrected `"UTron Game Domian"` typo to `"UTron Game Domain"` across `UTronStartMatchCW`, `UTronMenuStartMatchCW`, and `UTronStartGameCW`.
-  - Registered all game types and preferences in `System/UTronProject.int` and `System/UTron.int` across engine (`G:\UnrealTournament\`) and repo paths.
+### Added & Fixed — UI HUD Frame Resolution Scaling, Rogue Radar Elimination, DDA Direct Spawn & Guaranteed Deadly Disc Equipping
+- **HUD Frame Resolution Scaling (`UTronTeamHUD.uc`):**
+  - Resolved major widescreen & high-resolution scaling flaw where row 3 (`HUD4x1`, `HUD4x2`, `HUD4x5`) was rendered off-screen due to `canvas.SizeX / 5.0` being incorrectly used for vertical Y positioning.
+  - Implemented exact 5x4 responsive grid using `TileW = Canvas.ClipX / 5.0` and `TileH = Canvas.ClipY / 4.0` with `Canvas.DrawTile()`, snapping all 11 perimeter frame tiles flush against display boundaries across any resolution (1080p, 1440p, 4K, ultrawide).
+  - Fixed uninitialized `OldClipX` bug in `PostRender()` that corrupted canvas clipping on the left edge.
+  - Added full-screen `Canvas.SetClip(Canvas.ClipX, Canvas.ClipY)` and `Canvas.SetOrigin(0, 0)` canvas reset prior to rendering master frame.
+  - Re-anchored `PowerCycles` status readout to `(3.62 * TileW, 0.58 * TileH)` scaled proportionally to `TileH`.
+  - Scaled damage static `HUDfx` tiles to match exact `TileW` and `TileH` frame grid.
+- **Rogue Radar Elimination (`RadarHUDMutator.uc`, `UTronDDA.uc`, `UTronGameInfo.uc`):**
+  - Removed unwanted `RadarHUDMutator` auto-spawning from `UTronDDA.PreBeginPlay()` and `UTronGameInfo.PreBeginPlay()`, completely removing the stray circular compass and `Max Range: 150` text that clashed behind the top-left HUD header.
+- **Secondary Menu & Waiting Room Trap Bypass (`UTronDDA.uc`):**
+  - Removed `BringRoleWindow(NewPlayer)` call in `PostLogin()`, eliminating the intrusive green "Select Arena" popup window and speech/orders menu on match start.
+  - Removed `bSpawnInTeamArea` waiting room redirect (`FindWaitingRoom()`) in `Login()`, allowing players to spawn directly into the combat arena on standard `PlayerStart`s.
+  - Set `bRequireReady = False` and `bSpawnInTeamArea = False` in default properties and `PreBeginPlay()`.
+- **Guaranteed Deadly Disc Equipping Across All Maps & Gametypes (`DeadlyDisc.uc`, `UTronTournamentPlayer.uc`, `UTronDDA.uc`, `UTronGameInfo.uc`, `UTronTournamentGameInfo.uc`):**
+  - Added missing `AmmoName=Class'UTron.DiscAmmo'` to `DeadlyDisc.uc` default properties, ensuring weapon initialization properly assigns active ammo and enables standard weapon switching.
+  - Upgraded `UTronTournamentPlayer.EnsureDeadlyDisc()` to spawn `DeadlyDisc` clean of player encroachment collision, call `BecomeItem()`, `AddInventory()`, `GiveAmmo()`, `SetSwitchPriority()`, and `WeaponSet()`, and unconditionally equip and bring up the disc.
+  - Removed `(bRequireReady && (CountDown > 0))` blocking in `UTronDDA.AddDefaultInventory()` and `UTronGameInfo.AddDefaultInventory()`, guaranteeing immediate weapon provisioning upon spawn.
+  - Corrected legacy typos from `"UTron.DealyDisc"` to `"UTron.DeadlyDisc"` across `UTronTournamentGameInfo.uc`, with fallback default to Deadly Disc if player PRI is unassigned.
+- **Legacy Map Compatibility & Domain Architecture (`UTron.Tronmatch`):**
+  - Created `Tronmatch.uc` extending `UTronGameInfo` and registered in manifests, resolving load failures across 22 classic maps.
+  - Configured four official game domain map filters in match setup and map list menus (*UTron Arcade Classic*, *Discs of UTron Arcade*, *Deadly Disc Arena*, *UTron Redigitized*).
 
 ---
 
