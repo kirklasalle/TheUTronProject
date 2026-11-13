@@ -9,6 +9,17 @@
 
 ## 1. Product Vision
 
+### Accepted owner requirements - 2026-11-01
+
+The [gameplay standard](docs/UTron_Gameplay_Standards_and_Restoration_Plan.md)
+formalizes prefixes and HUD/UI per gametype. Deadly Disc visuals, animations,
+controls and behavior are P0 acceptance criteria, using the supplied beta as the
+working comparison. LightCycle dismount retains one Cycle Baton; selecting it
+and primary Fire mounts the cycle. An opt-in **UTron Dev Inventory** grants the
+approved weapons/pickups without duplicating the default disc. Diffuser requires
+an actual inventory tool; the current tile is not a weapon. These requirements
+are not satisfied merely by source presence or historical completion labels.
+
 ### 1.1 Vision Statement
 UTron will be the **definitive interactive TRON experience** for the Unreal Tournament community â€” a faithful, high-quality total conversion that captures the essence of the 1982 film's digital world while leveraging the proven multiplayer infrastructure of Unreal Tournament 99/GOTY.
 

@@ -12,6 +12,20 @@
 
 ## 1. Executive Vision & Core Philosophy
 
+### Current gameplay contract
+
+Follow the [formal prefix/HUD and restoration standard](UTron_Gameplay_Standards_and_Restoration_Plan.md).
+Disc presentation and control are owner-reported broken and release-blocking.
+LightCycle must implement the distinct Cycle Baton inventory/remount lifecycle.
+Dev Inventory is opt-in development instrumentation, not ordinary arcade/RPG
+balance. Per-domain HUDs and all four Arcade environments require observed tests.
+
+> **Design intent vs. implementation:** This document expresses the project
+> vision. Its completion, playability and network/AI claims are superseded by
+> the [2026-11-01 evidence audit](UTron_Code_Documentation_Audit_2026-11-01.md).
+> Use the [curation playbook](UTron_Map_Curation_Playbook.md) to distinguish
+> film, 1982 arcade, 1983 Discs of Tron and original UTron rules.
+
 **UTron** is a complete, multi-generational **Total Conversion mod** originally developed from **1999 to 2003** and revived in **2026** to bring the definitive, uncompromising 1982 *TRON* arcade and cinematic universe to life within the Unreal Engine ecosystem.
 
 ### Core Tenets:

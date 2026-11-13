@@ -2,6 +2,13 @@
 
 > *Welcome to the Game Grid, Program.*
 
+**Disc recovery (2026-11-01):** restart the installed game and enable
+**UTron Beta Disc Restoration** in Mutators, or use
+`Launch_UTron_JaiLai_Restored.bat`. Press **and release** primary Fire to throw.
+Jai-Lai is granted in DOT but its attack/catch animation assets remain incomplete;
+the mutator explicitly reports that limitation. See the
+[recovery instructions](UTron_Beta_Disc_Recovery.md).
+
 ---
 
 ## Table of Contents
@@ -18,6 +25,13 @@
 ---
 
 ## 1. Installation
+
+> **2026-11-01:** The current configured target is GOTY with pinned OldUnreal
+> 469e, using the harness `ut99_utron` profile and `UTronProject.ini`.
+> Current registered domains include Discs of UTron Arcade, UTron Arcade Classic,
+> Deadly Disc Arena, UTron Redigitized and UTron Match.
+> Older menu/install examples below are historical, not a certified installer.
+> See the [release hold](../Release/README.md) and [current status](../UTron_STATUS.md).
 
 ### Prerequisites
 - **Unreal Tournament (1999)** â€” Game of the Year Edition (build 436)
@@ -105,6 +119,22 @@ graph LR
 
 ## 4. Weapons
 
+> **Current corrections (2026-11-01):** Deadly Disc presentation/control is
+> owner-reported broken; the beta is the comparison baseline, not an installed
+> fix. EnergyORB is a weapon, `lifetile` is an environmental automaton, and
+> `diffuser` is a map tile, not the defensive inventory weapon described below.
+> The old "Life Tile" / "Power Level" pickup labels are not verified class
+> mappings. Use the [actual inventory table](UTron_Gameplay_Standards_and_Restoration_Plan.md).
+> Cycle Baton + Fire mounting and the complete **UTron Dev Inventory** are
+> development requirements, not yet certified player features.
+
+> **Cycle prototype controls:** after a rebuilt isolated test package is wired,
+> `ExitCycle` dismounts and selects the disc. Select **Cycle Baton** (weapon
+> group 8 / weapon cycling) and use primary Fire to mount. `EnterCycle` now
+> explains this control; `ExitCycle` no longer toggles back into riding.
+> Blocked/falling/dead/hazardous mounts are rejected without consuming inventory.
+> Server fixture tests passed; this is not yet deployed or client/artwork-qualified.
+
 ### 4.1 The Identity Disc (Primary Weapon)
 
 The **Deadly Disc** is the signature weapon of UTron and the most important tool in your arsenal. Unlike conventional FPS weapons, the disc is a **controllable projectile** that you throw, guide, and catch.
@@ -175,6 +205,12 @@ Defensive utility weapon. Creates energy dispersal to shield against incoming pr
 ---
 
 ## 5. Game Modes
+
+> **New curated-map standard:** UTA-GB/TK/LC/MCP for the four UTron Arcade
+> environments, DOT for Discs of UTron Arcade, RED for ReDigitized quests and HUB
+> for city/server hubs. [Full prefix/HUD policy](UTron_Gameplay_Standards_and_Restoration_Plan.md)
+> also retains legacy/testing lanes. Existing originals and menu prefix filters
+> remain unchanged; do not rename maps until references are migrated and tested.
 
 ### 5.1 Deadly DiscArena (DDA)
 **The classic UTron experience.** Free-for-all disc combat in enclosed arenas. Throw your disc, block incoming discs, and derez your opponents.

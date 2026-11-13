@@ -6,6 +6,91 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [Unreleased] - 2026-11-01
+
+### Beta resource recovery and managed catalogue follow-up
+- Recovered compatible 201-frame Disc sources and original material slots using
+  local UE Viewer export from the newer working arcade beta; preserved originals.
+- Added opt-in `UTronRecovery` package, INT, tested installer and restored Jai-Lai
+  launcher. Retains original weapon identity; repairs mesh binding, animation-
+  driven projectile presentation and catch ownership after weapon switching.
+- Passed 194 native checks / 20 throw-return-block trials with zero compile
+  errors/warnings; local-client textured rendering and Fire-release projectile
+  creation verified. Legacy game/HUD warnings and release/network gates remain.
+- DOT recovery grants Jai-Lai explicitly, but reports its missing attack/catch
+  animation assets rather than claiming the weapon is restored.
+- Bound recovered UTron GuardStaff rod geometry as the Cycle Baton placeholder;
+  182 native checks / 20 mount/dismount trials passed. Final artwork/client
+  framing and deployment of the cycle lifecycle remain pending.
+- Added preservation-first full project/archive/installed-resource SQLite
+  catalogue under `.mcp`, incremental refresh, duplicate/object/source searches,
+  ZIP-member indexing and local read-only stdio MCP tools. Unsupported/corrupt
+  container coverage remains explicitly reported.
+- See [recovery procedure](docs/UTron_Beta_Disc_Recovery.md) and
+  [catalogue operation](docs/UTron_Resource_Catalogue.md).
+
+### Owner-directed core-gameplay restoration
+- Implemented a distinct Cycle Baton and authority-side CyclePawn lifecycle:
+  dismount retains one baton/default disc, seals the active trail, restores
+  walking appearance/collision/speed; selected baton + Fire validates and mounts.
+  Legacy exit/enter shortcuts no longer toggle remount; rejected mounts preserve
+  inventory and notify the rider.
+- Fixed on-foot cycle skins to use actual UTronPawns team textures; added that
+  package to the project server INI. Initial baton presentation was a text prompt;
+  the later placeholder recovery is recorded above.
+- Added reproducible isolated native compile/server lifecycle tests: 181 checks
+  and 20 mount/dismount cycles passed; 0 errors, 17 pre-existing unused-local
+  warnings and no object-resolution warnings. Client replication, HUD/artwork,
+  full-tree build and production deployment are not certified.
+- Developer loadout now conditionally grants the baton to on-foot CyclePawn;
+  full spawn hooks, Diffuser and pickup HUD/effect integration remain pending.
+- Formalized curated map prefixes and HUD/UI contracts for each primary,
+  legacy and standalone-test gametype; no heritage-map rename or menu migration
+  is implied by the documentation standard.
+- Marked Deadly Disc owner-reported texture/animation/control failure as P0,
+  with the supplied beta as the working comparison baseline.
+- Corrected DiscArena and both INT registrations from nonexistent `DiskAmmo`
+  to the actual `DiscAmmo` class; this lookup correction is not a disc
+  visual/control restoration or a compiled-package deployment.
+- Reproduced a Disc asset/build blocker with native beta/current script exports:
+  current compiled first-person mesh binding is missing, required 201-frame
+  Disc model sources are absent, and the available DeadlyDisc model has only
+  82 frames. Native LodMesh 3d export is unsupported; full-tree compilation
+  also stops on missing UTronIntroHUD logo source. No incompatible asset
+  substitution or wholesale beta-package deployment was performed.
+- Specified dedicated Cycle Baton inventory on dismount and selected baton +
+  primary Fire mounting, with authority/clearance/replication acceptance gates.
+- Added and registered the **UTron Dev Inventory** source prototype for six
+  existing weapons and 11 inventory pickups. Isolated compiler validation passed
+  with zero errors/warnings; full spawn hooks, pickup HUD/effects, Diffuser tool
+  remain pending. The subsequent cycle implementation is recorded above.
+  No compiled live package was replaced.
+- Current phase: UT99 core-gameplay restoration; next phase: per-gametype HUD
+  integration and curated playable-map pilots. Broader ports remain downstream.
+
+### Audited
+- Repository-wide static code/documentation audit and focused UTron harness
+  checks; recorded verification limits and prioritized open findings.
+- Inspected 131 UT99 map name/import tables: 82 unique hashes, 34 duplicate
+  groups, and eight maps importing classes absent from current source.
+
+### Added
+- Preservation-first `tools/curate_maps.py`: read-only inventory, hash-pinned
+  external working copies and limited T3D source-class checks, with offline tests.
+- UT99/TRON-specific map-curation playbook, evidence gates and pilot queue.
+- Read-only beta-reference comparison and newest-working/fallback/repair queue;
+  found 11 distinct beta map revisions not byte-identical to the current library.
+- Clarified three product lanes and ReDigitized quest/NPC/I/O graph requirements.
+- Companion `utron-map-curation` coding-agent skill in the sibling
+  UnrealAgentHarness checkout; existing profile changes left untouched.
+
+### Documentation
+- Established current audit/status precedence over historical readiness claims.
+- Corrected active package/build guidance, replaced timestamp-based archive
+  relocation with preservation-first curation, and documented the release hold.
+- Repaired 18 image links in the docs README.
+- No original maps, compiled assets or gameplay source changed.
+
 ## [1.0.0-Beta.7] — 2026-10-31
 
 ### Added & Fixed — UI HUD Frame Resolution Scaling, Rogue Radar Elimination, DDA Direct Spawn & Guaranteed Deadly Disc Equipping

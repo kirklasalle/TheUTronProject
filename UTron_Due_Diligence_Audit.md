@@ -10,6 +10,11 @@
 
 ## 1. Executive Summary
 
+> **Historical report:** The following October assertions were not reproduced
+> by the [2026-11-01 audit](docs/UTron_Code_Documentation_Audit_2026-11-01.md).
+> Use that audit for current counts, blockers and verification limits. In
+> particular, readable map packages do not establish intact BSP or playability.
+
 A comprehensive due diligence audit was executed across the active engine installation (`G:\UnrealTournament`), the canonical project workspace (`D:\Projects\GameDevelopment\TheUTronProject`), and the automation test harness (`D:\Projects\unrealagentharness`). 
 
 The project has achieved **production stability**:

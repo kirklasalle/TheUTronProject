@@ -1,0 +1,2 @@
+# Optional local stdio adapter; install into the owned catalogue cache only.
+mcp>=1.0,<2

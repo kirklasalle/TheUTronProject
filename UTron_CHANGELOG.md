@@ -6,7 +6,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
-## [Unreleased] — Phase 4: World Storyline, Hubs & Quests
+## [Unreleased] - 2026-11-01: UT99 core-gameplay restoration
+
+### Added / clarified
+- [Beta Disc recovery and Jai-Lai/baton asset findings](docs/UTron_Beta_Disc_Recovery.md):
+  194 disc checks / 20 trials, local-client rendering and projectile creation;
+  182 cycle checks / 20 trials with rod placeholder. Opt-in addon delivery,
+  not full release certification.
+- [Managed project/archive catalogue with local stdio MCP](docs/UTron_Resource_Catalogue.md);
+  hash variants, object searches and explicit container coverage.
+- Cycle Baton and authoritative mount/dismount are implemented in source:
+  181 checks / 20 cycles passed in an isolated UT99 server. Final artwork,
+  client/HUD qualification and deployment remain pending.
+- [Formal map prefixes, per-gametype HUD/UI and P0 restoration gates](docs/UTron_Gameplay_Standards_and_Restoration_Plan.md).
+- UTron Dev Inventory source prototype and INT labels; isolated compiler passed
+  with 0 errors/warnings. Full spawn hooks, pickup HUD/effects, Diffuser tool and
+  full client/visual qualification remain pending; no live package deployment
+  or complete-gameplay certification.
+- Deadly Disc owner-reported regression and Cycle Baton lifecycle are current P0;
+  HUD integration and curated vertical slices are next. See the
+  [canonical changelog](CHANGELOG.md) for current evidence.
+
+### Historical next-feature plan (subordinate to restoration)
 
 ### Planned
 - Interactive Hub sectors connecting Game Grid arenas to the I/O Tower.

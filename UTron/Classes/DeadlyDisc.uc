@@ -73,8 +73,8 @@ class DeadlyDisc extends UTronTournamentWeapon;
 //====World Mesh===================================
 #exec MESH IMPORT MESH=DiscPickup ANIVFILE=MODELS\pickup_a.3d DATAFILE=MODELS\pickup_d.3d X=0 Y=0 Z=0
 #exec MESH ORIGIN MESH=DiscPickup X=-300 Y=64 Z=0 Roll=64 Yaw=-30
-#exec MESH SEQUENCE MESH=DiscPickup SEQ=All                      STARTFRAME=0 NUMFRAMES=3
-#exec MESH SEQUENCE MESH=DiscPickup SEQ=pickup                   STARTFRAME=0 NUMFRAMES=3
+#exec MESH SEQUENCE MESH=DiscPickup SEQ=All                      STARTFRAME=0 NUMFRAMES=2
+#exec MESH SEQUENCE MESH=DiscPickup SEQ=pickup                   STARTFRAME=0 NUMFRAMES=2
 #exec MESHMAP SCALE MESHMAP=DiscPickup X=0.1 Y=0.1 Z=0.2
 
 #exec TEXTURE IMPORT NAME=RedDisc_01 FILE=Textures\RedDisc_01.PCX GROUP=Skins TLOD=30

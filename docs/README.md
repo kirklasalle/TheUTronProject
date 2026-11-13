@@ -9,14 +9,41 @@
 
 # UTron — Total Conversion for Unreal Tournament (1999 / GOTY)
 
+
+> [!IMPORTANT]
+> ### ⚠️ Legal & Fan Tribute Notice
+> **TRON** and all associated titles, characters, names, environments, and distinctive likenesses are registered trademarks and copyright of **The Walt Disney Company**.  
+> **TheUTronProject** is an independent, non-commercial, open-source fan tribute and total conversion for *Unreal Tournament (1999)* created solely for historical preservation, digital archaeology, and community gameplay. This project is **not** affiliated with, authorized by, sponsored by, or endorsed by Disney, Epic Games, or Digital Extremes. No commercial rights are claimed, and zero revenue or donations are accepted.
+
+
+> **Current development priority:** [UT99 gameplay restoration and formal map/HUD standards](docs/UTron_Gameplay_Standards_and_Restoration_Plan.md).
+> Deadly Disc has an opt-in [beta asset recovery](docs/UTron_Beta_Disc_Recovery.md)
+> with native and local-client evidence. Jai-Lai animation recovery, LightCycle/baton and complete
+> Dev Inventory precede per-gametype HUD and playable-map expansion.
+
+Use the [managed resource catalogue](docs/UTron_Resource_Catalogue.md) for local
+project/archive/UT99 object searches, hash variants and stdio MCP access.
+
+> **Current engineering baseline (2026-11-01):** Start with the
+> [code/documentation audit](docs/UTron_Code_Documentation_Audit_2026-11-01.md)
+> and [UnrealAgentHarness map-curation playbook](docs/UTron_Map_Curation_Playbook.md).
+> The library contains 131 map files / 82 unique hashes, not 131 certified playable maps.
+> Historical completion, compilation and test claims below are not fresh verification.
+> Original maps and archive assets must remain untouched; curate hash-pinned copies.
+
+The [beta-reference curation queue](docs/UTron_Beta_Reference_and_Curation_Queue.md)
+defines the active product lanes: **UTron Arcade** (Gridbugs, Tanks, Lightcycles,
+MCP), **Discs of UTron Arcade** (platform-disc combat), and **UTron ReDigitized**
+(player/NPC RPG quest maps linked through I/O ports and server/city hubs).
+
 ![UTron Hero Banner](docs/images/hero_banner.jpg)
 *⚡ Note on Visuals: Above image is a 2026 AI Concept Illustration (Revival Art).*
 
 > *"On the other side of the screen, it all looks so easy."* — Kevin Flynn, TRON (1982)
 
-[![Status](https://img.shields.io/badge/Status-Phase%204%20Active%20(Hub%20Sectors)-00f0ff.svg)]()
+[![Status](https://img.shields.io/badge/Status-Map%20Curation%20Audit%20Active-00f0ff.svg)]()
 [![Engine](https://img.shields.io/badge/Engine-Unreal%20Tournament%2099%20%2F%20GOTY%20(v469e)-ff6600.svg)]()
-[![Packages](https://img.shields.io/badge/Packages-4%20Compiled%20(0%20Errors)-00ff66.svg)]()
+[![Packages](https://img.shields.io/badge/Packages-4%20Binary%20Snapshots-00ff66.svg)]()
 [![Preservation](https://img.shields.io/badge/Heritage-1999--2003%20Archive%20Preserved-yellow.svg)]()
 [![Website](https://img.shields.io/badge/Portal-D%3A%5CProjects%5CWebsites%5CTheUTronProject-blue.svg)]()
 

@@ -1,6 +1,28 @@
+
+> [!IMPORTANT]
+> ### ⚠️ Legal & Fan Tribute Notice
+> **TRON** and all associated titles, characters, names, environments, and distinctive likenesses are registered trademarks and copyright of **The Walt Disney Company**.  
+> **TheUTronProject** is an independent, non-commercial, open-source fan tribute and total conversion for *Unreal Tournament (1999)* created solely for historical preservation, digital archaeology, and community gameplay. This project is **not** affiliated with, authorized by, sponsored by, or endorsed by Disney, Epic Games, or Digital Extremes. No commercial rights are claimed, and zero revenue or donations are accepted.
+
+
 # UTron Release & UMOD Packaging Specification
 
 This directory manages the distribution packaging for the **UTron Total Conversion** for Unreal Tournament (1999/GOTY).
+
+> **Release hold (2026-11-01):** The existing ZIP builder omits launch INI and
+> registration INT files and packages every map without a curation gate. The
+> UMOD manifest is not a verified clean-install recipe. Do not publish either
+> output as release-certified. See [audit A02](../docs/UTron_Code_Documentation_Audit_2026-11-01.md)
+> and the [map/package approval workflow](../docs/UTron_Map_Curation_Playbook.md).
+> Installation instructions below describe intended formats, not a currently
+> verified installer. Build only in isolated staging, never over a user's installation.
+
+> **Gameplay release hold:** [Core-feature acceptance gates](../docs/UTron_Gameplay_Standards_and_Restoration_Plan.md)
+> now require beta-grounded Deadly Disc restoration, verified LightCycle/baton
+> behavior and the correct per-gametype HUD. Dev Inventory is an incomplete
+> prototype; its INT entries must not ship without a rebuilt UTron package
+> containing the new class. Development-loadout sessions do not qualify
+> ordinary arcade balance, competitive scores or RPG progression.
 
 ---
 
@@ -40,4 +62,3 @@ UTron distributes in two primary formats:
 1. Extract the contents of the ZIP release directly into your Unreal Tournament root folder (e.g. `C:\UnrealTournament\`).
 2. Verify that files align with existing subfolders (`Maps/`, `Textures/`, `Sounds/`, `System/`, `Music/`).
 3. Add `ServerPackages=UTron` and `ServerPackages=UTronMedia` to `System\UnrealTournament.ini` for multiplayer hosting.
-

@@ -1,0 +1,2 @@
+[Public]
+Object=(Name=UTronRecovery.BetaRestoration,Class=Class,MetaClass=Engine.Mutator,Description="UTron Beta Disc Restoration,Recovered beta disc meshes and DOT signature loadout. Opt-in restoration; not full release certification.")

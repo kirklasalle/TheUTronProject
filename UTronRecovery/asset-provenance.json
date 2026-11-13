@@ -1,0 +1,31 @@
+﻿{
+    "date":  "2026-11-01",
+    "source_package":  "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+    "source_sha256":  "1D6D5E63F8AB3D664B82E75BCDE4EAEBAD4C8F36ED005E116797F16DFFA68813",
+    "older_archive_package":  "D:\\Projects\\GameDevelopment\\TheUTronProject\\UTron Archive\\UTron Backups Version Library\\UTron Backup Complete (Disk Image)\\UTRON COMPLETE\\UMOD\\Beta test\\System\\Utron.u",
+    "older_archive_sha256":  "13F43313C67BC8627F59E4016D6379ADD9AC7EE3E8275EA5651D760FC4327F8F",
+    "older_archive_observation":  "firstPerson/DeadlyDisc raw animation is 82 frames; not the current 201-frame Disc.",
+    "exporter_url":  "https://www.gildor.org/files/umodel/umodel_win32.zip",
+    "exporter_zip_sha256":  "2CEAD261B360DBCC3E703F091837B415F868250DD6A73A154F4232D09E226EF8",
+    "disc_frames":  201,
+    "exported_vertices":  724,
+    "slot_restoration":  {
+                             "Disc":  "0-\u003e1,1-\u003e2",
+                             "DiscPickup":  "0-\u003e1",
+                             "DiscProj":  "0-\u003e1"
+                         },
+    "world_and_projectile_frames":  2,
+    "baton_placeholder":  "GuardStaff vertex geometry from source package; static first frame, metalDisc_01 material; not a renamed melee weapon.",
+    "output_sha256":  {
+                          "UTronRecovery\\Models\\DiscProj_d.3d":  "53536BE1B0915FDB9D9C12B62F7D270D82A93F8E66B8E297FABDAFB0EEEFC51E",
+                          "UTronRecovery\\Models\\DiscProj_a.3d":  "68BB18443DB65C81774C70B3D53C7C5B0E2725E2956FA520E9751B1160F8D6CA",
+                          "UTronRecovery\\Models\\Disc_a.3d":  "1F1FB6406F3576F70F94CD99E8F9425426279C0CC7B378DFE47BDB4B2EC4D86E",
+                          "UTron\\Models\\CycleBatonRod_a.3d":  "C91BB97BD9938C5C26CCF9BB397FB555B7CABBD62A17D2D99EBDEA2064DA8EE5",
+                          "UTron\\Models\\Disc_a.3d":  "1F1FB6406F3576F70F94CD99E8F9425426279C0CC7B378DFE47BDB4B2EC4D86E",
+                          "UTronRecovery\\Models\\DiscPickup_a.3d":  "68BB18443DB65C81774C70B3D53C7C5B0E2725E2956FA520E9751B1160F8D6CA",
+                          "UTron\\Models\\CycleBatonRod_d.3d":  "A0D218D40A6DDBD275E7127FA69CF8391EE5CE10B05C1D1E3B4EAB7ADFC35C2F",
+                          "UTronRecovery\\Models\\Disc_d.3d":  "D2FB22151CC1C917CE9BC974E4542B38DE38448CDB46178886A98397FC1357B9",
+                          "UTron\\Models\\Disc_d.3d":  "D2FB22151CC1C917CE9BC974E4542B38DE38448CDB46178886A98397FC1357B9",
+                          "UTronRecovery\\Models\\DiscPickup_d.3d":  "53536BE1B0915FDB9D9C12B62F7D270D82A93F8E66B8E297FABDAFB0EEEFC51E"
+                      }
+}

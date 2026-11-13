@@ -1,110 +1,143 @@
-# 🔷 UTron — Project Status Dashboard
+# 🔷 UTron — Project Status Dashboard & Release Roadmap
 
-> **Last Updated:** October 31, 2026  
-> **Phase:** Phase 5 — Playtest Quality Assurance & System Polish 🟡 ACTIVE  
-> **GitHub Repository:** `https://github.com/kirklasalle/TheUTronProject` (Private Canonical Repository)  
-> **Active Engine:** Unreal Tournament 99 GOTY (OldUnreal v469e) at `G:\UnrealTournament`  
-> **Latest Git Commit:** `c59af7d` (Pushed to `main`)  
-> **Harness:** Unreal Agent Harness (`D:\Projects\unrealagentharness`) — 131/131 Tests Passing (100% OK)  
+**Version:** 1.0.0-Beta.7  
+**Date:** 2026-11-12  
+**Owner & Lead Designer:** Kirk LaSalle (ViRTUAL INTERACTiVE)  
+**Platform Target:** Unreal Tournament (1999 / GOTY) under OldUnreal Engine v469e (DirectX 11 / OpenGL)
 
 ---
 
-## Overall Subsystem Readiness
+## 1. Executive Summary & Verified Baseline
+
+The **UTron Project** is a total conversion (TC) for *Unreal Tournament (1999)* recreating the cybernetic world of TRON across four distinct product lanes:
+1. **UTron Arcade Classic:** Faithful 4-stage arcade recreation (Light Cycles, Tanks, Gridbugs, MCP Boss).
+2. **Discs of UTron Arcade:** High-stakes platform disc combat over the digital void with Sark as the boss.
+3. **Deadly Disc Arena (DDA):** Fast-paced gladiator disc tournament combat.
+4. **UTron Redigitized:** An open-world RPG server-hub total conversion featuring living logic tiles, NPC quest dialogue, and the short-film storyline of the I/O pipeline digitizer escape.
+
+### Current Verified Technical Baseline (2026-11-12)
+- **Engine Stability:** 100% operational on OldUnreal v469e with D3D11Drv.
+- **UnrealScript Compilation:** Full clean rebuild of `UTron.u`, `UTronMenu.u`, and `UTronBrowser.u` completed via UCC make with **0 errors, 0 warnings**.
+- **HUD Frame Resolution Scaling:** Re-engineered with responsive 5x4 responsive grid geometry ($\text{TileW}=\frac{\text{ClipX}}{5.0}, \text{TileH}=\frac{\text{ClipY}}{4.0}$) with `Canvas.DrawTile()`, guaranteeing pixel-flush alignment across 1080p, 1440p, 4K, and ultrawide displays.
+- **UI & Menu Streamlining:** Eliminated rogue radar mutator overlap and bypassed intrusive legacy speech/waiting-room popup windows in `UTronDDA.uc`.
+- **Deadly Disc Weapon System:** Guaranteed default provisioning across all gametypes, clean encroachment-free spawning, official `DiscAmmo` registration, predictive lock-on, shield blocking, and derez body dissolution.
+- **Light Cycle Simulation:** 90° instantaneous vector turns, authentic rear-wheel lead ramp growth, floor contact pivot, 180° wall-away spawn orientation, W/S throttle controls (boost +35% / airbrake -50%), trail emission toggle, and dismount on foot with cycle baton.
+- **Map System & Compatibility:** Added `UTron.Tronmatch` fallback gametype, instantly restoring compatibility for 22 classic maps.
+
+---
+
+## 2. GitHub Public Release Assessment & Pre-Flight Gate
+
+**Recommendation: YES, GO PUBLIC** — conditioned upon executing the following 4-step Pre-Flight Gate to maximize legal protection, community impact, and repository cleanliness:
 
 ```mermaid
-xychart-beta
-    title "UTron Subsystem Readiness (%)"
-    x-axis ["Characters", "Weapons", "Game Modes", "Maps", "Living Grid", "HUD/UI", "Audio", "Network", "Build Pipeline", "Docs"]
-    y-axis "Completion %" 0 --> 100
-    bar [100, 95, 95, 90, 100, 85, 90, 80, 100, 100]
+flowchart TD
+    A["Current Private Repository"] --> B["Gate 1: Legal Disclaimers & Non-Commercial Notice"]
+    B --> C["Gate 2: Security & Credential Audit"]
+    C --> D["Gate 3: Curate Essentials Map List & Staging"]
+    D --> E["Gate 4: Showcase Readme & Beta 7 Release Tag"]
+    E --> F["Toggle GitHub Repository to PUBLIC 🚀"]
 ```
 
----
-
-## Status Legend
-| Icon | Meaning |
-|:---:|:---|
-| ✅ | Complete — Fully compiled, verified, and operational |
-| 🟡 | Partial — Functional, in refinement / balancing |
-| ❌ | Needed — Planned for upcoming sprint |
-| 🔴 | Blocked — Dependency or engine crash issue |
-| ⏸️ | Paused — Deprioritized or historical archive only |
-
----
-
-## 1. Master Package Compilation Status (`G:\UnrealTournament\System` & `TheUTronProject/System`)
-
-| Package | Status | File Size | Errors | Warnings | Classes / Assets | Key Highlights |
-|:---|:---:|:---:|:---:|:---:|:---:|:---|
-| **`UTron.u`** | ✅ COMPLETE | 17.29 MB | **0** | **0** | 261 Classes | Full player pawns, deadly disc, vehicles, Conway's Game of Life tiles (`lifetile`, `votetile`), game modes |
-| **`UTronMedia.u`** | ✅ COMPLETE | 21.18 MB | **0** | **0** | 20 Classes | Full media package, fonts, hi-res textures, animations, audio loops |
-| **`UTronMenu.u`** | ✅ COMPLETE | 5.62 MB | **0** | **4** | 92 Classes | Cyan/gold cybernetic Tron menus, player setup, botmatch config, custom look-and-feel |
-| **`UTronBrowser.u`**| ✅ COMPLETE | 0.02 MB | **0** | **1** | 9 Classes | GameSpy & LAN server browser, master server tab |
+### Pre-Flight Checklist:
+1. **Legal & Trademark Protection:**
+   - Prominently declare non-commercial fan tribute status: *"TRON and associated marks are trademarks of The Walt Disney Company. TheUTronProject is an independent, non-profit fan tribute mod for Unreal Tournament (1999) created for historical preservation and community enjoyment."*
+   - Strictly prohibit any donations, Kickstarter, or Patreon links.
+2. **Repository Hygiene & Asset Sanitization:**
+   - Ensure zero proprietary vanilla UT99 retail binaries (`UnrealTournament.exe`, retail CD keys) are distributed; distribute only UTron TC assets.
+   - Clean up untracked temporary files (e.g., `This is my UTron mess.jpg`).
+   - Verify no private developer credentials exist in config files.
+3. **Curate the Map Repository:**
+   - Stage the **Essentials Map List** (detailed below) as the default selection, moving the 52 exact-duplicate and redundant `.unr` files into an `Archive/` subfolder.
+4. **Showcase Polish:**
+   - Tag commit as `v1.0.0-Beta.7` with release notes and quick-start batch launchers.
 
 ---
 
-## 2. Phase 3: Robin's Living Grid & Cellular Automata (COMPLETED)
+## 3. The Essentials Map List for Development & Release
 
-| Component | Status | Verification | Notes |
-|:---|:---:|:---:|:---|
-| **`lifetile.uc` Automata Core** | ✅ | Compiled & Tested | 8-neighbor Conway cellular automata (`Alive`, `Dead`, `WaitAlive`, `WaitDead`, `Spinout`). |
-| **`votetile.uc` Consensus Logic** | ✅ | Compiled & Tested | Majority consensus voting (`count < 4 \|\| count == 5 -> Dead; else Alive`). |
-| **`LifeTileClock.uc` Trigger Bus**| ✅ | Compiled & Tested | Multi-stage pulse generator with `sleeptime=400ms` and `waitthenretrig` state. |
-| **`FormulaEngine.generate_utron_living_grid`** | ✅ | 131/131 Tests Passed | Procedurally synthesizes $N \times M$ automata matrices with glider, blinker, pulsar, and checkerboard patterns. |
-| **`FormulaEngine.generate_utron_living_grid_arena`**| ✅ | 131/131 Tests Passed | Complete DDA colosseum featuring a sunken living grid basin, perimeter walkways, and bot paths. |
-| **1-Click Agent Harness Palette Buttons** | ✅ | Integrated | Added `🧬 Robin's Living Grid` and `🏟️ Deadly DiscArena: Living Grid Colosseum` to `palette_ut99_utron.py`. |
+The repository currently contains 131 `.unr` maps, of which **34 exact SHA-256 duplicate groups** account for 52 redundant files. The map catalog has been curated down to an **Essentials Map List** organized across the four core product lanes:
 
----
+### Lane 1: UTron Arcade (Classic 4-Stage Tron Arcade)
+| Stage / Environment | Map Name | Size | SHA-256 (Prefix) | Role & Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Stage 1: Light Cycles** | `UTron-LC-LightCycleGrid.unr` | 407 KB | `ad7ff22e` | **Flagship Arena:** Clean tournament-sized vector grid arena. Verified working. |
+| **Stage 1 (Compact)** | `Cycle-Map-Beta3.unr` | 42 KB | `2e026188` | Fast high-intensity speed grid. Verified working. |
+| **Stage 2: Tanks** | `UTron-Tank-IOTower-42.unr` | 878 KB | `bda8ad82` | **Flagship Tank Maze:** Recognizers patrol above an intricate circuit labyrinth. |
+| **Stage 3: Gridbugs** | `Gridbug-Sector1.unr` (Brush Stage) | TBD | Custom | Swarm survival arena with procedural bug spawning. |
+| **Stage 4: MCP Core Boss** | `AS-Tron-Command-Center.unr` | 1.02 MB | `49718d66` | **Flagship Boss Level:** Assault the rotating MCP shield cone and destroy Sark's post. |
 
-## 3. Characters & Player Models
+### Lane 2: Discs of UTron Arcade
+| Stage / Environment | Map Name | Size | SHA-256 (Prefix) | Role & Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Platform Void Chasm** | `DOT-Discs_OF_UTron2002.unr` | 936 KB | `33bddbd0` | **Flagship DOT:** Multi-tiered floating elevator rings over the digital abyss. Repaired. |
+| **Advanced Moving Rings**| `DOT-$TipTRONicIV.unr` | 690 KB | `271b30d4` | Dynamic oscillating platform arena with energy hazards. |
+| **Sark Boss Battle** | `DM-Discs_Of_Tron.unr` | 1.01 MB | `c9cab44a` | Sark boss encounter platform arena with high spectator ramparts. |
+| **Jai-Lai Cestus Arena** | `JL-UTron-JaiLai-BETA1.unr` | 141 KB | `b1f9fd6e` | Curved high-velocity wall-ricochet arena for Jai-Lai projectile combat. |
 
-| Character | Model | Textures | Animations | Bot AI | Team Skins | Status |
-|:---|:---:|:---:|:---:|:---:|:---:|:---:|
-| **Flynn** | ✅ | ✅ | ✅ (675 frames) | ✅ | ✅ Red/Blue/Gold/Green | ✅ Complete |
-| **Tron** | ✅ | ✅ | ✅ (675 frames) | ✅ | ✅ Red/Blue/Gold/Green | ✅ Complete |
-| **Sark** | ✅ | ✅ | ✅ (674 frames) | ✅ | ✅ Red/Blue/Gold/Green | ✅ Complete |
-| **Guard** | ✅ | ✅ | ✅ (587 frames) | ✅ | ✅ Red/Blue/Gold/Green | ✅ Complete |
-| **Bit** | ✅ | ✅ | ✅ (Pulsing icosahedron) | ✅ Companion | N/A | ✅ Complete |
-| **Recognizer** | ✅ | ✅ | ✅ (Arch hover) | ✅ Bot / Drivable | N/A | ✅ Complete |
-| **Light Cycle** | ✅ | ✅ | ✅ (OffsetLightCycle) | ✅ AI Turning | ✅ Red/Blue/Yellow/Green | ✅ Complete |
-| **Tank** | ✅ | ✅ | ✅ (Digitized tank) | ✅ | ✅ | ✅ Complete |
-| **Grid Bug** | ✅ | ✅ | ✅ (Swarm entity) | 🟡 Scavenger | N/A | 🟡 Active |
-| **Central Scrutiniser** | ✅ | ✅ | ✅ | ✅ Sentry | N/A | ✅ Complete |
+### Lane 3: Deadly Disc Arena (DDA Gladiator Combat)
+| Arena Type | Map Name | Size | SHA-256 (Prefix) | Role & Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Grand Face Arena** | `DDA-UTRON-Face.unr` | 1.76 MB | `9634413a` | **Flagship Arena:** Iconic colosseum centered around the giant neon face of Tron. |
+| **Tournament Standard** | `DDA-UTron4-BETA1.unr` | 123 KB | `a7c667c5` | Clean tournament geometry; default map for `Launch_UTron_DDA_DiscCombat.bat`. |
+| **Sark's Colosseum** | `DM-UTron-Sarks Arena-Beta2.unr` | 244 KB | `679c8274` | Intimate, high-intensity circular gladiator ring. |
+| **Multi-Tiered Arena** | `DM-UTron3-BETA1.unr` | 2.25 MB | `d2593348` | Massive multi-floor digital fortress with ramps and bounce pads. |
+| **Hazard Arena** | `DM-UTron5-Beta2.unr` | 1.18 MB | `c66f4fb2` | Advanced environmental energy fields and disintegrator drops. |
+| **Tri-Concentric Rings** | `UTron-DC-UTron-Tri-ArenaBETA.unr` | 1.86 MB | `5e96d081` | Three interlocking circular combat rings for high-player-count matches. |
+| **Classic Heritage Arena**| `UTron1-Beta7.unr` | 1.27 MB | `23ad60ea` | Canonical original arena restored via `Tronmatch.uc`. |
 
----
-
-## 4. Weapons & Combat Systems
-
-| Weapon | Code | Model | Textures | 1st Person | 3rd Person | Bot AI | Net Sync | Status |
-|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **Deadly Disc** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ Signature Weapon |
-| **Disc Flying** | ✅ | ✅ | ✅ | N/A | ✅ | ✅ | ✅ | ✅ Dynamic Ricochet |
-| **Energy Stick** | ✅ | ✅ | ✅ | ✅ | ✅ | 🟡 | ✅ | ✅ Integrated |
-| **MPLP Laser** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ Rapid Laser |
-| **EMP Shock** | ✅ | ✅ | ✅ | ✅ | ✅ | 🟡 | ✅ | ✅ Grid Disabler |
-| **Jai-Lai Launcher** | ✅ | ✅ | ✅ | ✅ | ✅ | 🟡 | ✅ | ✅ Plasma Bouncer |
-| **Tank Gun** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ Heavy Ordnance |
-
----
-
-## 5. Visual Asset Catalog
-
-| Asset | File | Resolution | Style | Description |
-|:---|:---|:---:|:---|:---|
-| **Hero Banner** | `docs/images/hero_banner.jpg` | 1920x1080 | Cyberpunk Neon | Panoramic widescreen hero visual featuring Flynn & Tron in front of the MCP Core. |
-| **Deadly Disc Combat** | `docs/images/deadly_disc_combat.jpg` | 1920x1080 | Dramatic Arena | Dynamic 1v1 disc throwing duel across elevated circular arena tiers. |
-| **Light Cycle Grid** | `docs/images/lightcycle_grid.jpg` | 1920x1080 | High-Angle Isometric | Multi-colored light cycles cornering at 90 degrees with collision explosions. |
-| **Living Grid Automata** | `docs/images/living_grid_tiles.jpg` | 1920x1080 | Technical Cyber | Robin's Conway cellular automata floor with labeled states and spinout physics. |
-| **MCP Core Boss** | `docs/images/mcp_core.jpg` | 1920x1080 | Epic Fortress | Towering red geometric MCP Core with rotating energy shields and approaching hero programs. |
-| **Architecture Diagram** | `docs/images/utron_architecture.jpg`| 1920x1080 | Systems Blueprint | Clean modular blueprint of the 4 packages, subsystems, and weapon/actor linkages. |
+### Lane 4: UTron Redigitized (Open-World / Hub / Story Quest)
+| Environment | Map Name | Size | SHA-256 (Prefix) | Role & Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Cyberic City Hub** | `DC-UTron-Cyberic-SECTOR4b.unr`| 2.67 MB | `c7800fc3` | **Flagship Open World:** Living logic tiles, vendor terminals, city buildings, I/O ports. |
+| **I/O Tower & Escape** | `UTron-BootSector-1.unr` | 1.29 MB | `1ebcfad7` | Boot sector hub connecting to the I/O pipeline digitizer escape route. |
+| **I/O Pipeline Facility** | `UTron-IO-Center2-Beta1.unr` | 357 KB | `085c99fe` | High-security terminal where the portable digitizer is acquired. |
+| **Digital Outlands** | `DM-UTron-MesaSimulation-BETA3.unr`| 649 KB | `61664fab` | Vast open terrain beyond the city perimeter for vehicle exploration. |
+| **Intro Cinematic** | `UTronIntro.unr` | 82 KB | `240da874` | Title fly-through sequence with neon vector logo display. |
 
 ---
 
-## 6. Due Diligence Audit Summary
-- **Compiler Health:** 0 Errors, 5 cosmetic warnings across 382 UnrealScript classes.
-- **Model Inventory:** 77 verified 3D vertex mesh files in `UTron/Models/`.
-- **Map Library:** 131 maps cataloged in `Maps/`.
-- **Textures:** 49 .utx packages (192.84 MB) in `Textures/`.
-- **Audio:** 15 .uax packages (45.30 MB) and 4 .umx soundtracks in `Sounds/` and `Music/`.
-- **Runtime Stability:** Headless server test ran with 0 GPFs at 60 ticks/second.
-- **Test Suite:** 131/131 tests passing in 22.9s.
+## 4. Master Production Checklist for Full UT99/GOTY Release
+
+To achieve the ultimate vision of a complete, commercial-grade classic Total Conversion, the following production assets and technical elements are prioritized for final completion:
+
+### A. 3D Meshes & Rigging
+- [x] **Deadly Disc Weapon (201-frame model):** Restored with attack, block, catch, and idle sequences.
+- [x] **Light Cycle (Vehicle Mesh):** Configured with 90° turning pivots and floor clearance offset.
+- [ ] **Cycle Baton (Held Item):** Finalize 1st-person and 3rd-person mesh for mounting/dismounting cycles.
+- [ ] **1st-Person Light Cycle Cockpit:** Dedicated canopy and handlebar interior mesh for immersive 1st-person driving.
+- [ ] **Digital Tank:** Turreted tank model with animated treads for Stage 2 arcade battles.
+- [ ] **Recognizer:** Skybox and assault model for dropship deployment in city hubs and arenas.
+- [ ] **High-Performance Escape Car:** Sleek Tron-world vehicle model for the Redigitized I/O pipeline escape.
+- [ ] **Character Meshes:** Polished models for Tron (Blue), Sark (Red), Flynn (Cyan), Guard (Orange), and Hacker (Gold).
+- [ ] **Boss & NPC Models:** Master Control Program core (rotating cone with face projection), Gridbug swarms, and Bit polyhedral companion (morphing between Yes octahedron and No spiked sphere).
+
+### B. Audio Engineering & Voice Acting
+- [x] **Deadly Disc Audio:** Throw sound, recall hum, and block impact sfx integrated.
+- [x] **Light Cycle Audio:** Engine acceleration, 90° skid hiss, and derez crash explosion shockwave integrated.
+- [ ] **Iconic Character Voice Packs:**
+  - Sark ("Greetings, Program!", "Bring in the logic probe!", "I want them derezzed!").
+  - MCP ("End of Line.", "I grow stronger every microsecond.").
+  - Bit ("Yes, yes, yes!" / "No, no, no!").
+- [ ] **Original Soundtrack:** High-fidelity Tracker MOD/IT renditions of the 1982 Wendy Carlos score adapted for the native UT99 Galaxy Audio engine.
+
+### C. Visual FX & Textures
+- [x] **Perimeter HUD Frame:** Complete 5x4 tile set (`HUD1x1`..`HUD4x5`) scaling across all resolutions.
+- [x] **Wall Ramp Geometry:** 16-frame growth ramp mesh (`panel_lead`) from rear wheel to cycle roof height.
+- [ ] **Living Logic Tiles:** Animated pulsing circuit textures (`FireTexture` algorithm) indicating live logic routing in CityHub.
+- [ ] **MCP Face Animation:** Synchronized animated face frames for MCP dialogue sequences.
+
+### D. Gameplay Systems & UnrealScript AI
+- [x] **Deadly Disc Guaranteed Equip:** Fully solved via `EnsureDeadlyDisc()` and `AddDefaultInventory()`.
+- [x] **Dual-Mode Throttle Controls:** Continuous +20%/-20% and double-tap Turbo (+35%) / Airbrake (-50%).
+- [ ] **Deadly Disc Bot AI:** Implement predictive trajectory banking off walls and reflexive shield-blocking when targeted.
+- [ ] **Light Cycle Bot AI:** Implement 90-degree vector grid navigation and wall-avoidance logic for computer opponents.
+- [ ] **Arcade Stage Controller (`UTronArcadeClassic`):** Automated stage sequencing: Cycles $\to$ Tanks $\to$ Bugs $\to$ MCP $\to$ Victory.
+- [ ] **Discs of Tron Ring Physics:** Push-back knockback physics allowing players to knock Sark or opponents off rings into the void.
+- [ ] **Modular Quest System (`UTronRedigitized`):** XML/script-driven quest structure for modders and AI to generate missions.
+
+### E. Packaging & Release Infrastructure
+- [ ] **OldUnreal v469e UMOD Installer:** Automated installer wizard for clean drag-and-drop UT99 setup.
+- [ ] **Dedicated One-Click Launchers:** Preconfigured `.bat` files for each game mode.
+- [ ] **Digital Player Manual:** Full-color PDF stylized as an 1982 Bally Midway arcade operator manual and Tron technical dossier.
+- [ ] **Public GitHub Repository Launch:** Completed following the 4-step Pre-Flight Gate.

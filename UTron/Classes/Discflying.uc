@@ -6,7 +6,7 @@
 // projectile mesh
 #exec mesh IMPORT MESH=DiscProj ANIVFILE=MODELS\pickup_a.3d DATAFILE=MODELS\pickup_d.3d X=0 Y=0 Z=0
 #exec mesh ORIGIN MESH=DiscProj X=0 Y=40 Z=30
-#exec mesh SEQUENCE MESH=DiscProj SEQ=All                      STARTFRAME=0 NUMFRAMES=3
+#exec mesh SEQUENCE MESH=DiscProj SEQ=All                      STARTFRAME=0 NUMFRAMES=2
 #exec MESHMAP SCALE MESHMAP=DiscProj X=0.02 Y=0.02 Z=0.04
 #exec MESHMAP SETTEXTURE MESHMAP=DiscProj NUM=1 TEXTURE=metalDisc_01
 
@@ -43,10 +43,11 @@ var slapback slapbackr;
 var OmniBlock OmniBlockr;
 var bool bDebug;
 var bool bDrunk;
+var DeadlyDisc ThrowingDisc;
 replication
 {
  reliable if(role==role_authority)
-                  seektarget,bSwoop;
+                  seektarget,bSwoop,ThrowingDisc;
 
  unreliable if(role==role_authority)
              ServerLocation,ServerVelocity;
@@ -75,7 +76,7 @@ simulated function postbeginplay()
 
 simulated function caught()
   {
-   if(instigator !=none && !bClone)  Instigator.Weapon.gotostate('catching');
+   NotifyCatch();
 
  //  log("***********************caught it!");
    Destroy();
@@ -84,9 +85,23 @@ simulated function caught()
 
 simulated event destroyed()
 {
- if(instigator != none && !bClone) instigator.weapon.gotostate('catching'); // stops owner getting stuck without disc
+ NotifyCatch();
 // this will need changing if we ever get realistic catching in view working
  super.destroyed();
+}
+
+simulated function NotifyCatch()
+{
+    if (bClone)
+        return;
+    if (ThrowingDisc != None && !ThrowingDisc.bDeleteMe
+        && ThrowingDisc.Owner == Instigator)
+    {
+        if (!ThrowingDisc.IsInState('Catching'))
+            ThrowingDisc.GotoState('Catching');
+    }
+    else if (Role == ROLE_Authority && Instigator != None && Instigator.Health > 0)
+        Log("[UTron Disc] WARNING: returning disc has no surviving owning weapon.");
 }
 
 simulated function SetRoll(vector NewVelocity)
@@ -340,6 +355,8 @@ simulated function SetUp()
           Velocity = Speed * X;    // Impart ONLY forward vel
           if (instigator !=none )
             {
+              if (ThrowingDisc == None)
+                  ThrowingDisc = DeadlyDisc(Instigator.Weapon);
               i=instigator.FindInventoryType(class'overclocker');
              // log( " *discfly* overclocker check returns "$i$" instigator = "$instigator);
               if(false) for( i = Instigator.Inventory ;i!=none;i=I.Inventory)
@@ -361,7 +378,8 @@ simulated function SetUp()
           previous_location=location;
           oldyaw=rotation.yaw;
         //  log(" *discfly* setting variable in hud ");
-          if( playerpawn(instigator)!=none && playerpawn(instigator).myHUD.IsA('utronhud'))
+          if( playerpawn(instigator)!=none && playerpawn(instigator).myHUD != None
+              && playerpawn(instigator).myHUD.IsA('utronhud'))
                UtronHud(playerpawn(instigator).myHUD).disc=self;
 
      }

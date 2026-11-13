@@ -3,8 +3,8 @@ class DiscArena extends Arena;
 defaultproperties
 {
       WeaponName="DeadlyDisc"
-      AmmoName="DiskAmmo"
+      AmmoName="DiscAmmo"
       WeaponString="UTron.DeadlyDisc"
-      AmmoString="UTron.DiskAmmo"
+      AmmoString="UTron.DiscAmmo"
       DefaultWeapon=Class'UTron.DeadlyDisc'
 }

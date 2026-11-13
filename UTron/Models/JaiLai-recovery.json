@@ -1,0 +1,8 @@
+﻿{
+    "source_package":  "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+    "source_sha256":  "1D6D5E63F8AB3D664B82E75BCDE4EAEBAD4C8F36ED005E116797F16DFFA68813",
+    "object":  "UTron.JaiLaiMesh",
+    "output":  "JaiLai.PSK",
+    "output_sha256":  "4FCC920317C2A8392678C3F24ABA7F268B8948D429F7388B60A71344410D4D93",
+    "status":  "Recovered skeletal mesh candidate. Compatible attack/catch animation PSA remains missing; not a restored weapon."
+}

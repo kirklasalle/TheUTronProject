@@ -1,7 +1,8 @@
 # 🔷 UTron — Master Multi-Generation Roadmap
 
-**Last Updated:** October 29, 2026  
-**Status:** Phase 4: City Hub Sectors & I/O Ports Activated  
+**Last Updated:** November 1, 2026
+
+**Status:** UT99 core-gameplay restoration (P0); next: per-gametype HUD and curated playable pilots
 **Canonical Repository:** `https://github.com/kirklasalle/TheUTronProject`  
 **Agent Harness:** `https://github.com/kirklasalle/unrealagentharness`  
 **Project Portal:** `D:\Projects\Websites\TheUTronProject`  
@@ -10,6 +11,32 @@
 ---
 
 ## 🗺️ Master Strategic Timeline
+
+### Current execution order (supersedes historical completion labels)
+
+1. **P0 / now:** qualify the opt-in recovered beta Deadly Disc (194 native
+   checks / 20 trials and local-client rendering/projectile creation passed);
+   recover Jai-Lai animation sources through the managed catalogue;
+   qualify the implemented LightCycle dismount -> Cycle Baton inventory ->
+   selected baton + Fire lifecycle in clients/HUD/artwork (server fixture:
+   182 checks / 20 cycles passed with rod placeholder). Complete UTron Dev Inventory, Diffuser tool,
+   pickups/HUD and all custom spawn/respawn hooks.
+2. **P1 / next:** implement per-gametype HUD profiles and curated prefix/menu/
+   manifest/I/O-reference migration; validate a DOT and cycle vertical slice.
+3. **P1 / following:** complete Gridbug/Tank/Lightcycle/MCP arcade pilots and
+   scoring/lives/progression; ReDigitized quest/NPC/city-hub/I/O slice with
+   per-player ownership and persistence.
+4. **Qualification:** repair map families, Living Grid, two-client and clean-install
+   tests before release approval. Broader engine ports remain downstream.
+
+See the [formal gameplay standard](UTron_Gameplay_Standards_and_Restoration_Plan.md).
+Use [beta recovery procedures](UTron_Beta_Disc_Recovery.md) and the
+[managed resource catalogue](UTron_Resource_Catalogue.md) for evidence-driven
+asset selection; pending/corrupt containers and Jai-Lai animation payloads are
+the next source-recovery targets.
+An isolated mutator compiler pass is not an in-game acceptance result.
+
+### Historical strategic timeline (not fresh verification)
 
 ```mermaid
 flowchart TD

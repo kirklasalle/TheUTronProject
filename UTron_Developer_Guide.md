@@ -2,6 +2,15 @@
 
 > *Technical reference for contributors to the UTron Total Conversion.*
 
+**Current asset workflow:** use the
+[local managed resource catalogue](docs/UTron_Resource_Catalogue.md) for
+hash/object/container discovery, and the
+[beta Disc recovery procedure](docs/UTron_Beta_Disc_Recovery.md) for source
+provenance, material-slot restoration and isolated native validation.
+The opt-in addon is deployed separately; the complete source build is still
+asset-incomplete. Cycle Baton source now uses a recovered GuardStaff rod
+placeholder, not a renamed melee weapon.
+
 ---
 
 ## Table of Contents
@@ -24,13 +33,37 @@
 
 ## 1. Development Environment
 
+> **Core-feature development:** [Gameplay standard and restoration gates](docs/UTron_Gameplay_Standards_and_Restoration_Plan.md).
+> `UTronDevInventory` is a source prototype registered in both project INT files;
+> compile/deploy only in an isolated test install. Existing custom inventory
+> overrides skip the ordinary mutator hook, so automatic spawn loadouts require
+> integration. Diffuser and pickup HUD/effects are still pending. The new Cycle
+> Baton is conditional on on-foot CyclePawn and needs client/artwork qualification.
+
+### Isolated cycle lifecycle regression
+
+Run [Test-CycleLifecycle.ps1](tools/Test-CycleLifecycle.ps1) from the project root
+with `-EngineRoot G:\UnrealTournament -Workspace C:\UTronCycleQA-R01`.
+The workspace must be new and outside the project/engine trees. The native
+fixture passed 181 checks over 20 cycles with existing binary assets; it is not
+a full-tree rebuild or two-client/artwork/HUD certification. The test process
+is stopped by PID, and logs/report remain in the workspace. Do not deploy the
+new INT entries alone without a rebuilt production package containing the class.
+
+> **2026-11-01 operational correction:** Follow the
+> [curation playbook](docs/UTron_Map_Curation_Playbook.md) and
+> [audit](docs/UTron_Code_Documentation_Audit_2026-11-01.md).
+> Later package diagrams/examples in this guide include historical architecture,
+> not a verified current build recipe. Never clean or compile in the shared
+> installed engine as part of map inventory.
+
 ### 1.1 Required Software
 
 | Tool | Version | Purpose |
 |:---|:---|:---|
-| **Unreal Tournament** | v436 (GOTY) | Base game engine |
-| **UCC** | v436 | UnrealScript compiler (ships with UT) |
-| **UnrealEd** | v2 (ships with UT) | Level editor |
+| **Unreal Tournament** | GOTY + pinned OldUnreal 469e target | Current configured UT99 lane; older patch compatibility unverified |
+| **UCC** | From the pinned UT99 installation | UnrealScript compiler; use an isolated build copy |
+| **UnrealEd** | From the same pinned UT99 installation | Do not mix editor/engine generations |
 | **3DS Max** | 3â€“5 | 3D modeling (optional) |
 | **Text Editor** | Any (WOTgreal, Notepad++, VS Code) | Code editing |
 | **GIMP/Photoshop** | Any | Texture creation |
@@ -61,22 +94,28 @@
 
 ### 1.3 Configuring the Compiler
 
-Add UTron to your `UnrealTournament.ini`:
+In an isolated build copy, retain the stock edit packages and append the current
+source packages to the compiler INI in dependency order:
 
 ```ini
 [Editor.EditorEngine]
-EditPackages=UTron
-EditPackages=UTronPawns
 EditPackages=UTronMedia
+EditPackages=UTron
+EditPackages=UTronMenu
+EditPackages=UTronBrowser
 ```
 
 ### 1.4 Build Script
 
-Create `UCC Make UTron.bat` in the `System/` directory:
+The active source layout has no separate `UTronPawns` package. Actor classes
+reside in `UTron`. The editor launch INI and compiler INI serve different purposes;
+inspect both rather than assuming a palette test checks package compilation.
+
+Create `UCC Make UTron.bat` only in the isolated build's `System/` directory:
 
 ```batch
 @echo off
-ucc make -nobind
+ucc make -nobind INI=UnrealTournament.ini
 pause
 ```
 

@@ -24,6 +24,7 @@ class CyclePawn extends UTronTournamentPlayer;
 #exec AUDIO IMPORT FILE="Sounds\CYCLEengine.wav" NAME="CYCLEengine" GROUP="CycleSounds"
 
 #exec OBJ LOAD FILE=..\Textures\UTronPawnSkins.utx PACKAGE=UTronPawnSkins
+#exec OBJ LOAD FILE=..\Textures\UTronPawns.utx PACKAGE=UTronPawns
 
 
 // special movement vars
@@ -54,12 +55,17 @@ var float OldForwardInput;
 var bool bCycleDismounted;
 var bool bDontDropWallThisTick;
 var texture WallTexture, TeamCycleSkins[4], Skins[4];
+var texture OnFootSkins[16];
 var float trailtime; // wall lifetime, if zero then life is as long as players
 var float maxwall; //maximum size a wall segment can grow to... reduce this for 'snake' games
 var bool bNewWall;
 replication {
 	reliable if (Role<ROLE_Authority)
-		ServerMoveInfo;
+		ServerMoveInfo, ServerDismountCycle;
+	reliable if (Role == ROLE_Authority && bNetOwner)
+		ClientCycleMode;
+	reliable if (Role == ROLE_Authority)
+		bCycleDismounted;
 }
 // give the player the appearance of a bike
 simulated function BeginPlay() {
@@ -82,6 +88,10 @@ simulated function PostBeginPlay() {
 
 simulated function Tick(float DeltaTime) {
 	Super.Tick(DeltaTime);
+	if (bCycleDismounted && Mesh != class'UTron.Flynn'.Default.Mesh)
+		ApplyCycleAppearance(True);
+	else if (!bCycleDismounted && Mesh != LodMesh'OffsetLightCycle')
+		ApplyCycleAppearance(False);
 	if (PlayerReplicationInfo != None)
 	{
 		if (CurrentAppliedTeam != PlayerReplicationInfo.Team && PlayerReplicationInfo.Team < 4)
@@ -103,7 +113,19 @@ static function SetMultiSkin( Actor SkinActor, string SkinName, string FaceName,
 
 simulated function ApplyTeamSkin(byte TeamNum)
 {
+	local int Slot;
+
+	if (TeamNum >= 4)
+		TeamNum = 1;
 	CurrentAppliedTeam = TeamNum;
+
+	if (bCycleDismounted)
+	{
+		for (Slot = 0; Slot < 4; Slot++)
+			MultiSkins[Slot] = OnFootSkins[TeamNum * 4 + Slot];
+		Skin = None;
+		return;
+	}
 
 	switch (TeamNum)
 	{
@@ -170,6 +192,9 @@ function ChangeTeam(int N)
 state TrailBike
 {
 ignores SeePlayer, HearNoise;
+
+	exec function Fire(optional float F) {}
+	exec function AltFire(optional float F) {}
 
 	event Bump( Actor Other ) {
 		if (Other.IsA('Pawn')) {
@@ -407,6 +432,8 @@ ignores SeePlayer, HearNoise;
 
 function BeginState() {
 		local rotator NewRotation;
+		bCycleDismounted = False;
+		ApplyCycleAppearance(False);
 		if ( Mesh == None )
 			SetMesh();
 		WalkBob = vect(0,0,0);
@@ -1328,57 +1355,223 @@ exec function TurnRight90()
 
 exec function ExitCycle()
 {
-	local Weapon DiscWeapon;
-	if (IsInState('TrailBike'))
+	ServerDismountCycle();
+}
+
+function bool EnsureCycleInventory()
+{
+	local Weapon Item;
+
+	if (Role != ROLE_Authority || Health <= 0)
+		return False;
+	Item = Weapon(FindInventoryType(class'UTron.DeadlyDisc'));
+	if (Item == None)
 	{
-		Velocity = vect(0,0,0);
-		Acceleration = vect(0,0,0);
-		if (ActiveWall != None)
+		Item = Spawn(class'UTron.DeadlyDisc');
+		if (Item != None)
 		{
-			ActiveWall.Destroy();
-			ActiveWall = None;
+			Item.GiveTo(Self);
+			Item.GiveAmmo(Self);
+			Item.SetHand(Handedness);
+			Item.SetSwitchPriority(Self);
 		}
-		bCycleDismounted = true;
-		PrePivot = vect(0,0,0);
-		SetCollisionSize(17.0, 39.0);
-		if (CurrentAppliedTeam == 0)
-			Mesh = LodMesh'Guard';
-		else
-			Mesh = LodMesh'Flynn';
-		setTeamSkin();
-				if (FindInventoryType(class'UTron.DeadlyDisc') == None)
+	}
+	if (FindInventoryType(class'UTron.DeadlyDisc') == None)
+	{
+		Log("[UTron Cycle] Failed to grant default disc to " $ Self);
+		ClientMessage("Cannot dismount: default disc grant failed.");
+		return False;
+	}
+	Item = Weapon(FindInventoryType(class'CycleBaton'));
+	if (Item == None)
+	{
+		Item = Spawn(class'CycleBaton');
+		if (Item != None)
 		{
-			DiscWeapon = Spawn(class'UTron.DeadlyDisc');
-			if (DiscWeapon != None)
-			{
-				DiscWeapon.Instigator = self;
-				DiscWeapon.BecomeItem();
-				AddInventory(DiscWeapon);
-				DiscWeapon.BringUp();
-				Weapon = DiscWeapon;
-			}
+			Item.GiveTo(Self);
+			Item.SetSwitchPriority(Self);
+		}
+	}
+	if (FindInventoryType(class'CycleBaton') == None)
+	{
+		Log("[UTron Cycle] Failed to grant Cycle Baton to " $ Self);
+		ClientMessage("Cannot dismount: Cycle Baton grant failed.");
+		return False;
+	}
+	return True;
+}
+
+simulated function ApplyCycleAppearance(bool bOnFoot)
+{
+	bCycleDismounted = bOnFoot;
+	if (bOnFoot)
+	{
+		Mesh = class'UTron.Flynn'.Default.Mesh;
+		DrawScale = class'UTron.Flynn'.Default.DrawScale;
+		PrePivot = vect(0,0,0);
+		GroundSpeed = class'UTron.UTronTournamentPlayer'.Default.GroundSpeed;
+		bBehindView = False;
+		AmbientSound = None;
+	}
+	else
+	{
+		Mesh = LodMesh'OffsetLightCycle';
+		DrawScale = Default.DrawScale;
+		PrePivot = vect(0,0,-14.0);
+		GroundSpeed = BaseArenaSpeed;
+		bBehindView = True;
+	}
+	setTeamSkin();
+}
+
+simulated function ClientCycleMode(bool bOnFoot)
+{
+	if (Role == ROLE_Authority || Health <= 0)
+		return;
+	ApplyCycleAppearance(bOnFoot);
+	if (bOnFoot)
+	{
+		if (!SetCollisionSize(17.0, 39.0))
+		{
+			Log("[UTron Cycle] Dismount rejected: collision resize failed.");
+			ClientMessage("Cannot dismount: collision resize failed.");
+			return;
 		}
 		GotoState('PlayerWalking');
-		ClientMessage("Dismounted Light Cycle. On-foot mode active.");
 	}
-	else if (bCycleDismounted)
+	else
 	{
-		bCycleDismounted = false;
-		Mesh = LodMesh'OffsetLightCycle';
-		SetCollisionSize(35.0, 32.0);
-		PrePivot = vect(0,0,-14.0);
-		setTeamSkin();
-		LastWallSpot = Location - vector(Rotation) * 55.0;
-		bDontDropWallThisTick = true;
+		if (!SetCollisionSize(Default.CollisionRadius, Default.CollisionHeight))
+		{
+			Log("[UTron Cycle] Mount rejected: collision resize failed.");
+			ClientMessage("Cannot mount: collision resize failed.");
+			return;
+		}
+		Weapon = None;
+		PendingWeapon = None;
 		GotoState('TrailBike');
-		ClientMessage("Mounted Light Cycle. Arena grid mode active.");
 	}
+}
+
+function ServerDismountCycle()
+{
+	local vector OldLocation, NewLocation;
+
+	if (Role != ROLE_Authority || Health <= 0 || !IsInState('TrailBike'))
+		return;
+	if (!EnsureCycleInventory())
+		return;
+	OldLocation = Location;
+	NewLocation = OldLocation + vect(0,0,1) * (39.0 - CollisionHeight);
+	if (!SetCollisionSize(17.0, 39.0))
+	{
+		Log("[UTron Cycle] Dismount rejected: collision resize failed.");
+		ClientMessage("Cannot dismount: collision resize failed.");
+		return;
+	}
+	if (!SetLocation(NewLocation))
+	{
+		if (!SetCollisionSize(Default.CollisionRadius, Default.CollisionHeight))
+		{
+			Log("[UTron Cycle] Failed to restore mounted collision after rejected dismount.");
+			ClientMessage("Cycle collision restoration failed; report this test failure.");
+		}
+		Log("[UTron Cycle] Dismount rejected: on-foot clearance at " $ OldLocation);
+		ClientMessage("Cannot dismount: insufficient on-foot clearance.");
+		return;
+	}
+	Velocity = vect(0,0,0);
+	Acceleration = vect(0,0,0);
+	if (ActiveWall != None)
+	{
+		ActiveWall.SizeWall(LastWallSpot, OldLocation - vector(Rotation) * 55.0);
+		ActiveWall = None;
+	}
+	bTurboBoost = False;
+	bAirBrake = False;
+	TurboTimer = 0.0;
+	ApplyCycleAppearance(True);
+	GotoState('PlayerWalking');
+	Weapon = Weapon(FindInventoryType(class'UTron.DeadlyDisc'));
+	PendingWeapon = None;
+	Weapon.BringUp();
+	ChangedWeapon();
+	ClientSetLocation(Location, Rotation);
+	ClientCycleMode(True);
+	ClientMessage("Dismounted. Select Cycle Baton + primary Fire to mount.");
+}
+
+function bool TryMountCycle()
+{
+	local vector NewLocation, HitLocation, HitNormal, Extent;
+	local rotator Heading;
+
+	if (Role != ROLE_Authority || CycleBaton(Weapon) == None)
+		return False;
+	if (Health <= 0 || !bCycleDismounted || !IsInState('PlayerWalking')
+		|| Physics != PHYS_Walking || Region.Zone.bWaterZone || Region.Zone.bPainZone
+		|| Level.Game.IsA('UTronHubGame'))
+	{
+		ClientMessage("Cannot mount: requires a safe, dry walking surface outside noncombat hubs.");
+		return False;
+	}
+	Heading = Rotation;
+	Heading.Pitch = 0;
+	Heading.Roll = 0;
+	Heading.Yaw = ((ViewRotation.Yaw + 8192) / 16384) * 16384;
+	NewLocation = Location - vect(0,0,1) * (CollisionHeight - Default.CollisionHeight);
+	Extent.X = Default.CollisionRadius;
+	Extent.Y = Default.CollisionRadius;
+	Extent.Z = Default.CollisionHeight - 1.0;
+	if (Trace(HitLocation, HitNormal, NewLocation + vector(Heading) * 100.0,
+		NewLocation, True, Extent) != None)
+	{
+		ClientMessage("Cannot mount: cycle clearance or forward route is obstructed.");
+		return False;
+	}
+	if (!SetCollisionSize(Default.CollisionRadius, Default.CollisionHeight))
+	{
+		Log("[UTron Cycle] Mount rejected: collision resize failed.");
+		ClientMessage("Cannot mount: collision resize failed.");
+		return False;
+	}
+	if (!SetLocation(NewLocation))
+	{
+		if (!SetCollisionSize(17.0, 39.0))
+		{
+			Log("[UTron Cycle] Failed to restore on-foot collision after rejected mount.");
+			ClientMessage("On-foot collision restoration failed; report this test failure.");
+		}
+		Log("[UTron Cycle] Mount rejected: cycle clearance at " $ NewLocation);
+		ClientMessage("Cannot mount: insufficient cycle clearance.");
+		return False;
+	}
+	SetRotation(Heading);
+	ViewRotation = Heading;
+	Weapon.GotoState('Idle2');
+	Weapon = None;
+	PendingWeapon = None;
+	ApplyCycleAppearance(False);
+	bDroppingTrail = True;
+	bTurboBoost = False;
+	bAirBrake = False;
+	TurboTimer = 0.0;
+	bTurnedLeftLastTime = False;
+	bTurnedRightLastTime = False;
+	OldForwardInput = 0.0;
+	LastWallSpot = Location - vector(Rotation) * 55.0;
+	CycleOldLocation = Location;
+	bDontDropWallThisTick = True;
+	GotoState('TrailBike');
+	ClientSetLocation(Location, Rotation);
+	ClientCycleMode(False);
+	ClientMessage("Mounted Light Cycle.");
+	return True;
 }
 
 exec function EnterCycle()
 {
-	if (bCycleDismounted)
-		ExitCycle();
+	ClientMessage("Select the Cycle Baton and use primary Fire to mount.");
 }
 
 state Dying
@@ -1417,6 +1610,22 @@ defaultproperties
       LastWallSize=0.000000
       bDontDropWallThisTick=False
       WallTexture=Texture'UTron.Skins.WallBlueTexture'
+      OnFootSkins(0)=Texture'UTronPawns.flyn1t_0'
+      OnFootSkins(1)=Texture'UTronPawns.flyn2t_0'
+      OnFootSkins(2)=Texture'UTronPawns.flyn3t_0'
+      OnFootSkins(3)=Texture'UTronPawns.flyn4t_0'
+      OnFootSkins(4)=Texture'UTronPawns.flyn1t_1'
+      OnFootSkins(5)=Texture'UTronPawns.flyn2t_1'
+      OnFootSkins(6)=Texture'UTronPawns.flyn3t_1'
+      OnFootSkins(7)=Texture'UTronPawns.flyn4t_1'
+      OnFootSkins(8)=Texture'UTronPawns.flyn1t_2'
+      OnFootSkins(9)=Texture'UTronPawns.flyn2t_2'
+      OnFootSkins(10)=Texture'UTronPawns.flyn3t_2'
+      OnFootSkins(11)=Texture'UTronPawns.flyn4t_2'
+      OnFootSkins(12)=Texture'UTronPawns.flyn1t_3'
+      OnFootSkins(13)=Texture'UTronPawns.flyn2t_3'
+      OnFootSkins(14)=Texture'UTronPawns.flyn3t_3'
+      OnFootSkins(15)=Texture'UTronPawns.flyn4t_3'
       TeamCycleSkins(0)=None
       TeamCycleSkins(1)=None
       TeamCycleSkins(2)=None
