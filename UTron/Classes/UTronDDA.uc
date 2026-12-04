@@ -458,7 +458,6 @@ defaultproperties
       MaleSuicideMessage=" derezzed his own dumb self."
       FemaleSuicideMessage=" derezzed her own dumb self."
       DefaultWeapon=Class'UTron.DeadlyDisc'
-      GamePassword="mrredwood"
       ScoreBoardType=Class'UTron.UTronTeamScoreBoard'
       BotMenuType="UTronMenu.UTronBotConfigSClient"
       GameUMenuType="UTronMenu.UTronGameMenu"

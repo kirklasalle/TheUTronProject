@@ -59,6 +59,7 @@ var texture OnFootSkins[16];
 var float trailtime; // wall lifetime, if zero then life is as long as players
 var float maxwall; //maximum size a wall segment can grow to... reduce this for 'snake' games
 var bool bNewWall;
+var float LastServerMoveInfoTime;
 replication {
 	reliable if (Role<ROLE_Authority)
 		ServerMoveInfo, ServerDismountCycle;
@@ -226,6 +227,17 @@ ignores SeePlayer, HearNoise;
 		NewRotation = Rotation;
 
 		if (DodgeMove > DODGE_None && DodgeMove < DODGE_Active) {
+			switch (DodgeMove) {
+				case DODGE_Left: NewRotation.Yaw = 32768; break;
+				case DODGE_Right: NewRotation.Yaw = 0; break;
+				case DODGE_Forward: NewRotation.Yaw = 49152; break;
+				case DODGE_Back: NewRotation.Yaw = 16384; break;
+			}
+
+			// Light cycles can only turn 90 degrees; reject a client-sent 180 reversal.
+			if (((NewRotation.Yaw - (Rotation.Yaw & 65535)) & 65535) == 32768)
+				return;
+
 			RearWheelLoc = Location - vector(Rotation) * 55.0;
 
 			if (Role == ROLE_Authority)
@@ -240,12 +252,6 @@ ignores SeePlayer, HearNoise;
 
 			bDontDropWallThisTick = true;
 
-			switch (DodgeMove) {
-				case DODGE_Left: NewRotation.Yaw = 32768; break;
-				case DODGE_Right: NewRotation.Yaw = 0; break;
-				case DODGE_Forward: NewRotation.Yaw = 49152; break;
-				case DODGE_Back: NewRotation.Yaw = 16384; break;
-			}
 			SetRotation(NewRotation);
 
 			// Snap 1st-person camera heading to new cycle direction immediately
@@ -431,7 +437,6 @@ ignores SeePlayer, HearNoise;
 	}
 
 function BeginState() {
-		local rotator NewRotation;
 		bCycleDismounted = False;
 		ApplyCycleAppearance(False);
 		if ( Mesh == None )
@@ -448,11 +453,7 @@ function BeginState() {
 		AmbientSound=sound'LoopHum';
 		SoundRadius=254;
 		SoundVolume=254;
-		while (Rotation.Yaw<0) {
-			NewRotation.Yaw=NewRotation.Yaw+65536;
-			SetRotation(NewRotation);
-			SnapRotation();
-		}
+		SnapRotation();
 		DistanceTravelledSinceLastTurn=-100;
 	}
 
@@ -773,14 +774,12 @@ function BeginState() {
 function SnapRotation() {
 	local rotator NewRotation;
 
+	// Round to the nearest axis; masking first keeps negative yaw in range.
 	NewRotation=Rotation;
-
-	NewRotation.Yaw=NewRotation.Yaw & 65535;
-	NewRotation.Yaw=int(Rotation.Yaw/16384.0)*16384.0;
+	NewRotation.Yaw=((((NewRotation.Yaw & 65535) + 8192) / 16384) * 16384) & 65535;
 	SetRotation(NewRotation);
 
-	DesiredRotation.Yaw=DesiredRotation.Yaw & 65535;
-	DesiredRotation.Yaw=int(DesiredRotation.Yaw/16384.0)*16384.0;
+	DesiredRotation.Yaw=((((DesiredRotation.Yaw & 65535) + 8192) / 16384) * 16384) & 65535;
 }
 
 // if player collides with any geometry, he dies
@@ -970,7 +969,13 @@ function eDodgeDir TurnRight(Rotator r) {
 
 // calling ReportMoveInfo will log movement stats about the player on both client and server
 exec function ReportMoveInfo() { LogMoveInfo(); ServerMoveInfo(); }
-function ServerMoveInfo() { LogMoveInfo(); }
+function ServerMoveInfo() {
+	// Client-callable RPC: throttle so a modded client cannot flood the server log.
+	if (Level.TimeSeconds - LastServerMoveInfoTime < 1.0)
+		return;
+	LastServerMoveInfoTime = Level.TimeSeconds;
+	LogMoveInfo();
+}
 simulated function LogMoveInfo() {
 	log("Level.TimeSeconds="$Level.TimeSeconds);
 	log("Velocity:"$Velocity);
@@ -1235,7 +1240,7 @@ ignores SeePlayer, HearNoise;
 
 			RotationMomentum+=Change*0.1;
 
-			log("RotationMomentum="$RotationMomentum$" actorchange="$Change);
+			//log("RotationMomentum="$RotationMomentum$" actorchange="$Change);
 			NewRotation=Rotation;
 			NewRotation.Yaw+=RotationMomentum;
 		}

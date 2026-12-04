@@ -1,18 +1,21 @@
 """
-UTron AIML & Neural In-Game Conversational Server (Phase 4 & 5)
-Provides real-time natural language dialogue and cyber persona responses
-for in-engine bots and programs in UT99 GOTY and UT2004 via UTronAIMLBridge.
+UTron AIML In-Game Conversational Server (development prototype).
+
+Keyword-routed canned persona dialogue for UTronAIMLBridge experiments in
+UT99 and UT2004. There is no machine-learning model behind it.
 
 Listens on: http://127.0.0.1:8088 (REST) and TCP socket port 8089.
+Bounded request sizes, per-connection timeouts, no wildcard CORS.
 """
 
-import sys
-import os
+import argparse
 import json
 import logging
-import threading
-from http.server import HTTPServer, BaseHTTPRequestHandler
+import re
 import socket
+import threading
+import zlib
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 logging.basicConfig(level=logging.INFO, format="[%(asctime)s] [%(levelname)s] [UTronAI] %(message)s")
 logger = logging.getLogger("UTronAIMLServer")
@@ -20,6 +23,10 @@ logger = logging.getLogger("UTronAIMLServer")
 HOST = "127.0.0.1"
 HTTP_PORT = 8088
 TCP_PORT = 8089
+MAX_BODY_BYTES = 4096
+MAX_TCP_BYTES = 1024
+MAX_MESSAGE_CHARS = 512
+SOCKET_TIMEOUT_SECONDS = 5.0
 
 # Cybernetic Persona Knowledge Base
 PERSONAS = {
@@ -85,54 +92,66 @@ PERSONAS = {
 }
 
 
-def generate_reply(message: str, sender: str = "Player") -> dict:
-    """Generates context-aware cybernetic dialogue response."""
-    msg = message.upper().strip()
+def _tokens(message: str) -> list:
+    return re.findall(r"[A-Z0-9]+", message.upper())
 
-    # Persona Selection & Keyword Routing
-    if "BIT" in msg:
+
+def _has_any(tokens: list, keywords) -> bool:
+    """Whole-word / whole-phrase match, so 'THIS' never matches 'IS'."""
+    joined = f" {' '.join(tokens)} "
+    return any(f" {kw} " in joined for kw in keywords)
+
+
+def _pick(quotes: list, msg: str) -> str:
+    # crc32 is stable across processes, unlike hash() under PYTHONHASHSEED.
+    return quotes[zlib.crc32(msg.encode("utf-8")) % len(quotes)]
+
+
+def generate_reply(message: str, sender: str = "Player") -> dict:
+    """Generates a keyword-routed persona response."""
+    message = str(message)[:MAX_MESSAGE_CHARS]
+    sender = str(sender)[:64] or "Player"
+    tokens = _tokens(message)
+    msg = " ".join(tokens)
+
+    if _has_any(tokens, ["BIT"]):
         persona = "BIT"
-        if any(w in msg for w in ["ARE YOU", "CAN", "SHOULD", "WILL", "IS"]):
-            text = PERSONAS["BIT"]["responses"]["affirmative"]
-        elif any(w in msg for w in ["SURRENDER", "LOSE", "DIE", "DEREZ"]):
+        if _has_any(tokens, ["SURRENDER", "LOSE", "DIE", "DEREZ"]):
             text = PERSONAS["BIT"]["responses"]["negative"]
+        elif _has_any(tokens, ["ARE", "CAN", "SHOULD", "WILL", "IS"]):
+            text = PERSONAS["BIT"]["responses"]["affirmative"]
         else:
             text = PERSONAS["BIT"]["responses"]["default"]
 
-    elif "SARK" in msg or "COMMANDER" in msg:
+    elif _has_any(tokens, ["SARK", "COMMANDER"]):
         persona = "SARK"
-        quotes = PERSONAS["SARK"]["quotes"]
-        text = quotes[hash(msg) % len(quotes)]
+        text = _pick(PERSONAS["SARK"]["quotes"], msg)
 
-    elif "MCP" in msg or "MASTER CONTROL" in msg or "END OF LINE" in msg:
+    elif _has_any(tokens, ["MCP", "MASTER CONTROL", "END OF LINE"]):
         persona = "MCP"
-        quotes = PERSONAS["MCP"]["quotes"]
-        text = quotes[hash(msg) % len(quotes)]
+        text = _pick(PERSONAS["MCP"]["quotes"], msg)
 
-    elif "JAI" in msg or "LAI" in msg or "CESTA" in msg or "SOLA" in msg:
+    elif _has_any(tokens, ["JAI", "LAI", "CESTA", "SOLA"]):
         persona = "SOLA"
-        quotes = PERSONAS["SOLA"]["quotes"]
-        text = quotes[hash(msg) % len(quotes)]
+        text = _pick(PERSONAS["SOLA"]["quotes"], msg)
 
-    elif "FLYNN" in msg or "USER" in msg or "HACK" in msg:
+    elif _has_any(tokens, ["FLYNN", "USER", "USERS", "HACK", "HACKER"]):
         persona = "FLYNN"
-        quotes = PERSONAS["FLYNN"]["quotes"]
-        text = quotes[hash(msg) % len(quotes)]
+        text = _pick(PERSONAS["FLYNN"]["quotes"], msg)
 
-    elif "TRON" in msg or "DISC" in msg or "GRID" in msg or "FIGHT" in msg:
+    elif _has_any(tokens, ["TRON", "DISC", "GRID", "FIGHT", "FIGHTS"]):
         persona = "TRON"
-        quotes = PERSONAS["TRON"]["quotes"]
-        text = quotes[hash(msg) % len(quotes)]
+        text = _pick(PERSONAS["TRON"]["quotes"], msg)
 
-    elif "CYCLE" in msg or "BIKE" in msg:
+    elif _has_any(tokens, ["CYCLE", "CYCLES", "BIKE", "BIKES"]):
         persona = "TRON"
         text = "Maintain forward velocity. 90-degree orthogonal turns only. Let your trail do the talking."
 
-    elif "HUB" in msg or "PORT" in msg or "GATEWAY" in msg:
+    elif _has_any(tokens, ["HUB", "HUBS", "PORT", "GATEWAY"]):
         persona = "FLYNN"
         text = "The Central I/O Port is online. Step onto the platform to jump to active match servers."
 
-    elif "HELP" in msg or "COMMANDS" in msg:
+    elif _has_any(tokens, ["HELP", "COMMANDS"]):
         persona = "BIT"
         text = "Ask about: TRON, FLYNN, SOLA, SARK, MCP, BIT, JAI-LAI, LIGHT CYCLES, or I/O HUBS. [YES!]"
 
@@ -151,95 +170,130 @@ def generate_reply(message: str, sender: str = "Player") -> dict:
 class UTronHTTPHandler(BaseHTTPRequestHandler):
     """Handles REST HTTP queries from UT99 / UT2004 engine bridges."""
 
+    timeout = SOCKET_TIMEOUT_SECONDS
+
+    def _send_json(self, status: int, payload: dict) -> None:
+        body = json.dumps(payload).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_GET(self):
         if self.path == "/health":
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Access-Control-Allow-Origin", "*")
-            self.end_headers()
-            payload = {
+            host, http_port = self.server.server_address[:2]
+            self._send_json(200, {
                 "status": "ONLINE",
-                "service": "UTron AIML & Neural In-Game Server",
-                "version": "1.1.0-Alpha.1",
+                "service": "UTron AIML In-Game Server (prototype)",
+                "version": "1.1.0-Alpha.2",
                 "personas": list(PERSONAS.keys()),
-                "http_port": HTTP_PORT,
-                "tcp_port": TCP_PORT
-            }
-            self.wfile.write(json.dumps(payload, indent=2).encode("utf-8"))
+                "http_port": http_port,
+                "tcp_port": getattr(self.server, "tcp_port", TCP_PORT),
+            })
         else:
-            self.send_response(404)
-            self.end_headers()
+            self._send_json(404, {"status": "NOT_FOUND"})
 
     def do_POST(self):
-        if self.path == "/chat":
-            content_length = int(self.headers.get("Content-Length", 0))
-            body = self.rfile.read(content_length).decode("utf-8")
-            try:
-                data = json.loads(body)
-            except Exception:
-                data = {"message": body, "sender": "Player"}
+        if self.path != "/chat":
+            self._send_json(404, {"status": "NOT_FOUND"})
+            return
+        try:
+            content_length = int(self.headers.get("Content-Length", ""))
+        except ValueError:
+            self._send_json(411, {"status": "LENGTH_REQUIRED"})
+            return
+        if content_length < 0 or content_length > MAX_BODY_BYTES:
+            self._send_json(413, {"status": "PAYLOAD_TOO_LARGE", "max_bytes": MAX_BODY_BYTES})
+            return
 
-            msg = data.get("message", "")
-            sender = data.get("sender", "Player")
-            reply_data = generate_reply(msg, sender)
+        body = self.rfile.read(content_length).decode("utf-8", errors="replace")
+        try:
+            data = json.loads(body)
+        except ValueError:
+            data = {"message": body, "sender": "Player"}
+        if not isinstance(data, dict):
+            data = {"message": str(data), "sender": "Player"}
 
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Access-Control-Allow-Origin", "*")
-            self.end_headers()
-            self.wfile.write(json.dumps(reply_data).encode("utf-8"))
-        else:
-            self.send_response(404)
-            self.end_headers()
+        reply_data = generate_reply(data.get("message", ""), data.get("sender", "Player"))
+        self._send_json(200, reply_data)
 
     def log_message(self, format, *args):
         logger.info(f"{self.client_address[0]} - {format % args}")
 
 
-def run_tcp_server():
-    """Runs lightweight TCP socket listener for raw text clients."""
+def _handle_tcp_client(client: socket.socket) -> None:
+    with client:
+        client.settimeout(SOCKET_TIMEOUT_SECONDS)
+        data = client.recv(MAX_TCP_BYTES).decode("utf-8", errors="ignore").strip()
+        if data:
+            res = generate_reply(data)
+            client.sendall(f"[{res['persona']}] {res['reply']}\n".encode("utf-8"))
+
+
+def make_tcp_socket(host: str = HOST, port: int = TCP_PORT) -> socket.socket:
     server_sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     server_sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    server_sock.bind((HOST, TCP_PORT))
+    server_sock.bind((host, port))
     server_sock.listen(5)
-    logger.info(f"UTron TCP Socket Listener active on {HOST}:{TCP_PORT}")
+    return server_sock
 
-    while True:
+
+def run_tcp_server(server_sock: socket.socket, stop_event: threading.Event = None) -> None:
+    """Accept loop for raw text clients; a bad client never stops the loop."""
+    stop_event = stop_event or threading.Event()
+    server_sock.settimeout(0.5)
+    host, port = server_sock.getsockname()[:2]
+    logger.info(f"UTron TCP Socket Listener active on {host}:{port}")
+    while not stop_event.is_set():
         try:
-            client, addr = server_sock.accept()
-            data = client.recv(1024).decode("utf-8", errors="ignore").strip()
-            if data:
-                res = generate_reply(data)
-                out = f"[{res['persona']}] {res['reply']}\n"
-                client.sendall(out.encode("utf-8"))
-            client.close()
+            client, _addr = server_sock.accept()
+        except socket.timeout:
+            continue
+        except OSError:
+            if stop_event.is_set():
+                break
+            logger.exception("TCP accept failed")
+            continue
+        try:
+            _handle_tcp_client(client)
         except Exception as e:
-            logger.error(f"TCP error: {e}")
-            break
+            logger.error(f"TCP client error: {e}")
 
 
-def main():
-    logger.info("=========================================================")
-    logger.info("  UTron AIML & Neural In-Game Server")
-    logger.info("  Supporting UT99 GOTY & UT2004 Engine Sockets")
-    logger.info("=========================================================")
+def make_http_server(host: str = HOST, port: int = HTTP_PORT, tcp_port: int = TCP_PORT) -> ThreadingHTTPServer:
+    httpd = ThreadingHTTPServer((host, port), UTronHTTPHandler)
+    httpd.daemon_threads = True
+    httpd.tcp_port = tcp_port
+    return httpd
 
-    # Start TCP Thread
-    tcp_thread = threading.Thread(target=run_tcp_server, daemon=True)
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="UTron AIML in-game dialogue server (localhost only).")
+    parser.add_argument("--http-port", type=int, default=HTTP_PORT)
+    parser.add_argument("--tcp-port", type=int, default=TCP_PORT)
+    args = parser.parse_args(argv)
+
+    logger.info("UTron AIML In-Game Server (keyword prototype)")
+
+    tcp_sock = make_tcp_socket(HOST, args.tcp_port)
+    stop_event = threading.Event()
+    tcp_thread = threading.Thread(target=run_tcp_server, args=(tcp_sock, stop_event), daemon=True)
     tcp_thread.start()
 
-    # Start HTTP Server
-    httpd = HTTPServer((HOST, HTTP_PORT), UTronHTTPHandler)
-    logger.info(f"UTron HTTP REST Daemon active on http://{HOST}:{HTTP_PORT}")
-    logger.info(f"Health check available at http://{HOST}:{HTTP_PORT}/health")
+    httpd = make_http_server(HOST, args.http_port, args.tcp_port)
+    logger.info(f"UTron HTTP REST Daemon active on http://{HOST}:{args.http_port}")
+    logger.info(f"Health check available at http://{HOST}:{args.http_port}/health")
 
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
         logger.info("Shutting down UTron AI Server.")
+    finally:
+        stop_event.set()
+        tcp_sock.close()
         httpd.server_close()
 
 
 if __name__ == "__main__":
     main()
-

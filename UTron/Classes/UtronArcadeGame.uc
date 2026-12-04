@@ -1066,7 +1066,6 @@ defaultproperties
       gamegoal="Lives and you're out"
       InitialBots=1
       BotConfigType=Class'UTron.UTronBotInfo'
-      GamePassword="mrredwood"
       ScoreBoardType=Class'UTron.ArcadeHiScoreBoard'
       HUDType=Class'UTron.UTronHUD'
       MapListType=None

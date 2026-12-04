@@ -6,6 +6,33 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [Unreleased] - 2026-12-04
+
+### Due-diligence remediation (source only; `UTron.u` not rebuilt)
+- Added the [engineering due-diligence report](docs/UTron_Engineering_Due_Diligence_2026-12-04.md).
+- Security: removed the hard-coded `GamePassword` from four game types and the
+  `admin/admin` WebAdmin defaults. Hardened `tools/utron_aiml_server.py` (4 KB body cap,
+  threaded HTTP, socket timeouts, an accept loop that survives bad clients, no wildcard
+  CORS, whole-word keyword routing, deterministic quote choice). `update_console.py` and
+  `update_player.py` no longer modify files on import and default to a dry run.
+- Tests: `tools/test_aiml_server.py` now starts the server on ephemeral ports and asserts
+  replies; previously it passed with no server running.
+- Gameplay: rewrote `DeadlyDisc.RateSelf` (bots rated the disc 0); fixed operator
+  precedence and None checks in `Discflying.Tick`, the always-zero `Rand(1)` bounce
+  jitter and `bDebug=True`; the Light Cycle HUD binds to its own owner; spawn heading is no
+  longer reset to East and `SnapRotation` rounds to the nearest axis; the server rejects
+  180-degree reversals and throttles `ServerMoveInfo`; removed per-frame debug logs.
+- Config: Deadly Disc Arena and the Botmatch default now point at `UTron.UTronDDA`
+  (`UTronTeamGame` never existed); fixed the `EMP` MetaClass; every default map now
+  exists; removed duplicate `[UTron.UTronDDA]` / practice-session keys, keeping the last
+  value of each (the one the engine used); restored `TronHealth.uc` from the archive for
+  `DM-Tron1-Beta3.unr`.
+- Release: `Build_Release.ps1` packages from an explicit manifest, fails on missing files
+  and writes `SHA256SUMS.txt`; the UMOD manifest requires UT 469 and lists the INI,
+  third-party map dependencies and the optional `UTronRecovery` group;
+  `Build_UTron2004.bat` restores the previous package when `UCC make` fails.
+- Docs: corrected unverified rebuild, test-count and "100% operational" claims.
+
 ## [Unreleased] - 2026-11-01
 
 ### Beta resource recovery and managed catalogue follow-up

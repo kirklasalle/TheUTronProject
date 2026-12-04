@@ -65,14 +65,13 @@ var bool showTeammates;
 
 function PostBeginPlay()
 {
-  local PlayerPawn P;
 
   if( Initialized ) return;
   Initialized = true;
 
   super.PostBeginPlay();
 
-  ForEach AllActors(class'PlayerPawn', P) PlayerOwner = P;
+  PlayerOwner = PlayerPawn(Owner);
 
 //  RegisterHUDMutator();
   radius = 150;
@@ -114,14 +113,13 @@ simulated function DrawTeam(Canvas Canvas, TeamInfo TI)
 
 Function Tick (float Deltatime)
 {
-  local PlayerPawn P;
 
   Super.Tick(DeltaTime);
 
   //if (!bHudMutator)
   //  RegisterHUDMutator();
 
-  if( PlayerOwner == None ) ForEach AllActors(class'PlayerPawn', P) PlayerOwner = P;
+  if( PlayerOwner == None ) PlayerOwner = PlayerPawn(Owner);
 
 }
 

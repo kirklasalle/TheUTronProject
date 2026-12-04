@@ -239,17 +239,17 @@ simulated function Tick(float deltatime)
 
 
    // player death check
-   if(pawn(owner) !=none && pawn(owner).isinstate('Dying') || pawn(owner).isinstate('GameEnded'))
+   if(pawn(owner) !=none && (pawn(owner).isinstate('Dying') || pawn(owner).isinstate('GameEnded')))
       gotostate('Dud');
 
    //check to prevent immediate recatch when firing down off platforms
-   if(!beenaway && (vsize(location-instigator.Location)>instigator.collisionradius*2))
+   if(!beenaway && instigator != none && (vsize(location-instigator.Location)>instigator.collisionradius*2))
          beenaway = true;
 
-   if(bClone && leader.isinstate('returning') && seektarget == none) gotostate('returning');
+   if(bClone && leader != none && leader.isinstate('returning') && seektarget == none) gotostate('returning');
 
 
-  if(!bswooping && bswoop) // have we just gone from free flight to controlled mode?
+  if(!bswooping && bswoop && playerpawn(instigator) != none) // have we just gone from free flight to controlled mode?
      {
        bswooping=true;
        oldsmx=playerpawn(instigator).SmoothMousex;
@@ -526,11 +526,11 @@ simulated function ProcessTouch( Actor Other, Vector HitLocation )
                     Norm2D = Normal(Norm2D);
                     if ( (Vel2D dot Norm2D) < -0.999 )
                     {
-                         if ( Rand(1) == 0 )
+                         if ( Rand(2) == 0 )
                               HitNormal = HitNormal + vect(0.05,0,0);
                          else
                               HitNormal = HitNormal - vect(0.05,0,0);
-                         if ( Rand(1) == 0 )
+                         if ( Rand(2) == 0 )
                               HitNormal = HitNormal + vect(0,0.05,0);
                          else
                               HitNormal = HitNormal - vect(0,0.05,0);
@@ -730,7 +730,7 @@ defaultproperties
       bDampDisc=False
       SlapBackr=None
       OmniBlockr=None
-      bDebug=True
+      bDebug=False
       bDrunk=False
       speed=2700.000000
       MaxSpeed=10000.000000

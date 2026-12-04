@@ -61,6 +61,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - `tools/utron_aiml_server.py`: Standalone multi-threaded daemon listening on HTTP port `8088` (REST `/chat` and `/health`) and TCP socket port `8089`.
   - Context-aware cyber persona routing for `Bit`, `Tron`, `Flynn`, `Sola`, `Commander Sark`, and `MCP`.
   - Verification test suite: `tools/test_aiml_server.py` — 100% tests passing across HTTP REST and raw TCP socket interfaces.
+  - *Correction (2026-12-04):* the server is a keyword lookup table, not a neural model, and these tests passed even with no server running because they swallowed every exception. Both were fixed in the 2026-12-04 hardening; see the [due-diligence report](UTron_Engineering_Due_Diligence_2026-12-04.md).
 
 ---
 

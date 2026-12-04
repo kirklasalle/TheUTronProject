@@ -191,7 +191,6 @@ defaultproperties
       MaxCommanders=0
       InitialBots=1
       bNoMonsters=True
-      GamePassword="mrredwood"
       HUDType=Class'UTron.LightCycleHUD'
       MapListType=Class'UTron.DOTMaplist'
       MapPrefix="DOT"

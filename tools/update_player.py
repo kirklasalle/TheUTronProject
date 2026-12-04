@@ -1,4 +1,19 @@
-def update_utronplayer_dying(path):
+"""One-off migration: replace `state Dying` in UTronTournamentPlayer.uc.
+
+Safe by default: importing does nothing, and running without --apply only
+reports what would change. Paths must be passed explicitly. The patch is
+refused unless the end of the state can be located unambiguously.
+
+    python update_player.py UTron/Classes/UTronTournamentPlayer.uc           # dry run
+    python update_player.py --apply UTron/Classes/UTronTournamentPlayer.uc
+"""
+
+import argparse
+import sys
+
+
+def update_utronplayer_dying(path, apply=False):
+    """Returns True if the file needs (or received) the patch."""
     with open(path, 'r', encoding='latin1') as f:
         content = f.read()
 
@@ -6,16 +21,15 @@ def update_utronplayer_dying(path):
     idx = content.find(target_start)
     if idx == -1:
         print(f"Target 'state Dying' not found in {path}")
-        return
+        return False
 
-    # find the closing brace of state Dying
-    end_idx = content.find("}\n             /*", idx)
+    # The closing brace of state Dying is followed by a commented-out block.
+    end_marker = "}\n             /*"
+    end_idx = content.find(end_marker, idx)
     if end_idx == -1:
-        end_idx = content.find("}\r\n             /*", idx)
-    if end_idx == -1:
-        end_idx = content.find("}", idx + 20) + 1
-    else:
-        end_idx += 1
+        print(f"End of 'state Dying' not found unambiguously in {path}; refusing to patch")
+        return False
+    end_idx += 1
 
     new_state = """state Dying
 {
@@ -65,10 +79,30 @@ ignores SeePlayer, HearNoise, KilledBy, Bump, HitWall, HeadZoneChange, FootZoneC
     }
 }"""
 
+    if content[idx:end_idx] == new_state:
+        print(f"Already patched: {path}")
+        return False
+
+    if not apply:
+        print(f"[dry run] Would replace {end_idx - idx} chars of 'state Dying' in {path}")
+        return True
+
     content = content[:idx] + new_state + content[end_idx:]
     with open(path, 'w', encoding='latin1') as f:
         f.write(content)
     print(f"Successfully updated {path}")
+    return True
 
-update_utronplayer_dying('G:/UnrealTournament/UTron/Classes/UTronTournamentPlayer.uc')
-update_utronplayer_dying('D:/Projects/GameDevelopment/TheUTronProject/UTron/Classes/UTronTournamentPlayer.uc')
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("paths", nargs="+", help="UTronTournamentPlayer.uc files to patch")
+    parser.add_argument("--apply", action="store_true", help="write changes (default is a dry run)")
+    args = parser.parse_args(argv)
+    for path in args.paths:
+        update_utronplayer_dying(path, apply=args.apply)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

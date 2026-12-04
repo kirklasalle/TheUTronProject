@@ -24,7 +24,7 @@ Object=(Name=UTron.MPLP,Class=Class,MetaClass=UTron.UTronTournamentWeapon,Descri
 Object=(Name=UTron.DeadlyDisc,Class=Class,MetaClass=UTron.UTronTournamentWeapon,Description="Deadly Disc")
 Object=(Name=UTron.JaiLai,Class=Class,MetaClass=UTron.UTronTournamentWeapon,Description="JaiLai")
 Object=(Name=UTron.GuardStaff,Class=Class,MetaClass=UTron.UTronTournamentWeapon,Description="Guard Staff")
-Object=(Name=UTron.EMP,Class=Class,MetaClass=Botpack.UTronTournamentWeapon,Description="EMP")
+Object=(Name=UTron.EMP,Class=Class,MetaClass=UTron.UTronTournamentWeapon,Description="EMP")
 ;============================================
 
 Object=(Name=UTron.DiscAmmo,Class=Class,MetaClass=Botpack.TournamentAmmo,Description="Disc Ammo")
@@ -32,7 +32,7 @@ Object=(Name=UTron.CycleBaton,Class=Class,MetaClass=Botpack.TournamentWeapon,Des
 Object=(Name=UTron.DiscArena,Class=Class,MetaClass=Engine.Mutator,Description="UTron Disk Arena")
 Object=(Name=UTron.UTronDevInventory,Class=Class,MetaClass=Engine.Mutator,Description="UTron Dev Inventory")
 
-Preferences=(Caption="Deadly Disc Arena",Parent="GameTypes",Class=UTron.UTronTeamGame,Immediate=True)
+Preferences=(Caption="Deadly Disc Arena",Parent="GameTypes",Class=UTron.UTronDDA,Immediate=True)
 Preferences=(Caption="UTron Match",Parent="GameTypes",Class=UTron.Tronmatch,Immediate=True)
 Preferences=(Caption="Discs of UTron Arcade",Parent="GameTypes",Class=UTron.UTronDOT,Immediate=True)
 Preferences=(Caption="UTron Arcade Classic",Parent="GameTypes",Class=UTron.UTronArcadeClassic,Immediate=True)

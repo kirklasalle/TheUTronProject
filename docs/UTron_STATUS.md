@@ -16,8 +16,8 @@ The **UTron Project** is a total conversion (TC) for *Unreal Tournament (1999)* 
 4. **UTron Redigitized:** An open-world RPG server-hub total conversion featuring living logic tiles, NPC quest dialogue, and the short-film storyline of the I/O pipeline digitizer escape.
 
 ### Current Verified Technical Baseline (2026-11-12)
-- **Engine Stability:** 100% operational on OldUnreal v469e with D3D11Drv.
-- **UnrealScript Compilation:** Full clean rebuild of `UTron.u`, `UTronMenu.u`, and `UTronBrowser.u` completed via UCC make with **0 errors, 0 warnings**.
+- **Engine Stability:** Reported running on OldUnreal v469e with D3D11Drv in manual testing (2026-11-12). Not re-verified by the [2026-12-04 due-diligence audit](UTron_Engineering_Due_Diligence_2026-12-04.md), which did not launch the engine.
+- **UnrealScript Compilation:** **Not reproducible from this repository.** A clean 2026-11-12 rebuild was reported, but the committed `System/UTron.u` (2026-10-31) lacks the classes added on 2026-11-12 (`CycleBaton`, `UTronDevInventory`, cycle mount/dismount), and 171 `#exec` asset files referenced by the source cannot be found in the repository or the archive (REPRO-01). Features below that landed after 2026-10-31 are source-only until `UTron.u` is rebuilt.
 - **HUD Frame Resolution Scaling:** Re-engineered with responsive 5x4 responsive grid geometry ($\text{TileW}=\frac{\text{ClipX}}{5.0}, \text{TileH}=\frac{\text{ClipY}}{4.0}$) with `Canvas.DrawTile()`, guaranteeing pixel-flush alignment across 1080p, 1440p, 4K, and ultrawide displays.
 - **UI & Menu Streamlining:** Eliminated rogue radar mutator overlap and bypassed intrusive legacy speech/waiting-room popup windows in `UTronDDA.uc`.
 - **Deadly Disc Weapon System:** Guaranteed default provisioning across all gametypes, clean encroachment-free spawning, official `DiscAmmo` registration, predictive lock-on, shield blocking, and derez body dissolution.
@@ -99,7 +99,7 @@ The repository currently contains 131 `.unr` maps, of which **34 exact SHA-256 d
 
 ## 4. Master Production Checklist for Full UT99/GOTY Release
 
-To achieve the ultimate vision of a complete, commercial-grade classic Total Conversion, the following production assets and technical elements are prioritized for final completion:
+To achieve the ultimate vision of a complete, release-quality (non-commercial) classic Total Conversion, the following production assets and technical elements are prioritized for final completion:
 
 ### A. 3D Meshes & Rigging
 - [x] **Deadly Disc Weapon (201-frame model):** Restored with attack, block, catch, and idle sequences.

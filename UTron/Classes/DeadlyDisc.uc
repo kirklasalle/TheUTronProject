@@ -155,43 +155,21 @@ replication
 function float RateSelf( out int bUseAltMode )
 {
     local float EnemyDist, Rating;
-    local bool bRetreating, bFiredShot;
+    local bool bRetreating;
     local vector EnemyDir;
     local Pawn P;
 
-    //
+    // Fire throws a held disc and recalls one in flight; AltFire blocks.
     bUseAltMode = 0;
     P = Pawn(Owner);
-    if( (deadlydisc(P.Weapon).isinstate('discaway')) || (TimeAway >= int (FRand()< 10.3)) )
-    	//bUseAltMode = int( FRand() < 3.5 );
-	//bUseAltMode = 1;
-
-    if ( P.Enemy == None )
+    if ( (P == None) || (P.Enemy == None) )
         return AIRating;
 
-   if ( (P != None ) || (deadlydisc(P.Weapon).isinstate('discaway')) && (FRand() < 0.8) )
-        bUseAltMode = 1;
-
-        else
-        CheckTarget();
-            if ( !bPendingLock )
-                bUseALtMode = 0;
-
-        bRetreating = ( ((EnemyDir/EnemyDist) Dot Owner.Velocity) < -0.7 );
-        bUseAltMode = 1;
-        if ( bRetreating && (EnemyDist < 400) && (FRand() < 0.8) )
-            //CheckTarget();
-                //if ( !bPendingLock )
-                    bUseAltMode = 0;
-
-    //And get smarter  =)
-    return Rating;
+    if ( IsInState('discaway') )
+        return AIRating;
 
     if ( (P.Base != None) && (P.Base.Velocity != vect(0,0,0))
         && !P.CheckFutureSight(0.1) )
-		CheckTarget();	// testing
-            if ( !bPendingLock )//
-                bUseALtMode = 0;//
         return 0.1;
 
     EnemyDir = P.Enemy.Location - Owner.Location;
@@ -199,41 +177,24 @@ function float RateSelf( out int bUseAltMode )
     Rating = AIRating;
 
     if ( P.Enemy.IsA('StationaryPawn') )
-        CheckTarget();
-         if ( !bPendingLock )
-		bUseALtMode = 0;
-                     Rating += 0.4;
+        Rating += 0.4;
 
     if ( Owner.Location.Z > P.Enemy.Location.Z + 120 )
-        CheckTarget();
-            if ( !bPendingLock )
-                bUseALtMode = 0;
-            		Rating += 0.25;
+        Rating += 0.25;
 
     if ( P.Enemy.Location.Z > Owner.Location.Z + 160 )
         Rating -= 0.35;
     else if ( P.Enemy.Location.Z > Owner.Location.Z + 80 )
         Rating -= 0.05;
 
+    if ( EnemyDist > 0 )
+        bRetreating = ( ((EnemyDir / EnemyDist) Dot Owner.Velocity) < -0.7 );
 
-/*
-    //==========================================================
-    // Don't  launch Disc if enemy is too Far
-    if ( EnemyDist > 1000 )
-    {
-        if ( P.Weapon == self )
-        {
+    // Block an enemy at close range unless we are already running away.
+    if ( !bRetreating && (EnemyDist < 250) && (FRand() < 0.4) )
+        bUseAltMode = 1;
 
-        //==========================================================
-            // Don't switch away from Disc unless really bad tactical situation
-            if ( (EnemyDist < 200) || ((P.Health < 50) && (P.Health < P.Enemy.Health - 30)) )
-                return Rating;
-        }
-        return 0.09 + EnemyDist * 0.001;
-    }
-*/
-
-
+    return Rating;
 }
 
 /* //=========================//SAVE BELOW for TESTING//
@@ -645,7 +606,7 @@ simulated function Timer()
                     if(role==role_authority)
                       {
                         locklevel2=locklevel;
-                        log(" ******************************locklevel2 assigned! "@locklevel2);
+                        if(bDebug) log(" ******************************locklevel2 assigned! "@locklevel2);
                       }
                     //Owner.MakeNoise(Pawn(Owner).SoundDampening);
                     //Owner.PlaySound(Misc1Sound, SLOT_None,Pawn(Owner).SoundDampening);

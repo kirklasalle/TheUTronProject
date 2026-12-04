@@ -24,6 +24,11 @@
 Use the [managed resource catalogue](docs/UTron_Resource_Catalogue.md) for local
 project/archive/UT99 object searches, hash variants and stdio MCP access.
 
+> **Latest audit (2026-12-04):** the [engineering due-diligence report](docs/UTron_Engineering_Due_Diligence_2026-12-04.md)
+> found the build is not reproducible: the shipped `System/UTron.u` predates the current
+> source, and 171 `#exec` assets referenced by the source are missing. Source fixes made since
+> then are not in any shipped binary until `UTron.u` is rebuilt. The map library is now 76 files.
+
 > **Current engineering baseline (2026-11-01):** Start with the
 > [code/documentation audit](docs/UTron_Code_Documentation_Audit_2026-11-01.md)
 > and [UnrealAgentHarness map-curation playbook](docs/UTron_Map_Curation_Playbook.md).

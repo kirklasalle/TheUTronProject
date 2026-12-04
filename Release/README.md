@@ -9,11 +9,18 @@
 
 This directory manages the distribution packaging for the **UTron Total Conversion** for Unreal Tournament (1999/GOTY).
 
-> **Release hold (2026-11-01):** The existing ZIP builder omits launch INI and
-> registration INT files and packages every map without a curation gate. The
-> UMOD manifest is not a verified clean-install recipe. Do not publish either
-> output as release-certified. See [audit A02](../docs/UTron_Code_Documentation_Audit_2026-11-01.md)
-> and the [map/package approval workflow](../docs/UTron_Map_Curation_Playbook.md).
+> **Release hold (updated 2026-12-04):** `Build_Release.ps1` now packages from an
+> explicit manifest (UTron packages, `UTron.int`, `UTronProject.ini`, the
+> third-party `drivable.u`/`Utrdev.u` the maps import, launchers, docs) and fails
+> on any missing file; it writes `SHA256SUMS.txt` into the archive. Pass
+> `-IncludeRecovery` to add the opt-in `UTronRecovery` package. The UMOD manifest
+> now requires UT 469 and lists the same files. **Neither output is
+> release-certified:** the shipped `System/UTron.u` predates the current source
+> and cannot yet be rebuilt from the repository (REPRO-01 in the
+> [2026-12-04 due-diligence report](../docs/UTron_Engineering_Due_Diligence_2026-12-04.md)),
+> and the third-party package provenance is unresolved. See also
+> [audit A02](../docs/UTron_Code_Documentation_Audit_2026-11-01.md) and the
+> [map/package approval workflow](../docs/UTron_Map_Curation_Playbook.md).
 > Installation instructions below describe intended formats, not a currently
 > verified installer. Build only in isolated staging, never over a user's installation.
 
@@ -42,6 +49,8 @@ UTron distributes in two primary formats:
    - `UTronMedia.u`
    - `UTronMenu.u`
    - `UTronBrowser.u`
+   - `drivable.u`, `Utrdev.u` (third-party, imported by maps)
+   - `UTronRecovery.u` (optional group)
 2. Run the packaging command from the UT root directory using UCC:
    ```powershell
    ucc.exe master ..\Release\UTron_Installer_Manifest.ini
@@ -62,3 +71,6 @@ UTron distributes in two primary formats:
 1. Extract the contents of the ZIP release directly into your Unreal Tournament root folder (e.g. `C:\UnrealTournament\`).
 2. Verify that files align with existing subfolders (`Maps/`, `Textures/`, `Sounds/`, `System/`, `Music/`).
 3. Add `ServerPackages=UTron` and `ServerPackages=UTronMedia` to `System\UnrealTournament.ini` for multiplayer hosting.
+4. WebAdmin ships disabled with blank credentials. Before setting `[UWeb.WebServer] bEnabled=True`, set a non-default
+   `AdminUsername` and a strong `AdminPassword` under `[UTServerAdmin.UTServerAdmin]`. Server and game passwords
+   are no longer hard-coded in any UTron game type; set `GamePassword` in your INI if you want a private server.

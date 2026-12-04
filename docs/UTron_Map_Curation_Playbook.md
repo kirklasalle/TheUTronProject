@@ -30,8 +30,9 @@ separate client/HUD/artwork and Disc restoration gates before map qualification.
   `MAP SAVE` on the original. Generation and restoration are different jobs.
 - No uploads of project packages, private archive correspondence or screenshots
   to external AI services without authorization. Local inventory needs no AI.
-- Never import the one-off `update_player.py` / `update_console.py` helpers:
-  their module bodies write to both repository and installed source.
+- The one-off `update_player.py` / `update_console.py` helpers are inert on
+  import and dry-run by default (2026-12-04). Only run them with `--apply` on
+  explicitly named copies, never on the installed engine tree.
 - Unsupported formats or missing evidence are **blocked**, not successful.
 
 ## 2. Executable actions available now

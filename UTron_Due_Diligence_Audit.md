@@ -14,6 +14,12 @@
 > by the [2026-11-01 audit](docs/UTron_Code_Documentation_Audit_2026-11-01.md).
 > Use that audit for current counts, blockers and verification limits. In
 > particular, readable map packages do not establish intact BSP or playability.
+>
+> **Superseded (2026-12-04):** see the [engineering due-diligence report](docs/UTron_Engineering_Due_Diligence_2026-12-04.md).
+> "Production stability", "100% Operational" and "382 .uc, 100% parsed & syntax-clean" are not
+> supported: the repository has 437 `.uc` files and the shipped `UTron.u` cannot be rebuilt from it.
+> The "129/129" figure belongs to the external `unrealagentharness` suite; this repository's
+> `tools/` suite collected 60 tests on 2026-12-04 (58 passed, 1 failed, 1 skipped, 3 false passes since fixed).
 
 A comprehensive due diligence audit was executed across the active engine installation (`G:\UnrealTournament`), the canonical project workspace (`D:\Projects\GameDevelopment\TheUTronProject`), and the automation test harness (`D:\Projects\unrealagentharness`). 
 

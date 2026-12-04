@@ -1,6 +1,18 @@
+"""One-off migration: make Escape open the UTron menu bar in UTronConsole.uc.
+
+Safe by default: importing does nothing, and running without --apply only
+reports what would change. Paths must be passed explicitly.
+
+    python update_console.py UTronMenu/Classes/UTronConsole.uc           # dry run
+    python update_console.py --apply UTronMenu/Classes/UTronConsole.uc
+"""
+
+import argparse
 import sys
 
-def update_console(path):
+
+def update_console(path, apply=False):
+    """Returns True if the file needs (or received) the patch."""
     with open(path, 'r', encoding='latin1') as f:
         content = f.read()
 
@@ -39,15 +51,34 @@ def update_console(path):
 \t\treturn true;
 \t}"""
 
-    if target not in content:
-        print(f"Target not found in {path}")
-        return
+    if replacement in content:
+        print(f"Already patched: {path}")
+        return False
+    if content.count(target) != 1:
+        print(f"Target not found exactly once in {path}; refusing to patch")
+        return False
+
+    if not apply:
+        print(f"[dry run] Would patch {path}")
+        return True
 
     content = content.replace(target, replacement)
     with open(path, 'w', encoding='latin1') as f:
         f.write(content)
     print(f"Successfully updated {path}")
+    return True
 
-update_console('G:/UnrealTournament/UTronMenu/Classes/UTronConsole.uc')
-update_console('D:/Projects/GameDevelopment/TheUTronProject/UTronMenu/Classes/UTronConsole.uc')
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("paths", nargs="+", help="UTronConsole.uc files to patch")
+    parser.add_argument("--apply", action="store_true", help="write changes (default is a dry run)")
+    args = parser.parse_args(argv)
+    for path in args.paths:
+        update_console(path, apply=args.apply)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
 
