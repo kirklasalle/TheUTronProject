@@ -1,9 +1,9 @@
 # 🔷 UTron — Project Status Dashboard & Release Roadmap
 
 **Version:** 1.0.0-Beta.7  
-**Date:** 2026-11-12  
+**Date:** 2026-12-04  
 **Owner & Lead Designer:** Kirk LaSalle (ViRTUAL INTERACTiVE)  
-**Platform Target:** Unreal Tournament (1999 / GOTY) under OldUnreal Engine v469e (DirectX 11 / OpenGL)
+**Platform Target:** Unreal Tournament (1999 / GOTY) under OldUnreal Engine v469e (canonical baseline; v469f supported as forward-compatibility target for 64-bit / Editor 2.2+ workflows)
 
 ---
 
@@ -15,9 +15,16 @@ The **UTron Project** is a total conversion (TC) for *Unreal Tournament (1999)* 
 3. **Deadly Disc Arena (DDA):** Fast-paced gladiator disc tournament combat.
 4. **UTron Redigitized:** An open-world RPG server-hub total conversion featuring living logic tiles, NPC quest dialogue, and the short-film storyline of the I/O pipeline digitizer escape.
 
-### Current Verified Technical Baseline (2026-11-12)
-- **Engine Stability:** Reported running on OldUnreal v469e with D3D11Drv in manual testing (2026-11-12). Not re-verified by the [2026-12-04 due-diligence audit](docs/UTron_Engineering_Due_Diligence_2026-12-04.md), which did not launch the engine.
-- **UnrealScript Compilation:** **Not reproducible from this repository.** A clean 2026-11-12 rebuild was reported, but the committed `System/UTron.u` (2026-10-31) lacks the classes added on 2026-11-12 (`CycleBaton`, `UTronDevInventory`, cycle mount/dismount), and 171 `#exec` asset files referenced by the source cannot be found in the repository or the archive (REPRO-01). Features below that landed after 2026-10-31 are source-only until `UTron.u` is rebuilt.
+### Current Verified Technical Baseline (2026-12-04)
+- **Canonical Target & Team Game:** OldUnreal **v469e** is the canonical UT99 baseline (`v469f` noted as forward-compatibility target). Team play remains active via `UTron.UTronDDA` (`TeamGamePlus` subclass; 0 maps import legacy `UTronTeamGame`).
+- **Full-Source UnrealScript Rebuild (`REPRO-01`):** Missing `#exec` inputs restored via `tools/restore_build_assets.py` (0 remaining missing inputs) and compiled cleanly in an isolated workspace (`tools/Test-FullBuild.ps1`: **0 errors, 5 warnings, 4/4 packages built**). Verified package SHA-256 hashes in `System/`:
+  - `UTron.u`: `55C03BDA40D67E78906C0443E33FFBEB4D06E154B4811561F63523D06185BCA8` (276/276 classes)
+  - `UTronMedia.u`: `673C041F9D28BF7F4FA61D64C9EFD2EC913417F12C8EABBAF7FB1383250340FA` (20/20 classes)
+  - `UTronMenu.u`: `C6E4EDC13B6E70379D481B4AA8C04141046778D1543A9A5CD5E3992DEC8AB700` (92/92 classes)
+  - `UTronBrowser.u`: `34304E308CC18E79331E9547AA0F648EF45D5F47A74FCD37F89F7FC3CAF0A2E3` (9/9 classes)
+  - `UTronRecovery.u`: `88F13D0C661C569D438214F9B4AFD8CB7A41940A77F69963B21688320B3B2001` (3/3 classes)
+- **Headless Server & Regression Suites:** `Test-ServerSmoke.ps1` passed **5/5** core maps (`issues=0`); `Test-CycleLifecycle.ps1` passed (**182 checks, 20 cycles**); `Test-DiscRecovery.ps1` passed (**194 checks, 20 cycles, 0 compile errors/warnings**); `pytest -v tools/` passed (**78 passed, 1 skipped, 53 subtests passed**). Interactive GUI client and multiplayer netplay soak testing remain pending.
+- **Map & Asset Registers:** 76 active maps in `Maps/` (`0` inspection errors, `0` duplicates, `0` classes absent from source). See [Due-Diligence Report](docs/UTron_Engineering_Due_Diligence_2026-12-04.md), [Provenance & Collision Register](docs/UTron_Asset_Provenance_and_Collision_Register.md), and [GP & Living Grid R&D Track](docs/UTron_RD_Track_GP_and_Living_Grid.md).
 - **HUD Frame Resolution Scaling:** Re-engineered with responsive 5x4 responsive grid geometry ($\text{TileW}=\frac{\text{ClipX}}{5.0}, \text{TileH}=\frac{\text{ClipY}}{4.0}$) with `Canvas.DrawTile()`, guaranteeing pixel-flush alignment across 1080p, 1440p, 4K, and ultrawide displays.
 - **UI & Menu Streamlining:** Eliminated rogue radar mutator overlap and bypassed intrusive legacy speech/waiting-room popup windows in `UTronDDA.uc`.
 - **Deadly Disc Weapon System:** Guaranteed default provisioning across all gametypes, clean encroachment-free spawning, official `DiscAmmo` registration, predictive lock-on, shield blocking, and derez body dissolution.

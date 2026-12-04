@@ -8,11 +8,12 @@ class DomainSubnetPlus extends DomainSubnet
 #exec MESH ORIGIN MESH=Flag1M X=0 Y=100 Z=0 YAW=128 PITCH=0 ROLL=-64
 #exec MESH SEQUENCE MESH=flag1M SEQ=All    STARTFRAME=0  NUMFRAMES=14
 #exec MESH SEQUENCE MESH=flag1M SEQ=Wave  STARTFRAME=1  NUMFRAMES=13
-#exec TEXTURE IMPORT NAME=JFlag11 FILE=MODELS\flag_red.PCX GROUP=Skins
-#exec TEXTURE IMPORT NAME=JFlag12 FILE=MODELS\flag_blue.PCX GROUP=Skins
-#exec TEXTURE IMPORT NAME=JFlag13 FILE=MODELS\flag_green.PCX GROUP=Skins
-#exec TEXTURE IMPORT NAME=JFlag14 FILE=MODELS\flag_yellow.PCX GROUP=Skins
-#exec TEXTURE IMPORT NAME=JFlag15 FILE=MODELS\flag3.PCX GROUP=Skins
+// The flag skin sources were never in the repo; SETTEXTURE below resolves to the stock Botpack.JFlag11.
+//#exec TEXTURE IMPORT NAME=JFlag11 FILE=MODELS\flag_red.PCX GROUP=Skins
+//#exec TEXTURE IMPORT NAME=JFlag12 FILE=MODELS\flag_blue.PCX GROUP=Skins
+//#exec TEXTURE IMPORT NAME=JFlag13 FILE=MODELS\flag_green.PCX GROUP=Skins
+//#exec TEXTURE IMPORT NAME=JFlag14 FILE=MODELS\flag_yellow.PCX GROUP=Skins
+//#exec TEXTURE IMPORT NAME=JFlag15 FILE=MODELS\flag3.PCX GROUP=Skins
 #exec MESHMAP SCALE MESHMAP=flag1M X=0.1 Y=0.1 Z=0.2
 #exec MESHMAP SETTEXTURE MESHMAP=flag1M NUM=0 TEXTURE=Jflag11
 	
@@ -904,10 +905,10 @@ defaultproperties
     MaxCommanders=2
     bCanChangeSkin=False
     bTeamGame=True
-    ScoreBoardType=Class'TeamScoreBoard
+    ScoreBoardType=Class'Botpack.TeamScoreBoard'
     RulesMenuType="UTMenu.UTTeamRSClient"
     SettingsMenuType="UTMenu.UTTeamSSClient"
-    HUDType=Class'ChallengeTeamHUD
+    HUDType=Class'Botpack.ChallengeTeamHUD'
     BeaconName="TTeam"
     GameName="Tournament Team Game"
 }

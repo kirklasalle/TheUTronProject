@@ -4,7 +4,10 @@ import asyncio
 import json
 import os
 from pathlib import Path
+import re
+import shutil
 import sqlite3
+import subprocess
 import sys
 import unittest
 
@@ -18,6 +21,29 @@ except ImportError:
 
 ROOT = Path(__file__).absolute().parents[1]
 BASE = ROOT / ".mcp" / ".cache" / "utron-catalog"
+
+
+def cache_interpreter():
+    """Interpreter whose ABI matches the compiled wheels in the dependency cache.
+
+    The cache holds CPython-version-specific binaries (e.g. pydantic_core
+    cp315); running the adapter under another version fails at import time.
+    """
+    tags = {m.group(1) for f in (BASE / "python-deps").rglob("*.pyd")
+            if (m := re.search(r"\.cp(3\d+)-", f.name))}
+    if not tags:
+        return sys.executable, None
+    tag = sorted(tags)[0]
+    if f"{sys.version_info.major}{sys.version_info.minor}" == tag:
+        return sys.executable, tag
+    launcher = shutil.which("py")
+    if launcher:
+        version = f"-{tag[0]}.{tag[1:]}"
+        found = subprocess.run([launcher, version, "-c", "import sys; print(sys.executable)"],
+                               capture_output=True, text=True)
+        if found.returncode == 0:
+            return found.stdout.strip(), tag
+    return None, tag
 
 
 @unittest.skipIf(ClientSession is None, "Optional MCP dependency not on PYTHONPATH")
@@ -38,11 +64,15 @@ class AdapterTests(unittest.TestCase):
         self.assertFalse(missing.exists())
 
     def test_real_stdio_protocol(self):
+        interpreter, tag = cache_interpreter()
+        if interpreter is None:
+            self.skipTest(f"dependency cache is built for CPython {tag}; no matching interpreter found")
+
         async def exercise():
             database = BASE / "catalog.sqlite3"
             before = database.stat()
             params = StdioServerParameters(
-                command=sys.executable,
+                command=interpreter,
                 args=[str(ROOT / "tools" / "catalog_mcp_server.py")],
                 env={**os.environ, "PYTHONPATH": str(BASE / "python-deps")},
                 cwd=str(ROOT),

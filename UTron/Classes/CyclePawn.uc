@@ -24,7 +24,8 @@ class CyclePawn extends UTronTournamentPlayer;
 #exec AUDIO IMPORT FILE="Sounds\CYCLEengine.wav" NAME="CYCLEengine" GROUP="CycleSounds"
 
 #exec OBJ LOAD FILE=..\Textures\UTronPawnSkins.utx PACKAGE=UTronPawnSkins
-#exec OBJ LOAD FILE=..\Textures\UTronPawns.utx PACKAGE=UTronPawns
+// UTronPawns.utx also contains stale copies of UTron classes (Guard, UTronTournamentMale, ...);
+// loading the whole package makes the compiler resolve those names to it. Its textures are loaded on demand in ApplyTeamSkin.
 
 
 // special movement vars
@@ -58,11 +59,18 @@ var texture WallTexture, TeamCycleSkins[4], Skins[4];
 var texture OnFootSkins[16];
 var float trailtime; // wall lifetime, if zero then life is as long as players
 var float maxwall; //maximum size a wall segment can grow to... reduce this for 'snake' games
+var Wall TrailHead; // oldest permanent trail wall owned by this rider
+var Wall TrailTail; // newest permanent trail wall owned by this rider
+var int TrailWallCount;
+var() config int MaxTrailWalls; // cap live trail segments per rider (0 = unlimited)
 var bool bNewWall;
 var float LastServerMoveInfoTime;
+var int CycleThrottle;		// -1 brake input, 0 coast, 1 accelerate; authoritative copy on the server
+var byte LastSentSpeedMode;
+var int LastSentThrottle;
 replication {
 	reliable if (Role<ROLE_Authority)
-		ServerMoveInfo, ServerDismountCycle;
+		ServerMoveInfo, ServerDismountCycle, ServerSetCycleSpeed, ServerToggleCycleWall;
 	reliable if (Role == ROLE_Authority && bNetOwner)
 		ClientCycleMode;
 	reliable if (Role == ROLE_Authority)
@@ -89,6 +97,12 @@ simulated function PostBeginPlay() {
 
 simulated function Tick(float DeltaTime) {
 	Super.Tick(DeltaTime);
+	// PlayerMove only runs on the controlling machine; the server owns speed for remote riders.
+	if (Role == ROLE_Authority && RemoteRole == ROLE_AutonomousProxy && !bCycleDismounted && IsInState('TrailBike'))
+	{
+		TickCycleTurbo(DeltaTime);
+		GroundSpeed = CycleTargetSpeed(CycleThrottle);
+	}
 	if (bCycleDismounted && Mesh != class'UTron.Flynn'.Default.Mesh)
 		ApplyCycleAppearance(True);
 	else if (!bCycleDismounted && Mesh != LodMesh'OffsetLightCycle')
@@ -123,7 +137,12 @@ simulated function ApplyTeamSkin(byte TeamNum)
 	if (bCycleDismounted)
 	{
 		for (Slot = 0; Slot < 4; Slot++)
+		{
+			// Loaded on demand: UTronPawns.utx cannot be loaded whole at compile time (see #exec note above).
+			if (OnFootSkins[TeamNum * 4 + Slot] == None)
+				OnFootSkins[TeamNum * 4 + Slot] = Texture(DynamicLoadObject("UTronPawns.flyn" $ (Slot + 1) $ "t_" $ TeamNum, class'Texture'));
 			MultiSkins[Slot] = OnFootSkins[TeamNum * 4 + Slot];
+		}
 		Skin = None;
 		return;
 	}
@@ -245,6 +264,7 @@ ignores SeePlayer, HearNoise;
 				if (ActiveWall != None)
 				{
 					ActiveWall.SizeWall(LastWallSpot, RearWheelLoc);
+					RegisterTrailWall(ActiveWall);
 					ActiveWall = None; // Seal corner segment
 				}
 				LastWallSpot = RearWheelLoc;
@@ -361,33 +381,17 @@ ignores SeePlayer, HearNoise;
 		}
 		OldForwardInput = aForward;
 
-		// Calculate speed based on controls
-		if (bTurboBoost)
-		{
-			TurboTimer -= DeltaTime;
-			if (TurboTimer <= 0.0)
-			{
-				bTurboBoost = false;
-				TurboTimer = 0.0;
-			}
-			TargetSpeed = BaseArenaSpeed * 1.35;
-			if (aForward > 0)
-				TargetSpeed *= 1.20;
-		}
-		else if (bAirBrake)
-		{
-			TargetSpeed = BaseArenaSpeed * 0.50;
-			if (aForward < 0)
-				TargetSpeed *= 0.80;
-		}
+		// Calculate speed based on controls (same rules as the server; see CycleTargetSpeed)
+		TickCycleTurbo(DeltaTime);
+		if (aForward > 0)
+			CycleThrottle = 1;
+		else if (aForward < 0)
+			CycleThrottle = -1;
 		else
-		{
-			TargetSpeed = BaseArenaSpeed;
-			if (aForward > 0)
-				TargetSpeed *= 1.20;
-			else if (aForward < 0)
-				TargetSpeed *= 0.80;
-		}
+			CycleThrottle = 0;
+		TargetSpeed = CycleTargetSpeed(CycleThrottle);
+		if (Role < ROLE_Authority)
+			SendCycleSpeed();
 
 		GroundSpeed = TargetSpeed;
 		Velocity = vector(Rotation) * GroundSpeed;
@@ -870,6 +874,7 @@ function DropWall(vector to)
 			newWall.SetCollisionSize(64.0, 18.0);
 			if (trailtime > 0)
 				newWall.SetTimer(trailtime, false);
+			RegisterTrailWall(newWall);
 		}
 
 		LastWallSpot = LastWallSpot + vector(dropRot) * 128.0;
@@ -899,19 +904,71 @@ function DropWall(vector to)
 	}
 }
 
+// Tracks permanent trail segments in a per-rider list and fades the oldest when MaxTrailWalls is exceeded.
+function RegisterTrailWall(Wall W)
+{
+	local Wall Expired;
+
+	if (W == None || W.bDeleteMe)
+		return;
+
+	while (TrailHead != None && (TrailHead.bDeleteMe || TrailHead.IsInState('FadingOut')))
+	{
+		Expired = TrailHead;
+		TrailHead = Expired.NextRiderWall;
+		Expired.NextRiderWall = None;
+		TrailWallCount = Max(0, TrailWallCount - 1);
+	}
+	if (TrailHead == None)
+	{
+		TrailTail = None;
+		TrailWallCount = 0;
+	}
+
+	W.NextRiderWall = None;
+	if (TrailTail != None)
+		TrailTail.NextRiderWall = W;
+	else
+		TrailHead = W;
+	TrailTail = W;
+	TrailWallCount++;
+
+	while (MaxTrailWalls > 0 && TrailWallCount > MaxTrailWalls && TrailHead != None)
+	{
+		Expired = TrailHead;
+		TrailHead = Expired.NextRiderWall;
+		Expired.NextRiderWall = None;
+		TrailWallCount = Max(0, TrailWallCount - 1);
+		if (!Expired.bDeleteMe && !Expired.IsInState('FadingOut'))
+			Expired.GotoState('FadingOut');
+	}
+	if (TrailHead == None)
+		TrailTail = None;
+}
+
 // makes all the player's walls fade out
 function DestroyWalls() {
-	local Wall w;
+	local Wall W, Next;
 
 	if (ActiveWall != None)
 	{
-		ActiveWall.GotoState('FadingOut');
+		if (!ActiveWall.bDeleteMe && !ActiveWall.IsInState('FadingOut'))
+			ActiveWall.GotoState('FadingOut');
 		ActiveWall = None;
 	}
 
-	foreach AllActors(class'Wall', w) {
-		if (w.Creator == self) w.GotoState('FadingOut');
+	W = TrailHead;
+	while (W != None)
+	{
+		Next = W.NextRiderWall;
+		W.NextRiderWall = None;
+		if (!W.bDeleteMe && !W.IsInState('FadingOut'))
+			W.GotoState('FadingOut');
+		W = Next;
 	}
+	TrailHead = None;
+	TrailTail = None;
+	TrailWallCount = 0;
 }
 
 // returns a dodge move indicating your current direction
@@ -1310,7 +1367,99 @@ static function SetMultiSkin( Actor SkinActor, string SkinName, string FaceName,
 		SkinActor.Skin = Skin;
 }                  */
 
+simulated function TickCycleTurbo(float DeltaTime)
+{
+	if (!bTurboBoost)
+		return;
+	TurboTimer -= DeltaTime;
+	if (TurboTimer <= 0.0)
+	{
+		bTurboBoost = false;
+		TurboTimer = 0.0;
+	}
+}
+
+simulated function float CycleTargetSpeed(int Throttle)
+{
+	local float Speed;
+
+	if (bTurboBoost)
+	{
+		Speed = BaseArenaSpeed * 1.35;
+		if (Throttle > 0)
+			Speed *= 1.20;
+	}
+	else if (bAirBrake)
+	{
+		Speed = BaseArenaSpeed * 0.50;
+		if (Throttle < 0)
+			Speed *= 0.80;
+	}
+	else
+	{
+		Speed = BaseArenaSpeed;
+		if (Throttle > 0)
+			Speed *= 1.20;
+		else if (Throttle < 0)
+			Speed *= 0.80;
+	}
+	return Speed;
+}
+
+// Client -> server: tell the authority which speed mode and throttle the rider chose.
+simulated function SendCycleSpeed()
+{
+	local byte Mode;
+
+	Mode = 0;
+	if (bTurboBoost)
+		Mode = 1;
+	else if (bAirBrake)
+		Mode = 2;
+	if (Mode == LastSentSpeedMode && CycleThrottle == LastSentThrottle)
+		return;
+	// A turbo that merely continues is not re-sent, so the server's own 4 s timer decides when it ends.
+	LastSentSpeedMode = Mode;
+	LastSentThrottle = CycleThrottle;
+	ServerSetCycleSpeed(Mode, CycleThrottle);
+}
+
+function ServerSetCycleSpeed(byte Mode, int Throttle)
+{
+	if (bCycleDismounted)
+		return;
+	CycleThrottle = Clamp(Throttle, -1, 1);
+	if (Mode == 1)
+	{
+		if (!bTurboBoost)
+		{
+			bTurboBoost = true;
+			TurboTimer = 4.0;
+		}
+		bAirBrake = false;
+	}
+	else if (Mode == 2)
+	{
+		bAirBrake = true;
+		bTurboBoost = false;
+		TurboTimer = 0.0;
+	}
+	else
+	{
+		bAirBrake = false;
+		bTurboBoost = false;
+		TurboTimer = 0.0;
+	}
+	GroundSpeed = CycleTargetSpeed(CycleThrottle);
+}
+
 exec function ToggleCycleWall()
+{
+	// Walls are server-owned; toggling only on the client never stopped the trail online.
+	ServerToggleCycleWall();
+}
+
+function ServerToggleCycleWall()
 {
 	bDroppingTrail = !bDroppingTrail;
 	if (!bDroppingTrail)
@@ -1322,14 +1471,14 @@ exec function ToggleCycleWall()
 		}
 		LastWallSpot = vect(0,0,0);
 		ClientMessage("CYCLE TRAIL: [OFF]");
-		PlaySound(Sound(DynamicLoadObject("UTronSFX.DiscReturn", class'Sound')), SLOT_Misc, 2.0);
+		ClientPlaySound(Sound(DynamicLoadObject("UTronSFX.DiscReturn", class'Sound')),, true);
 	}
 	else
 	{
 		LastWallSpot = Location - vector(Rotation) * 55.0;
 		bDontDropWallThisTick = true;
 		ClientMessage("CYCLE TRAIL: [ACTIVE]");
-		PlaySound(Sound(DynamicLoadObject("UTronSFX.DiscThrow", class'Sound')), SLOT_Misc, 2.0);
+		ClientPlaySound(Sound(DynamicLoadObject("UTronSFX.DiscThrow", class'Sound')),, true);
 	}
 }
 
@@ -1338,6 +1487,8 @@ exec function CycleTurbo()
 	bTurboBoost = true;
 	TurboTimer = 4.0;
 	bAirBrake = false;
+	if (Role < ROLE_Authority)
+		SendCycleSpeed();
 	ClientMessage("TURBO BOOST ACTIVATED (+35%)");
 	PlaySound(Sound(DynamicLoadObject("UTronSFX.DiscCatch", class'Sound')), SLOT_Misc, 2.0);
 }
@@ -1346,6 +1497,8 @@ exec function CycleBrake()
 {
 	bAirBrake = true;
 	bTurboBoost = false;
+	if (Role < ROLE_Authority)
+		SendCycleSpeed();
 	ClientMessage("AIRBRAKE ENGAGED (-50%)");
 	PlaySound(Sound(DynamicLoadObject("UTronSFX.DiscCatch", class'Sound')), SLOT_Misc, 2.0);
 }
@@ -1490,6 +1643,7 @@ function ServerDismountCycle()
 	if (ActiveWall != None)
 	{
 		ActiveWall.SizeWall(LastWallSpot, OldLocation - vector(Rotation) * 55.0);
+		RegisterTrailWall(ActiveWall);
 		ActiveWall = None;
 	}
 	bTurboBoost = False;
@@ -1615,22 +1769,6 @@ defaultproperties
       LastWallSize=0.000000
       bDontDropWallThisTick=False
       WallTexture=Texture'UTron.Skins.WallBlueTexture'
-      OnFootSkins(0)=Texture'UTronPawns.flyn1t_0'
-      OnFootSkins(1)=Texture'UTronPawns.flyn2t_0'
-      OnFootSkins(2)=Texture'UTronPawns.flyn3t_0'
-      OnFootSkins(3)=Texture'UTronPawns.flyn4t_0'
-      OnFootSkins(4)=Texture'UTronPawns.flyn1t_1'
-      OnFootSkins(5)=Texture'UTronPawns.flyn2t_1'
-      OnFootSkins(6)=Texture'UTronPawns.flyn3t_1'
-      OnFootSkins(7)=Texture'UTronPawns.flyn4t_1'
-      OnFootSkins(8)=Texture'UTronPawns.flyn1t_2'
-      OnFootSkins(9)=Texture'UTronPawns.flyn2t_2'
-      OnFootSkins(10)=Texture'UTronPawns.flyn3t_2'
-      OnFootSkins(11)=Texture'UTronPawns.flyn4t_2'
-      OnFootSkins(12)=Texture'UTronPawns.flyn1t_3'
-      OnFootSkins(13)=Texture'UTronPawns.flyn2t_3'
-      OnFootSkins(14)=Texture'UTronPawns.flyn3t_3'
-      OnFootSkins(15)=Texture'UTronPawns.flyn4t_3'
       TeamCycleSkins(0)=None
       TeamCycleSkins(1)=None
       TeamCycleSkins(2)=None
@@ -1641,6 +1779,7 @@ defaultproperties
       Skins(3)=None
       trailtime=0.000000
       maxwall=2048.000000
+      MaxTrailWalls=120
       bNewWall=True
       StatusDoll=None
       StatusBelt=None

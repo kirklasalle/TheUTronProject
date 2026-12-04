@@ -55,6 +55,7 @@ class Wall extends Actor;
 
 var float mintrail;
 var Actor Creator;
+var Wall NextRiderWall;
 var bool bFading;
 var float wlen;
 var bool bHorizontal;
@@ -204,6 +205,7 @@ defaultproperties
       endpoint=(X=0.000000,Y=0.000000,Z=0.000000)
       mintrail=0.500000
       Creator=None
+      NextRiderWall=None
       bFading=False
       wlen=128.000000
       TeamWallSkins(0)=Texture'UTron.Skins.WallRedTexture'

@@ -43,3 +43,6 @@ Desktop.ini
 .mcp/
 ScreenCapture/
 
+
+# Generated asset library (exports + organized archive view); rebuild with tools/export_assets.py
+AssetLibrary/

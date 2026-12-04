@@ -279,26 +279,49 @@ These should be checked against the OldUnreal 469 changelog and the UnrealWiki b
 
 ## 9. Remediation status (2026-12-04, after the audit)
 
-Source and config changes only. **None of the UnrealScript fixes are in the shipped binaries**: `System/UTron.u` still has to be rebuilt (REPRO-01), and no engine or UCC run has been done.
+Updated through full isolated UCC compilation, dedicated-server smoke testing, regression harnesses, and author decisions (canonical baseline: **OldUnreal 469e**, with **469f** noted as the optional forward-compatibility target for 64-bit / Editor 2.2+ workflows; team play retained via `UTron.UTronDDA` with 0 maps importing `UTron.UTronTeamGame`; `UTron Archive/` kept strictly read-only).
+
+### Verified Rebuilt Binaries (`System/`)
+| Package | Bytes | SHA-256 | Classes (Binary / Source) |
+|---|---:|---|---|
+| `UTron.u` | 22,103,911 | `55C03BDA40D67E78906C0443E33FFBEB4D06E154B4811561F63523D06185BCA8` | 276 / 276 |
+| `UTronMedia.u` | 22,209,696 | `673C041F9D28BF7F4FA61D64C9EFD2EC913417F12C8EABBAF7FB1383250340FA` | 20 / 20 |
+| `UTronMenu.u` | 5,903,637 | `C6E4EDC13B6E70379D481B4AA8C04141046778D1543A9A5CD5E3992DEC8AB700` | 92 / 92 |
+| `UTronBrowser.u` | 22,111 | `34304E308CC18E79331E9547AA0F648EF45D5F47A74FCD37F89F7FC3CAF0A2E3` | 9 / 9 |
+| `UTronRecovery.u` | 630,497 | `88F13D0C661C569D438214F9B4AFD8CB7A41940A77F69963B21688320B3B2001` | 3 / 3 |
+
+### Verification Runs (2026-12-04)
+- **Full UCC build** (`tools/Test-FullBuild.ps1` -> `C:\UTronWork\build-20261204-01`): `Result: Success; errors=0; warnings=5; built 4/4`.
+- **Dedicated-server smoke test** (`tools/Test-ServerSmoke.ps1` across `UTronIntro`, `DDA-UTron4-BETA1?game=UTron.UTronDDA`, `UTron-LC-LightCycleGrid?game=UTron.LightCycleGame`, `DC-UTron-Cyberic-SECTOR4b?game=UTron.UTronHubGame`, `UTron-JL-UTron-JaiLai-Beta?game=UTron.UTronDOT`): **5/5** `started=True`, `exited_early=False`, `issues=0`.
+- **Cycle lifecycle regression** (`tools/Test-CycleLifecycle.ps1` -> `C:\UTronWork\cycle-20261204-02`): **PASS** (`checks=182; cycles=20; compile_errors=0; compile_warnings=17`).
+- **Disc recovery regression** (`tools/Test-DiscRecovery.ps1` -> `C:\UTronWork\disc-20261204-02`): **PASS** (`checks=194; failures=0; throw_return_block_cycles=20; compile_errors=0; compile_warnings=0`).
+- **Python test suite** (`pytest -v tools/`): **78 passed, 1 skipped** (`test_link_does_not_index_target`), **53 subtests passed**.
+- **Map & asset checks**: `restore_build_assets.py` reports 0 missing `#exec` inputs; `curate_maps.inventory(.)` reports 76 maps, 0 inspection errors, 0 exact duplicates, 0 maps with classes absent from source, and 0 maps importing `UTronTeamGame`.
 
 | ID | Status | Change |
 |---|---|---|
+| REPRO-01 | Fixed & rebuilt | Missing `#exec` inputs restored with provenance (`restore_build_assets.py`, `asset-restoration.json`) and `DomainSubnetPlus.uc` fixed; isolated `Test-FullBuild.ps1` + `Test-ServerSmoke.ps1` ran cleanly (0 errors) and rebuilt binaries committed to `System/`. |
 | SEC-01 | Fixed (config) | `[UTServerAdmin.UTServerAdmin]` credentials blanked. WebAdmin stays disabled; `Release/README.md` says to set credentials before enabling it. The engine does not enforce this. |
-| SEC-02 | Fixed (source) | `GamePassword="mrredwood"` removed from `LightCycleGame`, `TankGame`, `UTronDDA`, `UtronArcadeGame`. Still compiled into the old `UTron.u`. |
+| SEC-02 | Fixed & rebuilt | `GamePassword="mrredwood"` removed from `LightCycleGame`, `TankGame`, `UTronDDA`, `UtronArcadeGame` and absent from the rebuilt `System/UTron.u`. |
 | SEC-03 | Fixed | AIML server: 4 KB body cap (413 on negative or oversized `Content-Length`), `ThreadingHTTPServer`, 5 s socket timeouts, TCP accept loop continues after client errors, wildcard CORS removed, whole-word routing, `crc32` quote choice. |
 | SEC-04 | Fixed | `update_console.py` / `update_player.py`: `__main__` guard, explicit paths, dry run unless `--apply`, idempotence check; `update_player.py` refuses the unsafe first-brace fallback. |
-| SEC-07 | Fixed (source) | `ServerMoveInfo` throttled to once per second per pawn. |
-| SEC-08 | Fixed (source) | `TrailBike.Dodge` rejects a 180-degree reversal before touching walls or rotation. |
-| TEST-01 | Fixed | `test_aiml_server.py` starts the server on ephemeral ports in a fixture and asserts personas, replies, CORS absence, 413s and loop survival (14 tests). |
-| CRIT-01 | Fixed (source) | `DeadlyDisc.RateSelf` rewritten as a guarded decision tree returning `AIRating` plus adjustments; alt-fire (block) at close range. |
-| CRIT-02 | Fixed (source) | `Discflying.Tick`: parenthesised death check; None guards for `instigator`, `leader` and the swoop `PlayerPawn` cast. |
-| CRIT-05 | Fixed (source) | `LightCycleHUD` uses `PlayerPawn(Owner)`. |
-| CRIT-06 | Fixed (source) | `TrailBike.BeginState` no longer resets heading; `SnapRotation` masks then rounds to the nearest axis. |
-| CRIT-07 | Fixed (source) | `Discflying.bDebug=False`; lock-level log guarded by `bDebug`; per-frame `FreeBike` log commented out. |
-| CRIT-08 | Fixed (source) | `Rand(1)` changed to `Rand(2)`. |
-| REG-01 | Fixed (registration) | Deadly Disc Arena and the Botmatch default now use `UTron.UTronDDA`; `EMP` MetaClass is `UTron.UTronTournamentWeapon`; browser filters use `UTronDDA` / stock `TeamGamePlus`. `CycleBaton` and `UTronDevInventory` registrations are kept: those classes exist in source and only need the rebuild. |
-| CFG-01 | Fixed | `[URL] Map=UTronIntro.unr`; menu defaults use `DOT-Discs_OF_UTron2002`, `DDA-UTron4-BETA1`, `UTron-IO-Center2-Beta1`. Duplicate keys removed keeping the last occurrence of each (UE1's config cache returns the most recently added value, so effective settings are unchanged). The runtime INI is still committed. |
-| MAP-01 | Fixed (source) | `TronHealth.uc` restored from the archive (single hash across 8 copies); its mesh and texture were already in the tree with matching hashes. |
-| REL-01 | Fixed (packaging) | Manifest-driven `Build_Release.ps1` (fails on missing files or collisions, writes `SHA256SUMS.txt`, `-IncludeRecovery`); UMOD manifest requires 469 and lists INI, `drivable`, `Utrdev`, optional `UTronRecovery`; `Build_UTron2004.bat` restores the previous package on failure. |
-| DOC-01 | Fixed | Status, due-diligence, README and changelog claims corrected or annotated. |
-| REPRO-01, REG-02, CRIT-03, CRIT-04, VER-02, SEC-05, SEC-06, SEC-09, LIC-01, NOV-* | Open | Need a rebuild pipeline, package renames, netplay redesign, a dependency lockfile or the author's input. |
+| SEC-05 / VER-02 | Fixed | Added SHA-256-pinned `tools/requirements-catalog-mcp.lock` (CPython 3.15/win_amd64) and ABI-aware `cache_interpreter()` in `tools/test_catalog_mcp_server.py`. |
+| SEC-06 | Fixed (UT99 rebuilt; UT2004 source) | Added `IsAllowedDestination()` allow-list (`bAllowExternalTravel=False`, `AllowedHosts[16]`, local maps/tags/`127.0.0.1`/`localhost` permitted) to `UTron/Classes/UTronIOPort.uc` (compiled into `UTron.u`) and `UTron2004/Classes/UTronIOPort.uc` (UT2004 binary not yet recompiled). |
+| SEC-07 | Fixed & rebuilt | `ServerMoveInfo` throttled to once per second per pawn. |
+| SEC-08 | Fixed & rebuilt | `TrailBike.Dodge` rejects a 180-degree reversal before touching walls or rotation. |
+| TEST-01 | Fixed | `test_aiml_server.py` starts the server on ephemeral ports in a fixture, uses a no-proxy opener for localhost requests, and asserts personas, replies, CORS absence, 413s and loop survival. |
+| CRIT-01 | Fixed & rebuilt | `DeadlyDisc.RateSelf` rewritten as a guarded decision tree returning `AIRating` plus adjustments; alt-fire (block) at close range. |
+| CRIT-02 | Fixed & rebuilt | `Discflying.Tick`: parenthesised death check; None guards for `instigator`, `leader` and the swoop `PlayerPawn` cast. |
+| CRIT-03 | Fixed & rebuilt | Added per-rider intrusive linked list (`Wall.NextRiderWall`), bounded live segment cap (`MaxTrailWalls=120` via `RegisterTrailWall`), and O($N_{\text{rider}}$) `DestroyWalls()` cleanup in `CyclePawn.uc` / `Wall.uc`. |
+| CRIT-04 | Fixed & rebuilt | Server-authoritative `ServerSetCycleSpeed`, `ServerToggleCycleWall`, `TickCycleTurbo`, and `CycleTargetSpeed` added in `CyclePawn.uc`; on-demand `UTronPawns` skin loading resolves compile-time class shadowing. |
+| CRIT-05 | Fixed & rebuilt | `LightCycleHUD` uses `PlayerPawn(Owner)`. |
+| CRIT-06 | Fixed & rebuilt | `TrailBike.BeginState` no longer resets heading; `SnapRotation` masks then rounds to the nearest axis. |
+| CRIT-07 | Fixed & rebuilt | `Discflying.bDebug=False`; lock-level log guarded by `bDebug`; per-frame `FreeBike` log commented out. |
+| CRIT-08 | Fixed & rebuilt | `Rand(1)` changed to `Rand(2)`. |
+| REG-01 | Fixed (registration) | Deadly Disc Arena and the Botmatch default now use `UTron.UTronDDA`; `EMP` MetaClass is `UTron.UTronTournamentWeapon`; browser filters use `UTronDDA` / stock `TeamGamePlus`. `CycleBaton` and `UTronDevInventory` are now compiled into `System/UTron.u`. |
+| CFG-01 | Fixed | `[URL] Map=UTronIntro.unr`; menu defaults use `DOT-Discs_OF_UTron2002`, `DDA-UTron4-BETA1`, `UTron-IO-Center2-Beta1`. Duplicate keys removed keeping the last occurrence of each. The runtime INI is still committed. |
+| MAP-01 | Fixed & rebuilt | `TronHealth.uc` restored from the archive and compiled into `System/UTron.u`; `curate_maps.inventory` reports 0 absent classes. |
+| REL-01 | Fixed (packaging) | Manifest-driven `Build_Release.ps1` (fails on missing files or collisions, writes `SHA256SUMS.txt`, `-IncludeRecovery`); UMOD manifest targets 469 and lists INI, `drivable`, `Utrdev`, optional `UTronRecovery`; `Build_UTron2004.bat` restores the previous package on failure. |
+| DOC-01 | Fixed | Status, due-diligence, README and changelog claims corrected and synchronized with verified evidence. |
+| LIC-01, REG-02, NOV-04, NOV-05, NOV-07, NOV-08 | Documented / R&D Tracked | Added `docs/UTron_Asset_Provenance_and_Collision_Register.md` (third-party binary/map clearance ledger, 21/13 colliding-package UnrealEd migration steps, `UTron Archive/` backup & `AssetLibrary/` export guide) and `docs/UTron_RD_Track_GP_and_Living_Grid.md` (verified defects & bench-test specs for GP bots and Living Grid CA). |
+| Open Follow-ups | Open | Interactive client/multiplayer netplay soak test; UnrealEd map re-save migration for `REG-02` (`UTron.utx`/`Tron.uax`); third-party asset clearance (`LIC-01`); `UTron2004.u` rebuild for `UTron2004/Classes/UTronIOPort.uc`; off-machine backup of `UTron Archive/`; clean-install UMOD test; executing `NOV-04`/`NOV-05` R&D bench tests. |

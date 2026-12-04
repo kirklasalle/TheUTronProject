@@ -26,6 +26,9 @@ foreach ($filter in @('ucc.exe', '*.dll', '*.u', '*.int', 'Default.ini', 'User.i
     Get-ChildItem -LiteralPath (Join-Path $engine 'System') -File -Filter $filter |
         Copy-Item -Destination $system
 }
+Get-ChildItem -LiteralPath (Join-Path $project 'System') -File -Filter '*.u' |
+    Where-Object { $_.BaseName -ne 'UTronRecovery' } |
+    Copy-Item -Destination $system -Force
 $localized = Join-Path $engine 'SystemLocalized'
 if (Test-Path -LiteralPath $localized) {
     Copy-Item -LiteralPath $localized -Destination $workspacePath -Recurse
@@ -58,7 +61,8 @@ if (!$ini.Contains('Paths=../Music/*.umx') -or !$ini.Contains('[Editor.EditorEng
 }
 $ini = [regex]::Replace($ini, '(?m)^EditPackages=[^\r\n]*\r?\n', '')
 $ini = [regex]::Replace($ini, '(?m)^ServerActors=IpServer\.UdpServerUplink[^\r\n]*\r?\n', '')
-$paths = "`r`nPaths=$engine\Textures\*.utx`r`nPaths=$engine\Sounds\*.uax" +
+$paths = "`r`nPaths=$project\Textures\*.utx`r`nPaths=$project\Sounds\*.uax`r`nPaths=$project\Music\*.umx" +
+    "`r`nPaths=$engine\Textures\*.utx`r`nPaths=$engine\Sounds\*.uax" +
     "`r`nPaths=$engine\Music\*.umx`r`nPaths=$engine\Maps\*.unr`r`n"
 $ini = $ini.Replace('Paths=../Music/*.umx', 'Paths=../Music/*.umx' + $paths)
 $packages = "`r`nEditPackages=Core`r`nEditPackages=Engine`r`nEditPackages=UnrealShare" +

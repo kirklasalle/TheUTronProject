@@ -6,9 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
-## [Unreleased] - 2026-12-04
+## [Unreleased] - 2026-12-04 (Roadmap Execution & Full Rebuild)
 
-### Due-diligence remediation (source only; `UTron.u` not rebuilt)
+### Reproducible Build, Netplay & Security Hardening
+- **Full-Source Rebuild (`REPRO-01`):** Restored missing `#exec` build assets with provenance (`tools/restore_build_assets.py`, `tools/export_assets.py`, `tools/extract_vertex_mesh.py`, `tools/organize_archive.py`), fixed `DomainSubnetPlus.uc` flag/HUD/scoreboard defaults and `CyclePawn.uc` `UTronPawns` on-demand skin loading, and rebuilt all 4 core `.u` packages cleanly via isolated `tools/Test-FullBuild.ps1` (0 errors, 5 pre-existing warnings). Synced rebuilt `System/UTron*.u` and `System/UTronRecovery.u` with 1:1 source-to-binary class parity.
+- **Server-Authoritative Cycle Physics (`CRIT-03`, `CRIT-04`):** Added `ServerSetCycleSpeed` / `ServerToggleCycleWall` RPCs in `CyclePawn.uc`, plus a bounded per-rider intrusive linked list (`Wall.NextRiderWall`, `RegisterTrailWall`, `MaxTrailWalls=120`) and O($N_{\text{rider}}$) `DestroyWalls()` cleanup.
+- **I/O Port Allow-List (`SEC-06`):** Added `IsAllowedDestination()` (`bAllowExternalTravel=False`, `AllowedHosts[16]`) to `UTron/Classes/UTronIOPort.uc` and `UTron2004/Classes/UTronIOPort.uc` to block untrusted external `ClientTravel` redirects.
+- **Tooling & Verification:** Added `tools/requirements-catalog-mcp.lock`, ABI-aware `cache_interpreter()` in `tools/test_catalog_mcp_server.py`, and proxy-immune localhost opener in `tools/test_aiml_server.py`. Made `tools/Test-CycleLifecycle.ps1` and `tools/Test-DiscRecovery.ps1` self-contained against repository packages. Verified: `pytest -v tools/` (78 passed, 1 skipped, 53 subtests passed), `Test-ServerSmoke.ps1` (5/5 maps started, 0 issues), `Test-CycleLifecycle.ps1` (182 checks, 20 cycles), `Test-DiscRecovery.ps1` (194 checks, 20 cycles, 0 errors/warnings).
+- **Provenance, Collision & R&D Documentation:** Added [Asset Provenance & Collision Register](docs/UTron_Asset_Provenance_and_Collision_Register.md) (`LIC-01`, `NOV-07`, `NOV-08`, `REG-02`, read-only `UTron Archive/` backup & `AssetLibrary/` workflow) and [GP & Living Grid R&D Track](docs/UTron_RD_Track_GP_and_Living_Grid.md) (`NOV-04`, `NOV-05`), and updated [Due-Diligence Report](docs/UTron_Engineering_Due_Diligence_2026-12-04.md) and `UTron_STATUS.md`.
+
+### Due-diligence remediation (initial source/config pass)
 - Added the [engineering due-diligence report](docs/UTron_Engineering_Due_Diligence_2026-12-04.md).
 - Security: removed the hard-coded `GamePassword` from four game types and the
   `admin/admin` WebAdmin defaults. Hardened `tools/utron_aiml_server.py` (4 KB body cap,
