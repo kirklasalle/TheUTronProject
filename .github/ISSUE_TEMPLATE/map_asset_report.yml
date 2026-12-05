@@ -1,4 +1,4 @@
-name: Map or Asset Issue
+name: 🗺️ Map or Asset Issue
 description: Report a map geometry bug, bot pathing issue, texture/mesh glitch, or lighting/audio problem.
 title: "[Map/Asset]: "
 labels: ["map-asset"]
