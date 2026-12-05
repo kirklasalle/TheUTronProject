@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 🙏 Q&A & Troubleshooting
+    url: https://github.com/kirklasalle/TheUTronProject/discussions/categories/q-a
+    about: Need help installing, configuring UT99, or running The UTron Project? Ask in Q&A Discussions.
+  - name: 💡 Feature Requests & Ideas
+    url: https://github.com/kirklasalle/TheUTronProject/discussions/categories/ideas
+    about: Have an idea for a new game mode, arena, or feature? Pitch it in Ideas Discussions.
+  - name: 🌐 Community, Modding & Balance Discussions
+    url: https://github.com/kirklasalle/TheUTronProject/discussions
+    about: Discuss Light Cycles, Disc Combat, UnrealEd/Blender modding, servers, or 1999–2003 lore.
