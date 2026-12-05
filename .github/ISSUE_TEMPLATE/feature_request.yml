@@ -1,0 +1,45 @@
+name: Feature or Enhancement Request
+description: Suggest a new feature, mechanic, weapon, mutator, or visual/audio enhancement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea for **The UTron Project**? Share the details below. (For open-ended brainstorming, feel free to start a thread in Discussions!)
+  - type: dropdown
+    id: category
+    attributes:
+      label: Feature Category
+      options:
+        - Gameplay & Mechanics
+        - Weapons & Items
+        - Maps & Level Design
+        - Tron Visuals, Shaders & Lighting
+        - Audio & Music
+        - UI & HUD
+        - Modding & Developer Tools
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Description
+      description: Describe the feature or enhancement clearly and concisely.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation & Gameplay Impact
+      description: Why would this improve The UTron Project, and how does it fit the UT99 + Tron vision?
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Additional Context, Mockups, or References
+      description: Add any screenshots, concept art, or UT99 compatibility notes here.
+    validations:
+      required: false
