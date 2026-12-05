@@ -1,0 +1,114 @@
+name: 🐛 Bug Report
+description: Report a crash, glitch, or unexpected behavior in The UTron Project
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve **The UTron Project**! Please fill out the details below so we can reproduce and fix the issue.
+        If you have a general question or setup issue, please use [Q&A Discussions](https://github.com/kirklasalle/TheUTronProject/discussions/categories/q-a) instead.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Bug Description
+      description: A clear and concise description of what went wrong.
+      placeholder: Example - Light Cycle trail fails to render after respawning on Arena Grid 01...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: game_mode
+    attributes:
+      label: Game Mode / System
+      description: Which part of The UTron Project were you using when this happened?
+      options:
+        - Light Cycles
+        - Discs of Tron / Deadly Disc Combat
+        - Jai-Lai
+        - Robin's Living Grid (Cellular Automata / MCP / Gridbugs)
+        - Multiplayer / Dedicated Server / City Hub
+        - UnrealEd / Modding Tools
+        - Menus / Installation / Launch
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: ut99_version
+    attributes:
+      label: Unreal Tournament (UT99) Version & Patch
+      description: Select your base UT99 installation and patch level.
+      options:
+        - UT99 GOTY + OldUnreal 469d / 469e
+        - UT99 GOTY (v436)
+        - UT99 Steam / GOG / Archive.org build
+        - UT2004 (Porting / Experimental)
+        - Other (specify in Additional Context)
+    validations:
+      required: true
+
+  - type: input
+    id: utron_version
+    attributes:
+      label: UTron Project Version / Release
+      description: Which release or branch are you running?
+      placeholder: e.g., v1.0.0-Beta.8
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows 11
+        - Windows 10
+        - Windows (Older)
+        - Linux (Native / Wine / Proton)
+        - macOS
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: renderer
+    attributes:
+      label: Video Renderer (Optional)
+      description: Which renderer is configured in UnrealTournament.ini?
+      placeholder: e.g., OpenGL, XOpenGL, Direct3D 9, Direct3D 11, Software
+
+  - type: textarea
+    id: repro_steps
+    attributes:
+      label: Steps to Reproduce
+      description: Exact steps to trigger the bug.
+      placeholder: |
+        1. Launch UT99 with UTron active
+        2. Start a Light Cycles match on '...'
+        3. Turn sharply near the arena wall
+        4. Observe crash / glitch
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: Expected vs. Actual Behavior
+      description: What did you expect to happen, and what happened instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs / Crash Output
+      description: Paste any relevant lines from `System/UnrealTournament.log` or the crash dialog.
+      render: text
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Screenshots, Videos, or Additional Context
+      description: Drag and drop screenshots or add any extra notes (mutators, custom maps, hardware specs).
