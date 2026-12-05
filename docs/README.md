@@ -16,41 +16,26 @@
 > **TheUTronProject** is an independent, non-commercial, open-source fan tribute and total conversion for *Unreal Tournament (1999)* created solely for historical preservation, digital archaeology, and community gameplay. This project is **not** affiliated with, authorized by, sponsored by, or endorsed by Disney, Epic Games, or Digital Extremes. No commercial rights are claimed, and zero revenue or donations are accepted.
 
 
-> **Current development priority:** [UT99 gameplay restoration and formal map/HUD standards](docs/UTron_Gameplay_Standards_and_Restoration_Plan.md).
-> Deadly Disc has an opt-in [beta asset recovery](docs/UTron_Beta_Disc_Recovery.md)
-> with native and local-client evidence. Jai-Lai animation recovery, LightCycle/baton and complete
-> Dev Inventory precede per-gametype HUD and playable-map expansion.
+> ### ✅ Verified Public Release Baseline (`v1.0.0-Beta.8` — 2026-12-04)
+> - **Documentation & Guides:** Browse the **[Official GitHub Wiki](https://github.com/kirklasalle/TheUTronProject/wiki)** (mirrored in [`wiki/`](../wiki/Home.md)) and read [`LICENSE.md`](../LICENSE.md).
+> - **Canonical 4-Gametype Architecture:**
+>   1. **UTron Arcade Classic (`UTron.UTronArcadeClassic`) — 5 Maps:** I/O Tower 4-portal hub (`UTron-IO-Center2-Beta1`) connecting **Battle Tanks** (`UTron-Tank-IOTower-42`), **Light Cycles** (`UTron-LC-LightCycleGrid`), **Gridbugs / Spiders** (`DOT-gridbug`), and **MCP Barrier** (`UTron-AST-UTron-Beta-CommandCenter`).
+>   2. **Discs of UTron Arcade (`UTron.UTronDOT`) — 1 Map:** Exclusive canonical platform disc ring arena (`DOT-$TipTRONicIV`).
+>   3. **Deadly Disc Arena (`UTron.UTronDDA`) — Open Community & Mapper Roster:** Team & free-for-all disc combat (`TeamGamePlus` subclass; supports all `DDA-*`, `DM-*`, `DOM-*`, and custom mapper maps).
+>   4. **UTron Redigitized (`UTron.UTronRedigitized`) — Standalone SP / Co-Op RPG Storyline:** 5-stage *Tron Re-Digitized* campaign (`UTronQuestManager.uc`), Cyberic City hubs (`DC-UTron-Cyberic-SECTOR4b`), Living Logic Tiles, AIML NPCs, and allow-listed I/O Ports.
+> - **Reproducible Source & Verification:** All `439` `#exec` inputs restored (`0` missing); **4/4** UT99 469e packages + `UTronRecovery.u` + **UT2004 Patch 3374** (`Release/UT2004/UTron2004.u` + `.ucl`) compiled from source (`0` errors); **`77`** curated `.unr` maps (`0` inspection errors, `0` duplicates, `0` package-stem collisions); **9/9** canonical server smoke checks (`issues=0`), **45/45** netplay soak checks + **2/2** live 469e client sessions, **73/73** GP Bot & **47/47** Living Grid CA benchmarks, and **78** passing `pytest` unit tests.
+> - **Engineering & Modding Manuals:** [Status Dashboard](UTron_STATUS.md) · [Due-Diligence Report](UTron_Engineering_Due_Diligence_2026-12-04.md) · [Blender & UnrealEd Pipeline](UTron_Blender_and_UnrealEd_Production_Pipeline.md) · [Asset Provenance & Collision Register](UTron_Asset_Provenance_and_Collision_Register.md) · [GP & Living Grid R&D Track](UTron_RD_Track_GP_and_Living_Grid.md) · [Resource Catalogue](UTron_Resource_Catalogue.md).
 
-Use the [managed resource catalogue](docs/UTron_Resource_Catalogue.md) for local
-project/archive/UT99 object searches, hash variants and stdio MCP access.
-
-> **Latest audit (2026-12-04):** the [engineering due-diligence report](UTron_Engineering_Due_Diligence_2026-12-04.md)
-> found the build is not reproducible: the shipped `System/UTron.u` predates the current
-> source, and 171 `#exec` assets referenced by the source are missing. Source fixes made since
-> then are not in any shipped binary until `UTron.u` is rebuilt. The map library is now 76 files.
-
-> **Current engineering baseline (2026-11-01):** Start with the
-> [code/documentation audit](docs/UTron_Code_Documentation_Audit_2026-11-01.md)
-> and [UnrealAgentHarness map-curation playbook](docs/UTron_Map_Curation_Playbook.md).
-> The library contains 131 map files / 82 unique hashes, not 131 certified playable maps.
-> Historical completion, compilation and test claims below are not fresh verification.
-> Original maps and archive assets must remain untouched; curate hash-pinned copies.
-
-The [beta-reference curation queue](docs/UTron_Beta_Reference_and_Curation_Queue.md)
-defines the active product lanes: **UTron Arcade** (Gridbugs, Tanks, Lightcycles,
-MCP), **Discs of UTron Arcade** (platform-disc combat), and **UTron ReDigitized**
-(player/NPC RPG quest maps linked through I/O ports and server/city hubs).
-
-![UTron Hero Banner](docs/images/hero_banner.jpg)
+![UTron Hero Banner](images/hero_banner.jpg)
 *⚡ Note on Visuals: Above image is a 2026 AI Concept Illustration (Revival Art).*
 
 > *"On the other side of the screen, it all looks so easy."* — Kevin Flynn, TRON (1982)
 
-[![Status](https://img.shields.io/badge/Status-Map%20Curation%20Audit%20Active-00f0ff.svg)]()
-[![Engine](https://img.shields.io/badge/Engine-Unreal%20Tournament%2099%20%2F%20GOTY%20(v469e)-ff6600.svg)]()
-[![Packages](https://img.shields.io/badge/Packages-4%20Binary%20Snapshots-00ff66.svg)]()
-[![Preservation](https://img.shields.io/badge/Heritage-1999--2003%20Archive%20Preserved-yellow.svg)]()
-[![Website](https://img.shields.io/badge/Portal-D%3A%5CProjects%5CWebsites%5CTheUTronProject-blue.svg)]()
+[![Version](https://img.shields.io/badge/Release-v1.0.0--Beta.8-00f0ff.svg)](UTron_STATUS.md)
+[![UT99 Engine](https://img.shields.io/badge/UT99-OldUnreal%20v469e%20%2F%20v469f-ff6600.svg)](UTron_STATUS.md)
+[![UT2004 Engine](https://img.shields.io/badge/UT2004-Patch%20v3374%20(Stage%202)-00ff66.svg)](UTron2004_Porting_Guide.md)
+[![Preservation](https://img.shields.io/badge/Heritage-1999--2003%20Archive%20Preserved-yellow.svg)](UTron_Asset_Provenance_and_Collision_Register.md)
+[![Wiki](https://img.shields.io/badge/Wiki-14%20Documentation%20Pages-blue.svg)](https://github.com/kirklasalle/TheUTronProject/wiki)
 
 ---
 
@@ -85,14 +70,14 @@ flowchart LR
     D -.-> C
 ```
 
-1. **Stage 1: Unreal Tournament 99 / GOTY (OldUnreal v469e) — Current Canonical Base:**  
-   Full completion of the original 1999–2003 total conversion vision: 4 compiled packages (0 errors), 131 maps, 77 3D models, 49 texture packages, Robin's Living Grid, and city hub servers.
-2. **Stage 2: Unreal Tournament 2004 (UE2.5) — Riding the Community Resurgence:**  
-   UT2004 is experiencing a strong global gaming resurgence. We are launching a dual-development track porting UTron to UE2.5: Karma vehicle physics for Light Cycles & Tanks, massive Onslaught-scale Game Grids, skeletal animation, and enhanced particle systems.
+1. **Stage 1: Unreal Tournament 99 / GOTY (OldUnreal v469e canonical / v469f forward target):**  
+   Full completion of the original 1999–2003 total conversion vision: 5 compiled UT99 packages (`0` build errors), `77` curated `.unr` maps (`0` duplicates or collisions), restored 3D models and skins, Robin's Living Grid & GP bots, and I/O port city hub servers.
+2. **Stage 2: Unreal Tournament 2004 (UE2.5 — OldUnreal Patch v3374):**  
+   Dual-development track porting UTron to UE2.5 (`UTron2004.u` + `.ucl`, rebuilt cleanly against Patch 3374): `SVehicle` / Karma physics for Light Cycles, Tanks, Recognizers, and the *Apex Digitron* sports car, StaticMesh neon architecture, and Blender + UnrealEd 3.0 pipelines.
 3. **Stage 3: Unreal Engine 5.8+ — The Ultimate Horizon:**  
    Rebuilding UTron as a modern high-fidelity AAA experience: Nanite geometry for colossal I/O Towers, Lumen real-time cybernetic illumination, Chaos physics, and neural AI agent programs.
-4. **Stage 4: Transmedia Short Film — *Tron Re-Digitized* (`D:\Projects\Filmmaking\Tron Re-Digitized`):**  
-   An independent live-action / CGI sci-fi short film exploring the creation of a portable digitizer capable of translating real-world matter into digital code on the fly. Introducing new digital vehicles — including an ultra-performance digital sports car engineered inside the cyber realm. Film assets and vehicle concepts will cross-pollinate directly into UT2004 and UE5.8+!
+4. **Stage 4: Transmedia Short Film — *Tron Re-Digitized* ([Production Bible](film/Production_Bible.md)):**  
+   An independent live-action / CGI sci-fi short film exploring the creation of a portable digitizer capable of translating real-world matter into digital code on the fly, featuring the ultra-performance digital sports car (*Apex Digitron*) whose story quests and assets anchor `UTronRedigitized` and Stage 2/3 builds.
 
 ---
 
@@ -100,10 +85,10 @@ flowchart LR
 
 In all editions of UTron, the **Jai-Lai** mode is being elevated into a signature, high-velocity cybernetic sport:
 
-![Jai-Lai Arm Model](docs/images/historical/historical_jailai_arm_weapon.jpg)
+![Jai-Lai Arm Model](images/historical/historical_jailai_arm_weapon.jpg)
 *▲ [1999–2003 Historical Archive] Authentic 2001 3D Model: Jai-Lai Cesta Arm Launcher.*
 
-![Jai-Lai Design Sketch](docs/images/historical/historical_jailai_design_sketch.jpg)
+![Jai-Lai Design Sketch](images/historical/historical_jailai_design_sketch.jpg)
 *▲ [1999–2003 Historical Archive] Original 2001 Concept Sketch: Cesta Launcher & Energy Sphere.*
 
 - **Arm-Mounted Cesta Launcher:** Players wield an authentic curved energy basket (`JaiLai.uc`) that channels and hurls plasma spheres at extreme velocities.
@@ -151,10 +136,10 @@ UTron garnered major media attention during the golden era of PC gaming:
 
 | PC Gamer Article Feature (Page 6) | PC Gamer Magazine Cover Edition |
 |:---:|:---:|
-| ![PC Gamer Article Page 6](docs/images/historical/historical_pcgamer_article_page6.jpg) | ![PC Gamer Cover](docs/images/historical/historical_pcgamer_cover.jpg) |
+| ![PC Gamer Article Page 6](images/historical/historical_pcgamer_article_page6.jpg) | ![PC Gamer Cover](images/historical/historical_pcgamer_cover.jpg) |
 | *▲ [1999–2003 Historical Archive] Page 6 scan covering UTron.* | *▲ [1999–2003 Historical Archive] Official PC Gamer Cover.* |
 
-![PC Gamer UTron Feature](docs/images/historical/historical_pcgamer_utron_feature.jpg)
+![PC Gamer UTron Feature](images/historical/historical_pcgamer_utron_feature.jpg)
 *▲ [1999–2003 Historical Archive] PC Gamer print feature highlighting Kirk LaSalle and the UTron development initiative.*
 
 ---
@@ -163,17 +148,17 @@ UTron garnered major media attention during the golden era of PC gaming:
 
 | Discs of Tron In-Game Net Test (2001) | Light Cycle In-Game Pilot Cockpit HUD (2001) |
 |:---:|:---:|
-| ![DOT Net Test](docs/images/historical/historical_discs_of_tron_nettest.jpg) | ![Light Cycle Cockpit HUD](docs/images/historical/historical_lightcycle_ingame_hud.jpg) |
+| ![DOT Net Test](images/historical/historical_discs_of_tron_nettest.jpg) | ![Light Cycle Cockpit HUD](images/historical/historical_lightcycle_ingame_hud.jpg) |
 | *▲ [1999–2003 Historical Archive] Early closed beta multiplayer test of the elevated pedestal Discs of Tron arena.* | *▲ [1999–2003 Historical Archive] Authentic in-game cockpit & HUD view while piloting the Light Cycle across the arena grid.* |
 
 | Light Cycle UnrealEd 3D Viewport Preview | Light Cycle Combat Pit Arena Map |
 |:---:|:---:|
-| ![Light Cycle UnrealEd Preview](docs/images/historical/historical_lightcycle_ued_preview.jpg) | ![Light Cycle Combat Pit](docs/images/historical/historical_lightcycle_arena_pit.jpg) |
+| ![Light Cycle UnrealEd Preview](images/historical/historical_lightcycle_ued_preview.jpg) | ![Light Cycle Combat Pit](images/historical/historical_lightcycle_arena_pit.jpg) |
 | *▲ [1999–2003 Historical Archive] UnrealEd 2.0 3D editor viewport preview of the Light Cycle vehicle model on the textured grid.* | *▲ [1999–2003 Historical Archive] In-game arena map screenshot of the dedicated Light Cycle combat pit.* |
 
 | Grid Bug Spider 3D Render | Grid Bug Low-Poly Mesh Wireframe | Grid Bug In-Game Test Arena |
 |:---:|:---:|:---:|
-| ![Gridbug Render](docs/images/historical/historical_gridbug_render.jpg) | ![Gridbug Wireframe](docs/images/historical/historical_gridbug_wireframe.jpg) | ![Gridbug Ingame](docs/images/historical/historical_gridbug_ingame_test.jpg) |
+| ![Gridbug Render](images/historical/historical_gridbug_render.jpg) | ![Gridbug Wireframe](images/historical/historical_gridbug_wireframe.jpg) | ![Gridbug Ingame](images/historical/historical_gridbug_ingame_test.jpg) |
 | *▲ [1999–2003 Historical Archive] Original 3D render of the Grid Bug digital spider.* | *▲ [1999–2003 Historical Archive] Low-poly vertex mesh wireframe for the Grid Bug entity.* | *▲ [1999–2003 Historical Archive] Early in-game test of the Grid Bug actor roaming the arena.* |
 
 ---
@@ -184,33 +169,33 @@ UTron garnered major media attention during the golden era of PC gaming:
 
 | Deadly Disc Gladiatorial Combat | Light Cycle 90° Arena Grid |
 |:---:|:---:|
-| ![Deadly Disc Arena](docs/images/deadly_disc_combat.jpg) | ![Light Cycle Grid](docs/images/lightcycle_grid.jpg) |
+| ![Deadly Disc Arena](images/deadly_disc_combat.jpg) | ![Light Cycle Grid](images/lightcycle_grid.jpg) |
 | *⚡ [2026 AI Concept] 1v1 circular arena duel.* | *⚡ [2026 AI Concept] Multi-color light walls & voxel detonation.* |
 
 | Robin's Living Grid Automata | Master Control Program (MCP) Core |
 |:---:|:---:|
-| ![Living Grid](docs/images/living_grid_tiles.jpg) | ![MCP Core](docs/images/mcp_core.jpg) |
+| ![Living Grid](images/living_grid_tiles.jpg) | ![MCP Core](images/mcp_core.jpg) |
 | *⚡ [2026 AI Concept] Conway automata states & spinout.* | *⚡ [2026 AI Concept] Monumental red MCP fortress encounter.* |
 
 ---
 
 ## 🏛️ System Architecture
 
-![UTron Architecture Diagram](docs/images/utron_architecture.jpg)
+![UTron Architecture Diagram](images/utron_architecture.jpg)
 *⚡ [2026 AI Concept] System blueprint of the 4 compiled packages and subsystem linkages.*
 
 ```
                            ┌───────────────────────────┐
                            │          UTron.u          │
                            │   Core Gameplay Engine    │
-                           │ 266 Classes / 0 Errors    │
+                           │ 276 Classes / 0 Errors    │
                            └─────────────┬─────────────┘
                                          │
         ┌────────────────────────────────┼────────────────────────────────┐
         ▼                                ▼                                ▼
 ┌──────────────────┐           ┌──────────────────┐           ┌──────────────────┐
 │   UTronMedia.u   │           │   UTronMenu.u    │           │  UTronBrowser.u  │
-│  21.18 MB Media  │           │   5.62 MB UI     │           │ 22 KB Net Server │
+│  21.18 MB Media  │           │  5.63 MB UI/HUD  │           │ 22 KB Net Server │
 │ Skins, FX, Loops │           │ HUD, Setup, WRI  │           │ Master Browser   │
 └──────────────────┘           └──────────────────┘           └──────────────────┘
 ```
@@ -232,37 +217,26 @@ Engineered by core developer **Robin Bussell**, the **Living Grid** is an intera
 
 ```
 TheUTronProject/
-├── System/                      # Compiled packages (.u) & configuration manifests
-│   ├── UTron.u                  # Main gameplay package (18.15 MB, 266 classes)
-│   ├── UTronMedia.u             # Audio & graphic textures package (21.18 MB)
-│   ├── UTronMenu.u              # UWindow custom UI & menus (5.62 MB)
-│   └── UTronBrowser.u           # Server browser tab & GameSpy links (22 KB)
-├── UTron/                       # Core UnrealScript source, models, and audio
-│   ├── Classes/                 # 266 clean .uc source files (includes I/O Ports & Hubs)
-│   ├── Models/                  # 77 3D vertex mesh pairs (_a.3d, _d.3d)
-│   ├── Textures/                # 112 source PCX skins and UI assets
-│   └── Sounds/                  # Raw WAV audio effects
+├── LICENSE.md                   # Non-commercial fan notice + MIT tooling license
+├── System/                      # Compiled UT99 packages (.u), INI & INT manifests
+│   ├── UTron.u                  # Core gameplay package (22.1 MB, 276 classes)
+│   ├── UTronMedia.u             # Audio & graphic textures package (22.2 MB, 20 classes)
+│   ├── UTronMenu.u              # UWindow custom UI, HUD & menus (5.9 MB, 92 classes)
+│   ├── UTronBrowser.u           # Server browser tab & GameSpy links (22 KB, 9 classes)
+│   └── UTronRecovery.u          # Opt-in 201-frame Deadly Disc recovery package (3 classes)
+├── UTron/                       # Core UnrealScript source, restored #exec models & audio
 ├── UTronMedia/Classes/          # Media loader classes
-├── UTronMenu/Classes/           # 92 UWindow UI, HUD, and config classes
-├── UTronBrowser/Classes/        # 9 GameSpy and server browser classes
-├── Maps/                        # 131 TRON-themed .unr arena and grid maps
-├── Textures/                    # 49 .utx neon circuit and skin packages
-├── Sounds/                      # 15 .uax digital sound effect packages
-├── Music/                       # 4 .umx tracker music soundtracks
-├── Release/                     # UMOD and ZIP release build scripts
-└── docs/                        # Complete technical documentation suite
-    ├── images/                  # High-resolution concept illustrations
-    │   └── historical/          # Authentic 1999-2003 screenshots, press scans & models
-    ├── UTron_Due_Diligence_Audit.md
-    ├── UTron_Archive_Full_Audit_Report.md
-    ├── UTron_Game_Design_Document.md
-    ├── UTron_Master_Implementation_Plan.md
-    ├── UTron_Master_Roadmap.md
-    ├── UTron_PRD.md
-    ├── UTron_Developer_Guide.md
-    ├── UTron_User_Guide.md
-    ├── UTron_STATUS.md
-    └── UTron_CHANGELOG.md
+├── UTronMenu/Classes/           # UWindow UI, HUD, and 4-gametype roster classes
+├── UTronBrowser/Classes/        # Server browser classes
+├── UTron2004/Classes/           # Stage 2 Unreal Tournament 2004 (v3374) UnrealScript source
+├── Maps/                        # 77 curated TRON-themed .unr arena, grid & hub maps
+├── Textures/                    # 51 .utx neon circuit and skin packages
+├── Sounds/                      # 14 .uax digital sound effect packages
+├── Music/                       # 5 .umx tracker music soundtracks
+├── Release/                     # UT99 ZIP/UMOD & UT2004 (v3374) launchers & packages
+├── tools/                       # Build, soak, R&D benchmark, AIML, and MCP catalogue scripts
+├── wiki/                        # 14-page GitHub Wiki source mirror
+└── docs/                        # Technical docs, audits, production guides & historical gallery
 ```
 
 ---

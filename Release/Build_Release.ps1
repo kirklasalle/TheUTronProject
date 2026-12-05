@@ -33,7 +33,7 @@ $Manifest = [ordered]@{
     'Sounds'   = @('Sounds\*.uax')
     'Music'    = @('Music\*.umx')
     '.'        = @('Release\UT99\*.bat')
-    'Help\UTron' = @('README.md', 'docs\*.md')
+    'Help\UTron' = @('LICENSE.md', 'README.md', 'docs\*.md')
 }
 # The root README is canonical; docs\README.md is a copy of it.
 $Exclude = @('docs\README.md')
