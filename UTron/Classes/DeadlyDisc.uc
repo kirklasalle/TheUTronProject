@@ -406,6 +406,8 @@ function Actor CheckTarget()
      if(bdebug) log(" *disc* checktarget called");
      PawnOwner = Pawn(Owner);
      bPointing = false;
+     if ( Owner == None || PawnOwner == None )
+          return None;
      if ( Owner.IsA('PlayerPawn') )
      {
           GetAxes(PawnOwner.ViewRotation,X,Y,Z);
@@ -565,6 +567,7 @@ state Pickup
 
  simulated function   beginstate()
  {
+    Super.BeginState();
     PlayAnim('Select2');//======testing
     //get rid of flying disc if weapon tossed (when player dies forinstance)
     if(disc !=none) disc.destroy();
@@ -577,6 +580,13 @@ auto simulated State idle
 {
 simulated function Timer()
      {
+          if ( Owner == None || Pawn(Owner) == None )
+          {
+               SetTimer(0.0, false);
+               if ( Role == ROLE_Authority )
+                    GotoState('Pickup');
+               return;
+          }
           //log(" *disc* timer called ");
           gridsnapr=gridsnap(pawn(owner).FindInventoryType(class'gridsnap'));
           if(GridSnapr!=none && utrontournamentpickup(GridSnapr).dockslot!=-1)
@@ -643,6 +653,12 @@ simulated function Timer()
 
 
 Begin:
+     if ( Owner == None || Pawn(Owner) == None )
+     {
+          if ( Role == ROLE_Authority )
+               GotoState('Pickup');
+          stop;
+     }
      if(bdebug ) log("**disc** entering idle state");
      playidleanim();
      disable('animend');

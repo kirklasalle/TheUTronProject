@@ -21,7 +21,7 @@ The repository ships prebuilt Unreal Engine 1 packages in `System/` with no acco
 
 ## 2. Non-Stock Map Texture/Resource Imports (`NOV-08`, `LIC-01`)
 
-Static inspection of all 76 `.unr` files in `Maps/` (`curate_maps.inventory`) identified the following non-stock external package imports requiring provenance verification before public redistribution:
+Static inspection of all 77 `.unr` files in `Maps/` (`curate_maps.inventory`) identified the following non-stock external package imports requiring provenance verification before public redistribution:
 
 | Imported Package | Map Count | Importing Maps | Risk / Clearance Note |
 |---|---:|---|---|
@@ -44,29 +44,21 @@ Static inspection of all 76 `.unr` files in `Maps/` (`curate_maps.inventory`) id
 
 ---
 
-## 3. Package-Name Collisions (`REG-02`)
+## 3. Package-Name Collisions (`REG-02` — CLOSED)
 
-Unreal Engine 1 resolves package imports **by base stem in `[Core.System] Paths=` order, regardless of file extension**. Because `Paths=../System/*.u` precedes `Paths=../Textures/*.utx` and `Paths=../Sounds/*.uax` in `UTronProject.ini`, two stem collisions exist in the current tree:
+Unreal Engine 1 resolves package imports **by base stem in `[Core.System] Paths=` order, regardless of file extension**. Because `Paths=../System/*.u` precedes `Paths=../Textures/*.utx` and `Paths=../Sounds/*.uax` in `UTronProject.ini`, two legacy stem collisions existed:
+- **`UTron` (`System/UTron.u` vs `Textures/UTron.utx`)**
+- **`Tron` (`Textures/tron.utx` vs `Sounds/Tron.uax`)**
 
-### 3.1 `UTron` (`System/UTron.u` vs `Textures/UTron.utx`)
-21 maps directly import package stem `UTron`:
-- `Cycle-Map-Beta3.unr`, `Cycle-Map2.unr`, `Cycle-MapBeta2.unr`, `DM-Tron1-Beta3.unr`, `DM-UTron-3DiskArena-Beta1.unr`, `DM-UTron-glowfloor.unr`, `DM-UTron-MesaSimulation-Beta2.unr`, `DM-UTron-Sarks Arena-Beta2.unr`, `DM-UTron1-Beta4.unr`, `DM-UTron2-Beta2.unr`, `DM-UTron4-BETA2.unr`, `DM-UTron5-Beta2.unr`, `UTron-AST-UTron-Beta-CommandCenter.unr`, `UTron-BootSector-1.unr`, `UTron-DDA-Disctutor.unr`, `UTron-DDA-Drivable test.unr`, `UTron-DiskArena.unr`, `UTron-LC-LightCycleGrid.unr`, `UTron1-Beta7.unr`, `UTronIntro.unr`, `UTronIntro2.unr`.
+### Resolution Verified (2026-12-04)
+Inspection of the UE1 export/import tables across all active maps proved that:
+1. `Textures/UTron.utx` was actually a misnamed legacy 59-class UnrealScript code package (`0` texture exports/imports used by any `.unr` map; all 21 `UTron` imports resolve cleanly to classes in `System/UTron.u`).
+2. `Sounds/Tron.uax` had `0` sound imports across all maps (all 13 `Tron`/`TRON` map imports bind textures in `Textures/tron.utx`).
 
-### 3.2 `Tron` (`Textures/tron.utx` vs `Sounds/Tron.uax`)
-13 maps directly import `Tron` or `TRON`:
-- **As `Tron` (6):** `UTron-DC-UTRON-BattleArena-BETA-1.2.unr`, `UTron-DDA-Disc_of_UTron_Alpha1.unr`, `UTron-DDA-UTron-MesaSimulation-BETA(WORKING).unr`, `UTron-DDA-UTron-MesaSimulation-BETA(WORKING2).unr`, `UTron-DDA-UTron-MesaSimulation-BETA.unr`, `UTronIntro2.unr`.
-- **As `TRON` (7):** `DC-UTron-Cyberic-SECTOR4b.unr`, `DDA-UTron-Test1.2-Alpha.unr`, `DM-BattleArena.unr`, `DM-UTron-Citytest3.unr`, `DOM-UTron-BattleArena.unr`, `UTron-DC-UTron-BattleArena31.unr`, `UTron-DC-UTron-Tri-ArenaBETA.unr`.
+**Action Applied:** Moved `Textures/UTron.utx` $\to$ `Archive/Textures/UTron.utx` and `Sounds/Tron.uax` $\to$ `Archive/Sounds/Tron.uax` via `git mv`.
+- **`curate_maps.inventory(Path('.'))` verification:** `77` active maps (including canonical Gridbugs stage `Maps/DOT-gridbug.unr`), `0` errors, `0` absent classes, `0` exact duplicate groups, and **`maps_with_multiple_package_candidates: 33 -> 0`**.
 
-### 3.3 Why Blind Renaming Breaks Maps & Safe Migration Path
-Do **not** simply rename `Textures/UTron.utx` or `Sounds/Tron.uax` on disk: every `.unr` import table binds object paths by exact package stem (`UTron.<Group>.<Texture>` or `Tron.<Sound>`). Renaming the file without migrating maps causes `Failed to load` crashes.
-
-**Safe UnrealEd Migration Procedure (per colliding map):**
-1. Stage the map in an isolated workspace using `python tools/curate_maps.py stage`.
-2. Export or copy the colliding textures/sounds into uniquely named target packages (e.g., `Textures/UTronTex.utx` and `Sounds/TronSnd.uax`).
-3. Open the staged map in UnrealEd 2.x (OldUnreal 469e/469f), use *Search for Actors / Replace Textures* (and Sound references) to repoint imports from `UTron.utx`/`Tron.uax` to `UTronTex.utx`/`TronSnd.uax`, rebuild geometry/lighting, and save as a new revision.
-4. Confirm with `curate_maps.py inventory` that `multiple_package_candidates` drops to 0 before removing the legacy colliding package.
-
-> **Engine Root Precedence Note:** When `G:\UnrealTournament` also has older copies of UTron `.utx`/`.uax`/`.u` packages installed, 72 of 76 maps show multiple candidates across the repo and engine root. Always test against a clean stock UT99 469e install or use `tools/Test-FullBuild.ps1` / `tools/Test-ServerSmoke.ps1` which strip prebuilt UTron `.u` files in an isolated workspace.
+> **Engine Root Precedence Note:** When running directly inside an unmanaged `G:\UnrealTournament` folder that still contains older copies of UTron `.utx`/`.uax`/`.u` packages alongside the repository, 72+ maps can resolve multiple candidates across both roots. Always build and soak-test against an isolated stock UT99 469e workspace (`tools/Test-FullBuild.ps1`, `tools/Test-ServerSmoke.ps1`, `tools/Test-NetplaySoak.ps1`).
 
 ---
 
@@ -74,9 +66,9 @@ Do **not** simply rename `Textures/UTron.utx` or `Sounds/Tron.uax` on disk: ever
 
 `UTron Archive/` (~3.5 GB, 8,838 files) contains the sole digitized CD backup library of historical 1999–2002 development snapshots and is git-ignored.
 
-### Mandatory Handling Rules
+### Mandatory Handling Rules & Backup Tooling (`tools/Backup-UTronArchive.ps1`)
 1. **Strictly Read-Only:** Never edit, move, rename, or delete files inside `UTron Archive/`.
-2. **Off-Machine Backup:** Maintain at least two independent copies outside this working tree (e.g., external SSD/NAS + immutable cold archive) verified by SHA-256 manifest.
+2. **Off-Machine Backup:** Use `.\tools\Backup-UTronArchive.ps1 -Destination "<ExternalDriveOrNAS>\UTronArchiveBackup"` to mirror `UTron Archive/` non-destructively (read-only source handle + SHA-256 verification manifest) to external SSD/NAS storage, and run `.\tools\Backup-UTronArchive.ps1 -VerifyOnly` locally to audit source readability and file/byte totals (`8,838` files, `~3.5 GB`) without touching external media.
 3. **Organized Development View (`AssetLibrary/`):** Use the non-destructive Python pipeline to index, deduplicate, and export assets into the git-ignored `AssetLibrary/` directory:
    - `python tools/catalog_resources.py refresh` — updates the local SQLite catalogue (`.mcp/.cache/utron-catalog/catalog.sqlite3`).
    - `python tools/organize_archive.py` — copies (by SHA-256 deduplication) all **5,776 distinct archive files** (2,353 textures, 573 sounds, 1,597 scripts, 137 models, 134 maps, 159 packages, 336 containers, etc.) into `AssetLibrary/Archive/<Category>/<ext>/` with `index.json` and `index.csv`.

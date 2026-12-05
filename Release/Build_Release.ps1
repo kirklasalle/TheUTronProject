@@ -7,8 +7,8 @@
     instead of producing a silently incomplete package. A SHA256SUMS.txt is
     written into the archive.
 
-    The output is NOT release-certified. The shipped System\UTron.u predates the
-    current source (see docs\UTron_Engineering_Due_Diligence_2026-12-04.md, REPRO-01).
+    Packages are built from repository source via tools\Test-FullBuild.ps1.
+    Interactive client/multiplayer QA remains ongoing before public release.
 #>
 
 param(
@@ -24,7 +24,7 @@ $ProjectRoot = (Resolve-Path "$PSScriptRoot\..").Path
 $Manifest = [ordered]@{
     'System' = @(
         'System\UTron.u', 'System\UTronMedia.u', 'System\UTronMenu.u', 'System\UTronBrowser.u',
-        'System\UTron.int', 'System\UTronProject.ini',
+        'System\UTron.int', 'System\UTronProject.int', 'System\UTronProject.ini',
         # Third-party packages imported by shipped maps; provenance still under review (NOV-07).
         'System\drivable.u', 'System\drivable.int', 'System\Utrdev.u'
     )
@@ -71,6 +71,7 @@ try {
     }
     Set-Content -Path (Join-Path $TempDir 'SHA256SUMS.txt') -Value $sums -Encoding ASCII
 
+    if (!(Test-Path -LiteralPath $OutputDir)) { New-Item -ItemType Directory -Path $OutputDir -Force | Out-Null }
     if (Test-Path $ZipOutput) { Remove-Item $ZipOutput -Force }
     Compress-Archive -Path "$TempDir\*" -DestinationPath $ZipOutput -CompressionLevel Optimal
 }

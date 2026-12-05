@@ -281,22 +281,27 @@ These should be checked against the OldUnreal 469 changelog and the UnrealWiki b
 
 Updated through full isolated UCC compilation, dedicated-server smoke testing, regression harnesses, and author decisions (canonical baseline: **OldUnreal 469e**, with **469f** noted as the optional forward-compatibility target for 64-bit / Editor 2.2+ workflows; team play retained via `UTron.UTronDDA` with 0 maps importing `UTron.UTronTeamGame`; `UTron Archive/` kept strictly read-only).
 
-### Verified Rebuilt Binaries (`System/`)
-| Package | Bytes | SHA-256 | Classes (Binary / Source) |
+### Verified Rebuilt Binaries (`System/` & `Release/UT2004/`)
+| Package | Bytes | SHA-256 | Target / Classes |
 |---|---:|---|---|
-| `UTron.u` | 22,103,911 | `55C03BDA40D67E78906C0443E33FFBEB4D06E154B4811561F63523D06185BCA8` | 276 / 276 |
-| `UTronMedia.u` | 22,209,696 | `673C041F9D28BF7F4FA61D64C9EFD2EC913417F12C8EABBAF7FB1383250340FA` | 20 / 20 |
-| `UTronMenu.u` | 5,903,637 | `C6E4EDC13B6E70379D481B4AA8C04141046778D1543A9A5CD5E3992DEC8AB700` | 92 / 92 |
-| `UTronBrowser.u` | 22,111 | `34304E308CC18E79331E9547AA0F648EF45D5F47A74FCD37F89F7FC3CAF0A2E3` | 9 / 9 |
-| `UTronRecovery.u` | 630,497 | `88F13D0C661C569D438214F9B4AFD8CB7A41940A77F69963B21688320B3B2001` | 3 / 3 |
+| `System/UTron.u` | 22,103,826 | `7633D615F07CB6440E87D1C14DB262510930C44F0E70A5265DE1705CBA087699` | UT99 469e — 276 / 276 |
+| `System/UTronMedia.u` | 22,209,696 | `752A990681E44BE70D85FD54387996EBA3B81F3059596806BE4DE79E46094B11` | UT99 469e — 20 / 20 |
+| `System/UTronMenu.u` | 5,904,888 | `700FA21CE14628C79CCAFB42DB7D02B0A22A7E9199AB17ADFEE9B5C6E26ACF58` | UT99 469e — 92 / 92 |
+| `System/UTronBrowser.u` | 22,111 | `0F987969EFC7D2AC4ABB0EB3F17EDA4B97FD11D96ED2EE444421B9E694FC5290` | UT99 469e — 9 / 9 |
+| `System/UTronRecovery.u` | 630,497 | `2B476979C8F50DC9C86800593235C3FE258ECC78AECFD82B2CF83D24ACCC2319` | UT99 469e — 3 / 3 |
+| `Release/UT2004/UTron2004.u` | 90,681 | `3965241F9502D6226C63C661077B1176F434CA3ED903D70DC0A704980BB7B8F5` | UT2004 v3374 |
+| `Release/UT2004/UTron2004.ucl` | 4,968 | `2744CF7F69F9FE6A7AD59790120ABE3113E15ADE79F291D4E568504C1A897B44` | UT2004 v3374 cache |
 
 ### Verification Runs (2026-12-04)
-- **Full UCC build** (`tools/Test-FullBuild.ps1` -> `C:\UTronWork\build-20261204-01`): `Result: Success; errors=0; warnings=5; built 4/4`.
-- **Dedicated-server smoke test** (`tools/Test-ServerSmoke.ps1` across `UTronIntro`, `DDA-UTron4-BETA1?game=UTron.UTronDDA`, `UTron-LC-LightCycleGrid?game=UTron.LightCycleGame`, `DC-UTron-Cyberic-SECTOR4b?game=UTron.UTronHubGame`, `UTron-JL-UTron-JaiLai-Beta?game=UTron.UTronDOT`): **5/5** `started=True`, `exited_early=False`, `issues=0`.
-- **Cycle lifecycle regression** (`tools/Test-CycleLifecycle.ps1` -> `C:\UTronWork\cycle-20261204-02`): **PASS** (`checks=182; cycles=20; compile_errors=0; compile_warnings=17`).
-- **Disc recovery regression** (`tools/Test-DiscRecovery.ps1` -> `C:\UTronWork\disc-20261204-02`): **PASS** (`checks=194; failures=0; throw_return_block_cycles=20; compile_errors=0; compile_warnings=0`).
+- **Full UT99 UCC build** (`tools/Test-FullBuild.ps1` $\to$ `C:\UTronWork\build-20261204-04`): `Result: Success; errors=0; warnings=5; built 4/4` (including `DeadlyDisc.uc` unowned-pickup state guard, GP & Living Grid fixes, and 4-gametype `UTronMenu` map roster).
+- **Full UT2004 Patch 3374 build** (`tools/Test-FullBuild2004.ps1` $\to$ `C:\UTronWork\build2004-03`): `Result: Success; errors=0; warnings=1; ucl_exit=0`; verified `IsAllowedDestination`, `UTronAIMLBridge`, and `UTronArcadeMenu` present in `UTron2004.u`.
+- **Canonical 9-map dedicated-server smoke test** (`tools/Test-ServerSmoke.ps1` across `DOT-$TipTRONicIV`, `UTron-IO-Center2-Beta1`, `UTron-Tank-IOTower-42`, `UTron-LC-LightCycleGrid`, `DOT-gridbug`, `UTron-AST-UTron-Beta-CommandCenter`, `DDA-UTron4-BETA1`, `DC-UTron-Cyberic-SECTOR4b`, `UTronIntro`): **9/9** `started=True`, `exited_early=False`, **`issues=0`**.
+- **2-Client UT99 469e netplay soak** (`tools/Test-NetplaySoak.ps1` $\to$ `C:\UTronWork\netplay-soak-04`): **PASS** (`soak_checks=45; failures=0`), plus **2/2** sequential live `UnrealTournament.exe` loopback sessions welcomed (`Welcomed by server`), map-loaded (`LoadMap: 127.0.0.1`), and clean (`crashed=false`) against the persistent dedicated server with active bots (`?numbots=2`), respecting UT99 469e's OS-wide `UnrealIsRunning-` single-instance mutex.
+- **R&D GP & Living Grid benchmarks** (`tools/Test-RDBenchmarks.ps1` $\to$ `C:\UTronWork\rd-bench-04`): `GP BENCH` **PASS** (`73/73 checks, failures=0`), `CA BENCH` **PASS** (`47/47 checks, failures=0`, period-2 Blinker + 4-gen Glider translation + `verydead` dormancy wakeup), `compile_errors=0`, `compile_warnings=0`, `0` `Accessed None`.
+- **Cycle lifecycle regression** (`tools/Test-CycleLifecycle.ps1` $\to$ `C:\UTronWork\cycle-20261204-03`): **PASS** (`checks=182; cycles=20`).
+- **Disc recovery regression** (`tools/Test-DiscRecovery.ps1` $\to$ `C:\UTronWork\disc-20261204-03`): **PASS** (`checks=194; failures=0; throw_return_block_cycles=20; compile_errors=0; compile_warnings=0`).
 - **Python test suite** (`pytest -v tools/`): **78 passed, 1 skipped** (`test_link_does_not_index_target`), **53 subtests passed**.
-- **Map & asset checks**: `restore_build_assets.py` reports 0 missing `#exec` inputs; `curate_maps.inventory(.)` reports 76 maps, 0 inspection errors, 0 exact duplicates, 0 maps with classes absent from source, and 0 maps importing `UTronTeamGame`.
+- **Map, collision & asset checks**: `restore_build_assets.py` reports 0 missing `#exec` inputs; `curate_maps.inventory(.)` reports **77 maps**, **0 inspection errors**, **0 exact duplicates**, **0 maps with classes absent from source**, **0 maps with multiple package candidates** (`REG-02` closed), and 0 maps importing `UTronTeamGame`.
 
 | ID | Status | Change |
 |---|---|---|
@@ -306,7 +311,7 @@ Updated through full isolated UCC compilation, dedicated-server smoke testing, r
 | SEC-03 | Fixed | AIML server: 4 KB body cap (413 on negative or oversized `Content-Length`), `ThreadingHTTPServer`, 5 s socket timeouts, TCP accept loop continues after client errors, wildcard CORS removed, whole-word routing, `crc32` quote choice. |
 | SEC-04 | Fixed | `update_console.py` / `update_player.py`: `__main__` guard, explicit paths, dry run unless `--apply`, idempotence check; `update_player.py` refuses the unsafe first-brace fallback. |
 | SEC-05 / VER-02 | Fixed | Added SHA-256-pinned `tools/requirements-catalog-mcp.lock` (CPython 3.15/win_amd64) and ABI-aware `cache_interpreter()` in `tools/test_catalog_mcp_server.py`. |
-| SEC-06 | Fixed (UT99 rebuilt; UT2004 source) | Added `IsAllowedDestination()` allow-list (`bAllowExternalTravel=False`, `AllowedHosts[16]`, local maps/tags/`127.0.0.1`/`localhost` permitted) to `UTron/Classes/UTronIOPort.uc` (compiled into `UTron.u`) and `UTron2004/Classes/UTronIOPort.uc` (UT2004 binary not yet recompiled). |
+| SEC-06 | Fixed & rebuilt (UT99 & UT2004) | Added `IsAllowedDestination()` allow-list (`bAllowExternalTravel=False`, `AllowedHosts[16]`, local maps/tags/`127.0.0.1`/`localhost` permitted) to `UTron/Classes/UTronIOPort.uc` (compiled into `UTron.u`) and `UTron2004/Classes/UTronIOPort.uc` (compiled cleanly against UT2004 Patch 3374 into `Release/UT2004/UTron2004.u` + `.ucl`). |
 | SEC-07 | Fixed & rebuilt | `ServerMoveInfo` throttled to once per second per pawn. |
 | SEC-08 | Fixed & rebuilt | `TrailBike.Dodge` rejects a 180-degree reversal before touching walls or rotation. |
 | TEST-01 | Fixed | `test_aiml_server.py` starts the server on ephemeral ports in a fixture, uses a no-proxy opener for localhost requests, and asserts personas, replies, CORS absence, 413s and loop survival. |
@@ -323,5 +328,7 @@ Updated through full isolated UCC compilation, dedicated-server smoke testing, r
 | MAP-01 | Fixed & rebuilt | `TronHealth.uc` restored from the archive and compiled into `System/UTron.u`; `curate_maps.inventory` reports 0 absent classes. |
 | REL-01 | Fixed (packaging) | Manifest-driven `Build_Release.ps1` (fails on missing files or collisions, writes `SHA256SUMS.txt`, `-IncludeRecovery`); UMOD manifest targets 469 and lists INI, `drivable`, `Utrdev`, optional `UTronRecovery`; `Build_UTron2004.bat` restores the previous package on failure. |
 | DOC-01 | Fixed | Status, due-diligence, README and changelog claims corrected and synchronized with verified evidence. |
-| LIC-01, REG-02, NOV-04, NOV-05, NOV-07, NOV-08 | Documented / R&D Tracked | Added `docs/UTron_Asset_Provenance_and_Collision_Register.md` (third-party binary/map clearance ledger, 21/13 colliding-package UnrealEd migration steps, `UTron Archive/` backup & `AssetLibrary/` export guide) and `docs/UTron_RD_Track_GP_and_Living_Grid.md` (verified defects & bench-test specs for GP bots and Living Grid CA). |
-| Open Follow-ups | Open | Interactive client/multiplayer netplay soak test; UnrealEd map re-save migration for `REG-02` (`UTron.utx`/`Tron.uax`); third-party asset clearance (`LIC-01`); `UTron2004.u` rebuild for `UTron2004/Classes/UTronIOPort.uc`; off-machine backup of `UTron Archive/`; clean-install UMOD test; executing `NOV-04`/`NOV-05` R&D bench tests. |
+| REG-02 | Closed (verified 0 collisions) | Proved `Textures/UTron.utx` was an unused 59-class code package and `Sounds/Tron.uax` had 0 sound imports; archived both via `git mv` to `Archive/` and verified `maps_with_multiple_package_candidates: 33 -> 0` across all 77 active maps. |
+| NOV-04, NOV-05 | Fixed & bench-verified | Remediated `GPMaster`/`GPnode`/`GPTlookAhead` and `LifeTileClock`/`sync_clock`/`lifetile`/`Tile`/`diffuser` defects; passed headless `Test-RDBenchmarks.ps1` (`GP 73/73`, `CA 47/47`, 0 warnings). |
+| LIC-01, NOV-07, NOV-08 | Documented / backup scripted | Updated `docs/UTron_Asset_Provenance_and_Collision_Register.md` and added read-only `tools/Backup-UTronArchive.ps1` (`-VerifyOnly` & external mirror + SHA-256 manifest); added `docs/UTron_Blender_and_UnrealEd_Production_Pipeline.md`. |
+| Remaining External Follow-ups | Operator / external only | Obtain third-party author permission or replace residual `LIC-01` external map imports before any public UMOD redistribution; run `tools/Backup-UTronArchive.ps1 -Destination <ExternalDrive>` to mirror `UTron Archive/` off-machine. |

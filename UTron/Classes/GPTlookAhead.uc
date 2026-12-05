@@ -11,13 +11,13 @@ local actor a;
 local rotator rot;
 local float result;
  calls ++;
-rot =  mypawn.Rotation;
-Tracestart=mypawn.Location;
-Traceend=mypawn.Location+vector(rot)*10000;
-a = Trace(HitLoc, HitNorm, Traceend, TraceStart, True);
-//log(" ahead trace returns "$a);
-//log("level = "$level);
-if(a!=none && (a.IsA('wall')&& wall(a).traces(tracestart,hitloc))|| a == level)
+ if (mypawn == None)
+   return 0.0;
+ rot =  mypawn.Rotation;
+ Tracestart=mypawn.Location;
+ Traceend=mypawn.Location+vector(rot)*10000;
+ a = Trace(HitLoc, HitNorm, Traceend, TraceStart, True);
+ if(a!=none && ((a.IsA('wall') && wall(a).traces(tracestart,hitloc)) || a == level))
   result = (1-(vsize(HitLoc - TraceStart)/10000)); //far wall = 0 close wall = 1
  else result = 0;
 

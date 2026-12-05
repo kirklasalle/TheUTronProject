@@ -1,9 +1,9 @@
 # 🔷 UTron — Project Status Dashboard & Release Roadmap
 
-**Version:** 1.0.0-Beta.7  
+**Version:** 1.0.0-Beta.8  
 **Date:** 2026-12-04  
 **Owner & Lead Designer:** Kirk LaSalle (ViRTUAL INTERACTiVE)  
-**Platform Target:** Unreal Tournament (1999 / GOTY) under OldUnreal Engine v469e (canonical baseline; v469f supported as forward-compatibility target for 64-bit / Editor 2.2+ workflows)
+**Platform Targets:** UT99/GOTY (OldUnreal **469e** canonical baseline; **469f** forward-compatibility target) + UT2004 (OldUnreal **Patch 3374** Stage 2 port)
 
 ---
 
@@ -16,15 +16,20 @@ The **UTron Project** is a total conversion (TC) for *Unreal Tournament (1999)* 
 4. **UTron Redigitized:** An open-world RPG server-hub total conversion featuring living logic tiles, NPC quest dialogue, and the short-film storyline of the I/O pipeline digitizer escape.
 
 ### Current Verified Technical Baseline (2026-12-04)
-- **Canonical Target & Team Game:** OldUnreal **v469e** is the canonical UT99 baseline (`v469f` noted as forward-compatibility target). Team play remains active via `UTron.UTronDDA` (`TeamGamePlus` subclass; 0 maps import legacy `UTronTeamGame`).
-- **Full-Source UnrealScript Rebuild (`REPRO-01`):** Missing `#exec` inputs restored via `tools/restore_build_assets.py` (0 remaining missing inputs) and compiled cleanly in an isolated workspace (`tools/Test-FullBuild.ps1`: **0 errors, 5 warnings, 4/4 packages built**). Verified package SHA-256 hashes in `System/`:
-  - `UTron.u`: `55C03BDA40D67E78906C0443E33FFBEB4D06E154B4811561F63523D06185BCA8` (276/276 classes)
-  - `UTronMedia.u`: `673C041F9D28BF7F4FA61D64C9EFD2EC913417F12C8EABBAF7FB1383250340FA` (20/20 classes)
-  - `UTronMenu.u`: `C6E4EDC13B6E70379D481B4AA8C04141046778D1543A9A5CD5E3992DEC8AB700` (92/92 classes)
-  - `UTronBrowser.u`: `34304E308CC18E79331E9547AA0F648EF45D5F47A74FCD37F89F7FC3CAF0A2E3` (9/9 classes)
-  - `UTronRecovery.u`: `88F13D0C661C569D438214F9B4AFD8CB7A41940A77F69963B21688320B3B2001` (3/3 classes)
-- **Headless Server & Regression Suites:** `Test-ServerSmoke.ps1` passed **5/5** core maps (`issues=0`); `Test-CycleLifecycle.ps1` passed (**182 checks, 20 cycles**); `Test-DiscRecovery.ps1` passed (**194 checks, 20 cycles, 0 compile errors/warnings**); `pytest -v tools/` passed (**78 passed, 1 skipped, 53 subtests passed**). Interactive GUI client and multiplayer netplay soak testing remain pending.
-- **Map & Asset Registers:** 76 active maps in `Maps/` (`0` inspection errors, `0` duplicates, `0` classes absent from source). See [Due-Diligence Report](docs/UTron_Engineering_Due_Diligence_2026-12-04.md), [Provenance & Collision Register](docs/UTron_Asset_Provenance_and_Collision_Register.md), and [GP & Living Grid R&D Track](docs/UTron_RD_Track_GP_and_Living_Grid.md).
+- **Canonical Target & Team Game:** OldUnreal **v469e** is the canonical UT99 baseline (`v469f` forward-compatibility target), paired with **UT2004 v3374** Stage 2 binaries. Team play remains active via `UTron.UTronDDA` (`TeamGamePlus` subclass; 0 maps import legacy `UTronTeamGame`).
+- **Full-Source Rebuilds (`REPRO-01`):**
+  - UT99 packages rebuilt cleanly in isolated workspace (`tools/Test-FullBuild.ps1`: **0 errors, 5 warnings, 4/4 packages built**) + `DeadlyDisc.uc` unowned-pickup fix + `UTronMenu` canonical 4-gametype roster.
+  - UT2004 (`tools/Test-FullBuild2004.ps1` against OldUnreal Patch 3374) rebuilt cleanly (`0 errors, 1 warning, ucl_exit=0`) with `SEC-06` `UTronIOPort.IsAllowedDestination`, `UTronAIMLBridge`, and `UTronArcadeMenu`.
+  - Verified package SHA-256 hashes (`System/` & `Release/UT2004/`):
+    - `UTron.u`: `7633D615F07CB6440E87D1C14DB262510930C44F0E70A5265DE1705CBA087699` (276/276 classes)
+    - `UTronMedia.u`: `752A990681E44BE70D85FD54387996EBA3B81F3059596806BE4DE79E46094B11` (20/20 classes)
+    - `UTronMenu.u`: `700FA21CE14628C79CCAFB42DB7D02B0A22A7E9199AB17ADFEE9B5C6E26ACF58` (92/92 classes)
+    - `UTronBrowser.u`: `0F987969EFC7D2AC4ABB0EB3F17EDA4B97FD11D96ED2EE444421B9E694FC5290` (9/9 classes)
+    - `UTronRecovery.u`: `2B476979C8F50DC9C86800593235C3FE258ECC78AECFD82B2CF83D24ACCC2319` (3/3 classes)
+    - `UTron2004.u`: `3965241F9502D6226C63C661077B1176F434CA3ED903D70DC0A704980BB7B8F5` (UT2004 v3374)
+    - `UTron2004.ucl`: `2744CF7F69F9FE6A7AD59790120ABE3113E15ADE79F291D4E568504C1A897B44`
+- **Automated Verification & Netplay Soak:** `Test-ServerSmoke.ps1` passed **9/9** canonical maps (`issues=0`, including `DOT-gridbug`); `Test-NetplaySoak.ps1` passed **45/45** checks + **2/2** live sequential `UnrealTournament.exe` loopback clients welcomed & map-loaded (`?numbots=2` replication); `Test-RDBenchmarks.ps1` passed **GP BENCH (73/73)** and **CA BENCH (47/47)** with `0` `Accessed None`; `Test-CycleLifecycle.ps1` passed (**182 checks, 20 cycles**); `Test-DiscRecovery.ps1` passed (**194 checks, 20 cycles, 0 compile errors/warnings**); `Release/Build_Release.ps1` verified `163.64 MB` archive + `SHA256SUMS.txt`; `pytest -v tools/` passed (**78 passed, 1 skipped, 53 subtests passed**).
+- **Map, Asset & Production Guides:** **77 active maps** in `Maps/` (`0` inspection errors, `0` duplicates, `0` absent classes, `0` package-stem collisions after `REG-02` cleanup). See [Due-Diligence Report](docs/UTron_Engineering_Due_Diligence_2026-12-04.md), [Provenance & Collision Register](docs/UTron_Asset_Provenance_and_Collision_Register.md), [GP & Living Grid R&D Track](docs/UTron_RD_Track_GP_and_Living_Grid.md), and [Blender & UnrealEd Production Pipeline](docs/UTron_Blender_and_UnrealEd_Production_Pipeline.md).
 - **HUD Frame Resolution Scaling:** Re-engineered with responsive 5x4 responsive grid geometry ($\text{TileW}=\frac{\text{ClipX}}{5.0}, \text{TileH}=\frac{\text{ClipY}}{4.0}$) with `Canvas.DrawTile()`, guaranteeing pixel-flush alignment across 1080p, 1440p, 4K, and ultrawide displays.
 - **UI & Menu Streamlining:** Eliminated rogue radar mutator overlap and bypassed intrusive legacy speech/waiting-room popup windows in `UTronDDA.uc`.
 - **Deadly Disc Weapon System:** Guaranteed default provisioning across all gametypes, clean encroachment-free spawning, official `DiscAmmo` registration, predictive lock-on, shield blocking, and derez body dissolution.
@@ -61,46 +66,31 @@ flowchart TD
 
 ---
 
-## 3. The Essentials Map List for Development & Release
+## 3. Canonical 4-Gametype Map Architecture (`UTronMenu` Enforced Roster)
 
-The repository currently contains 131 `.unr` maps, of which **34 exact SHA-256 duplicate groups** account for 52 redundant files. The map catalog has been curated down to an **Essentials Map List** organized across the four core product lanes:
+The repository has been curated to **77 unique `.unr` maps** (`0` inspection errors, `0` exact duplicates, `0` package collisions), organized across the **4 canonical product lanes**:
 
-### Lane 1: UTron Arcade (Classic 4-Stage Tron Arcade)
-| Stage / Environment | Map Name | Size | SHA-256 (Prefix) | Role & Status |
+### Lane 1: UTron Arcade Classic (`UTron.UTronArcadeClassic`) — **5 Maps** (1 I/O Tower Portal Hub + 4 Arcade Disciplines)
+| Stage / Discipline | Map Name | Size | SHA-256 (Prefix) | Role & Verified Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Stage 1: Light Cycles** | `UTron-LC-LightCycleGrid.unr` | 407 KB | `ad7ff22e` | **Flagship Arena:** Clean tournament-sized vector grid arena. Verified working. |
-| **Stage 1 (Compact)** | `Cycle-Map-Beta3.unr` | 42 KB | `2e026188` | Fast high-intensity speed grid. Verified working. |
-| **Stage 2: Tanks** | `UTron-Tank-IOTower-42.unr` | 878 KB | `bda8ad82` | **Flagship Tank Maze:** Recognizers patrol above an intricate circuit labyrinth. |
-| **Stage 3: Gridbugs** | `Gridbug-Sector1.unr` (Brush Stage) | TBD | Custom | Swarm survival arena with procedural bug spawning. |
-| **Stage 4: MCP Core Boss** | `AS-Tron-Command-Center.unr` | 1.02 MB | `49718d66` | **Flagship Boss Level:** Assault the rotating MCP shield cone and destroy Sark's post. |
+| **I/O Tower 4-Portal Hub** | `UTron-IO-Center2-Beta1.unr` | 357 KB | `085c99fe` | Central 4-portal selector hub connecting the 4 classic arcade sub-games. |
+| **Game 1: Battle Tanks** | `UTron-Tank-IOTower-42.unr` | 878 KB | `bda8ad82` | Canonical Tank Maze with patrolling Recognizers and circuit corridors. |
+| **Game 2: Light Cycles** | `UTron-LC-LightCycleGrid.unr` | 407 KB | `ad7ff22e` | Canonical 90-degree orthogonal Light Cycle vector arena. |
+| **Game 3: The Spiders (Gridbugs)** | `DOT-gridbug.unr` | 430 KB | `55fc8229` | Restored Gridbug swarm arena (`40` `UTron.Gridbug` actors, `8` `PlayerStart`s). |
+| **Game 4: MCP Barrier** | `UTron-AST-UTron-Beta-CommandCenter.unr` | 2.09 MB | `f57fc396` | MCP Core & Sark Command Center assault arena. |
 
-### Lane 2: Discs of UTron Arcade
-| Stage / Environment | Map Name | Size | SHA-256 (Prefix) | Role & Status |
+### Lane 2: Discs of UTron Arcade (`UTron.UTronDOT`) — **1 Map**
+| Stage / Environment | Map Name | Size | SHA-256 (Prefix) | Role & Verified Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Platform Void Chasm** | `DOT-Discs_OF_UTron2002.unr` | 936 KB | `33bddbd0` | **Flagship DOT:** Multi-tiered floating elevator rings over the digital abyss. Repaired. |
-| **Advanced Moving Rings**| `DOT-$TipTRONicIV.unr` | 690 KB | `271b30d4` | Dynamic oscillating platform arena with energy hazards. |
-| **Sark Boss Battle** | `DM-Discs_Of_Tron.unr` | 1.01 MB | `c9cab44a` | Sark boss encounter platform arena with high spectator ramparts. |
-| **Jai-Lai Cestus Arena** | `JL-UTron-JaiLai-BETA1.unr` | 141 KB | `b1f9fd6e` | Curved high-velocity wall-ricochet arena for Jai-Lai projectile combat. |
+| **Discs of UTron Arena** | `DOT-$TipTRONicIV.unr` | 690 KB | `271b30d4` | Exclusive canonical DOT map (`43` moving ring `Mover`s, `11` `PlayerStart`s, `0` external deps). |
 
-### Lane 3: Deadly Disc Arena (DDA Gladiator Combat)
-| Arena Type | Map Name | Size | SHA-256 (Prefix) | Role & Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Grand Face Arena** | `DDA-UTRON-Face.unr` | 1.76 MB | `9634413a` | **Flagship Arena:** Iconic colosseum centered around the giant neon face of Tron. |
-| **Tournament Standard** | `DDA-UTron4-BETA1.unr` | 123 KB | `a7c667c5` | Clean tournament geometry; default map for `Launch_UTron_DDA_DiscCombat.bat`. |
-| **Sark's Colosseum** | `DM-UTron-Sarks Arena-Beta2.unr` | 244 KB | `679c8274` | Intimate, high-intensity circular gladiator ring. |
-| **Multi-Tiered Arena** | `DM-UTron3-BETA1.unr` | 2.25 MB | `d2593348` | Massive multi-floor digital fortress with ramps and bounce pads. |
-| **Hazard Arena** | `DM-UTron5-Beta2.unr` | 1.18 MB | `c66f4fb2` | Advanced environmental energy fields and disintegrator drops. |
-| **Tri-Concentric Rings** | `UTron-DC-UTron-Tri-ArenaBETA.unr` | 1.86 MB | `5e96d081` | Three interlocking circular combat rings for high-player-count matches. |
-| **Classic Heritage Arena**| `UTron1-Beta7.unr` | 1.27 MB | `23ad60ea` | Canonical original arena restored via `Tronmatch.uc`. |
+### Lane 3: Deadly Disc Arena (`UTron.UTronDDA`) — **Open Community & Mapper Roster**
+Team & free-for-all disc combat (`TeamGamePlus` subclass); supports all `DDA-*`, `DM-*`, `DOM-*`, and mapper-created disc arenas (`DDA-UTRON-Face.unr`, `DDA-UTron4-BETA1.unr`, `DM-UTron-Sarks Arena-Beta2.unr`, `DM-UTron3-BETA1.unr`, `DM-UTron5-Beta2.unr`, `UTron-DC-UTron-Tri-ArenaBETA.unr`, `UTron1-Beta7.unr`, plus custom mapper maps).
 
-### Lane 4: UTron Redigitized (Open-World / Hub / Story Quest)
-| Environment | Map Name | Size | SHA-256 (Prefix) | Role & Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Cyberic City Hub** | `DC-UTron-Cyberic-SECTOR4b.unr`| 2.67 MB | `c7800fc3` | **Flagship Open World:** Living logic tiles, vendor terminals, city buildings, I/O ports. |
-| **I/O Tower & Escape** | `UTron-BootSector-1.unr` | 1.29 MB | `1ebcfad7` | Boot sector hub connecting to the I/O pipeline digitizer escape route. |
-| **I/O Pipeline Facility** | `UTron-IO-Center2-Beta1.unr` | 357 KB | `085c99fe` | High-security terminal where the portable digitizer is acquired. |
-| **Digital Outlands** | `DM-UTron-MesaSimulation-BETA3.unr`| 649 KB | `61664fab` | Vast open terrain beyond the city perimeter for vehicle exploration. |
-| **Intro Cinematic** | `UTronIntro.unr` | 82 KB | `240da874` | Title fly-through sequence with neon vector logo display. |
+### Lane 4: UTron Redigitized (`UTron.UTronRedigitized`) — **Separate Single-Player / Co-Op RPG Storyline**
+Tied to Kirk LaSalle's short film *Tron Re-Digitized*, featuring the 5-stage quest progression in `UTronQuestManager.uc`:
+1. `REDIG_01` (*The Portable Digitizer*) $\to$ 2. `REDIG_02` (*Securing The Apex Digitron* cyber sports car) $\to$ 3. `REDIG_03` (*Corridor Transit*) $\to$ 4. `REDIG_04` (*I/O Pipeline Breach*) $\to$ 5. `REDIG_05` (*Escape to the Real World*).
+Core environments include `DC-UTron-Cyberic-SECTOR4b.unr` (City Hub + Living Logic Tiles + AIML NPCs + I/O Ports), `UTron-BootSector-1.unr`, `DM-UTron-MesaSimulation-BETA3.unr`, and `UTronIntro.unr`.
 
 ---
 

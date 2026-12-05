@@ -76,7 +76,7 @@ playedvbots = g1.stats.gameswonVbots + g1.stats.gameslostVbots;
 if( playedVhumans ==0 ) playedVHumans=1;   // to avoid divide by zeros
 if( playedVbots ==0) playedVbots=1;
 
-result = (g1.stats.gameswonVbots / playedvbots) + 2 * (g1.stats.gameswonVhumans / playedVhumans) ;
+result = (g1.stats.gameswonVbots / playedvbots) + 2 * (g1.stats.gameswonVhumans / playedVhumans) + FMin(0.25, g1.stats.timespentplaying * 0.001);
 g1.rank=result;
 
 return(result);
@@ -193,8 +193,8 @@ function breednewpool()
         crossover(breeders[i],breeders[j],pool[272+j+i*16],pool[273+j+i*16]);
 
 
-  // throw in a few mutations  each too
-  for(i=1;i<16;i++)
+  // throw in a few mutations each too
+  for(i=0;i<16;i++)
     {
      pool[512+i]=mutate(breeders[i]);
      pool[528+i]=mutate(breeders[i]);
@@ -215,29 +215,25 @@ function breednewpool()
 
 function sortgenes()
 {
-  // yeah, I know, bubblesorts are just sooooo n000b :-)
   local int i,j;
 
   for(i=0;i<599;i++)
-    for(j=0;j<(599-i);J++)
-        if(eval(pool[i+1]) > eval(pool[i])) swap(i,i+1);
+    for(j=0;j<(599-i);j++)
+        if(eval(pool[j+1]) > eval(pool[j])) swap(j,j+1);
 
 }
 
 function crossover( gene g1, gene g2, out gene g3, out gene g4)
 {
-local int n1,n2,nb1,nb2;
+local int n1,n2,tmpIdx;
 local int nc1,nc2;
 local string s1,s2;
-local gpnode root1,root2,root3,root4,sub1,sub2, node1, node2;
+local gpnode root1,root2, node1, node2, tmpParent;
 
 // build up trees to work with
-log(" crossover: building trees ");
 root1=spawn(class'gpnode');
 root2=spawn(class'gpnode');
 
-log("code string1 ="$g1.code);
-log("code string2 ="$g2.code);
 root1.ReadFromString(g1.code);
 root2.ReadFromString(g2.code);
 
@@ -245,37 +241,30 @@ root2.ReadFromString(g2.code);
 root1.CountNodes(nc1);
 root2.CountNodes(nc2);
 
-log(" crossover: nodes counted in tree 1 = "$nc1);
-log(" crossover: nodes counted in tree 2 = "$nc2);
-// select a coupleof nodes at random
-
-n1 = rand(nc1-1)+2;
-
-n2 = rand(nc2-1)+2;
-
-log(" Crossover point 1 = "$n1);
-log(" CRossover point 2 = "$n2);
-
-node1 = root1.findnode(n1);
-node2 = root2.findnode(n2);
-
-log(" crossover node on tree1 = "$node1);
-log(" crossover node on tree2 = "$node2);
-//swap over subtrees
-
-node1.parent.children[node1.childnum]=node2;
-node2.parent.children[node2.childnum]=node1;
+if (nc1 >= 2 && nc2 >= 2)
+{
+    n1 = rand(nc1-1)+2;
+    n2 = rand(nc2-1)+2;
+    node1 = root1.findnode(n1);
+    node2 = root2.findnode(n2);
+    if (node1 != None && node1.parent != None && node2 != None && node2.parent != None)
+    {
+        tmpParent = node1.parent;
+        tmpIdx = node1.childnum;
+        node1.parent.children[node1.childnum] = node2;
+        node2.parent.children[node2.childnum] = node1;
+        node1.parent = node2.parent;
+        node1.childnum = node2.childnum;
+        node2.parent = tmpParent;
+        node2.childnum = tmpIdx;
+    }
+}
 
 // write out new strings
 root1.WriteToString(s1);
 root2.WriteToString(s2);
 
-log(" after crossover tree1 ="$s1);
-log(" after crossover tree2 ="$s2);
-
 // kill orphans
-
-
 root1.prune(); root1.destroy();
 root2.prune(); root2.Destroy();
 
@@ -284,10 +273,8 @@ initfitstats(g3);
 initfitstats(g4);
 
 // assign new code strings
-
 g3.code=s1;
 g4.code=s2;
-// the end!
 }
 
 function gene mutate( gene g1)
@@ -304,32 +291,27 @@ function gene mutate( gene g1)
 
  // grow tree from gene
  root1=spawn(class'gpnode');
- log(" mutate called, original string ="$g1.code);
  root1.ReadFromString(g1.code);
 
  // find out how many nodes are in the tree we're mutating
-
  root1.countnodes(numnodes);
- nodenum=rand(numnodes-1)+2;
- //log(" node number ="$nodenum);
- // get reference to target node
+ if (numnodes < 2)
+   nodenum = 1;
+ else
+   nodenum = rand(numnodes-1)+2;
 
  target=root1.findnode(nodenum);
-
- log("target node ="$target);
- // clear subtree
- target.prune();
-
- // grow new subtree
- target.RandomGrow(target.depth,maxdepth);
+ if (target != None)
+ {
+   target.prune();
+   target.RandomGrow(target.depth,maxdepth);
+ }
 
  // write out new tree
-root1.WriteToString(result.code);
- log("new code ="$result.code);
-// clean up
-
-root1.prune();
-root1.Destroy();
+ root1.WriteToString(result.code);
+ // clean up
+ root1.prune();
+ root1.Destroy();
 
 return(result);
 }

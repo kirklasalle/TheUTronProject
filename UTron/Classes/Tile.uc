@@ -66,7 +66,7 @@ function neighbourscan()
  num_neighbours=0;
   // scan for neighbours in area and collect them into array
   foreach RadiusActors(   class 'tile', Nearby ,SearchRadius)
-         if(nearby != self)
+         if(nearby != self && num_neighbours < 26)
             {
               neighbours[num_neighbours]=nearby;
               num_neighbours ++;

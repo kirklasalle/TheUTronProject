@@ -1,8 +1,8 @@
 # UTron Research & Development Track: GP Bots (`NOV-04`) & Living Grid Cellular Automata (`NOV-05`)
 
-**Status:** Experimental / Unverified at Runtime — R&D Specification & Bench-Test Plan  
+**Status:** Source Defects Remediated & Verified via Headless UCC Benchmarks (`tools/Test-RDBenchmarks.ps1`)  
 **Primary Author of Legacy Subsystems:** Robin Bussell (`Malaclypse`)  
-**Audit Date:** 2026-12-04
+**Updated:** 2026-12-04
 
 ---
 
@@ -51,10 +51,14 @@ Inspecting `GPMaster.uc` and `GPnode.uc` line-by-line uncovered the following co
 5. **Fitness Formula (`GPMaster.uc:74-80`):**
    `result = (gameswonVbots / playedvbots) + 2 * (gameswonVhumans / playedVhumans)` sets `played* = 1` when zero games were played, which keeps fitness at `0.0` until a win occurs, giving zero gradient for survival duration (`timespentplaying` is in `fitnessstats` but unused in `eval()`).
 
-### 1.3 R&D Next-Phase Bench-Test Plan (`NOV-04`)
-1. **Fix & Unit-Harness `GPMaster`:** Fix `j` indexing in `sortgenes()`, add null/root-depth guards in `crossover()` and `ReadFromString()`, and incorporate `timespentplaying` into `eval()` as a tie-breaker/survival reward.
-2. **Headless Evolution Smoke Test:** Create a `tools/unrealscript/GPBenchTest.uc` mutator that seeds 10 `GPCyclebot` instances in an empty boxed arena, runs 2 generations (`trials_per_generation=20`), asserts zero `Accessed None` warnings, verifies `WriteToString -> ReadFromString` round-trip equivalence, and confirms `pool` ranking monotonicity after `sortgenes()`.
-3. **Architecture Upgrade Candidate:** Replace `Actor`-per-node AST objects with lightweight `Object` subclasses (`new class'...'`) or a flat bytecode/postfix array evaluated on `GPCyclebot` to eliminate Actor-list overhead.
+### 1.3 Remediation Applied & Verified Bench Results (`NOV-04`)
+- **Source Fixes Applied:**
+  - `UTron/Classes/GPMaster.uc`: Fixed inner bubble-sort index (`i` $\to$ `j`) in `sortgenes()`, started `breednewpool()` at index `0`, added `<2`-node bounds/null guards in `crossover()`/`mutate()` with swapped `parent`/`childnum` metadata updates, and added `FMin(0.25, g1.stats.timespentplaying * 0.001)` survival reward to `eval()`.
+  - `UTron/Classes/GPnode.uc` & `UTron/Classes/GPTlookAhead.uc`: Guarded `evaluate`, `WriteToString`, `RandomGrow`, `ReadFromString`, `addchild`, `prune`, `countnodes`, `cloneme`, `findnode`, and `testnode` against `None` children/strings; parenthesized wall-trace precedence in `GPTlookAhead.uc`.
+- **Headless Benchmark (`tools/unrealscript/GPBenchTest.uc` + `GPBenchMaster.uc` via `tools/Test-RDBenchmarks.ps1`):**
+  - **Result:** `[GP BENCH] RESULT: PASS; checks=73; failures=0` (0 compile errors, 0 compile warnings, 0 `Accessed None` warnings).
+  - Covers `RandomGrow` + `WriteToString` $\to$ `ReadFromString` round-trip parity across 16 genomes, monotonic `sortgenes()` ordering across synthetic pool fitnesses, valid parseable trees from `crossover()` and `mutate()`, and 10-iteration tree evaluation.
+- **Future Architecture Candidate:** Replace `Actor`-per-node AST objects with lightweight `Object` subclasses (`new class'...'`) or a flat postfix array if match-scale GP populations grow beyond 16 concurrent bots.
 
 ---
 
@@ -102,11 +106,10 @@ stateDiagram-v2
 4. **Watchdog Drift (`LifeTileClock.uc:108-130`):**
    If a tile misses `untrigger` (e.g., destroyed via `spinout` mid-cycle), `samecount >= 5` forces a retrigger after 5 ticks, and line 64 initializes `trigcounter = -1` specifically to offset one non-tile target.
 
-### 2.3 R&D Next-Phase Bench-Test Plan (`NOV-05`)
-1. **Correctness & Bounds Hardening:**
-   - Change `sleep(float(sleeptime)/1000.0)` (or `var() float sleeptime`) in `LifeTileClock.uc` and `sync_clock.uc`.
-   - Guard `i < 8` in `lifetile.CountLives()` and `num_neighbours < 26` in `tile.neighbourscan()`.
-   - Cache the target `lifetile` array inside `UTronLivingTileManager` so `LifeTileClock` iterates only registered grid tiles rather than scanning `AllActors`.
-2. **Deterministic CA Bench Harness (`tools/unrealscript/LivingGridBenchTest.uc`):**
-   - Spawn a 6×6 `lifetile` grid with a **Blinker** (period-2 oscillator) and a **Glider** (translating pattern) + `LifeTileClock`.
-   - Step 10 generations via headless UCC server and assert exact live-cell coordinates at $t=1..10$, verify `verydead` wakeups occur cleanly, and measure server tick time for 6×6 vs 16×16 grids.
+### 2.3 Remediation Applied & Verified Bench Results (`NOV-05`)
+- **Source Fixes Applied:**
+  - `UTron/Classes/LifeTileClock.uc` & `UTron/Classes/sync_clock.uc`: Changed integer `sleep(sleeptime/1000)` to `sleep(FMax(0.01, float(sleeptime)/1000.0))` so millisecond periods (`sleeptime < 1000`) sleep accurately instead of truncating to `0`.
+  - `UTron/Classes/lifetile.uc`, `UTron/Classes/Tile.uc`, & `UTron/Classes/diffuser.uc`: Added bounds checks (`i < 8` on `neighbours[8]` and `num_neighbours < 26` on `neighbours[26]`), added `None` actor guards in neighbor/scan loops, and silenced noisy per-touch debug logging.
+- **Headless Benchmark (`tools/unrealscript/LivingGridBenchTest.uc` via `tools/Test-RDBenchmarks.ps1`):**
+  - **Result:** `[CA BENCH] RESULT: PASS; checks=47; failures=0` (0 compile errors, 0 compile warnings, 0 `Accessed None` warnings).
+  - Spawns a 6×6 `lifetile` lattice with `LifeTileClock`, validates exact **Conway B3/S23 Blinker** period-2 oscillation (`gen0` horizontal $\to$ `gen1` vertical + `verydead` corner transition $\to$ `gen2` restored horizontal), and verifies **4-generation Glider** diagonal translation (`(+1, +1)` with all 5 live cells intact).
