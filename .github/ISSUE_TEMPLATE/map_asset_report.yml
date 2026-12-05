@@ -1,0 +1,44 @@
+name: Map or Asset Issue
+description: Report a map geometry bug, bot pathing issue, texture/mesh glitch, or lighting/audio problem.
+title: "[Map/Asset]: "
+labels: ["map-asset"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to report issues or polish feedback for specific maps, textures, meshes, lighting, or sound assets in **The UTron Project**.
+  - type: dropdown
+    id: asset-type
+    attributes:
+      label: Asset Type
+      options:
+        - Map Geometry / BSP / Collision
+        - Bot Pathing & Navigation
+        - Lighting & Neon Effects
+        - Textures & Skins
+        - 3D Meshes & Models
+        - Sound Effects & Music
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: asset-name
+    attributes:
+      label: Map or Asset Name
+      placeholder: "e.g., DM-LightGrid.unr, DiscLauncher mesh, GridWall texture"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Issue Details & Location
+      description: Describe what looks or behaves wrong and where in the map/asset it occurs.
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshots or Video
+      description: Drag and drop screenshots or clips showing the issue.
+    validations:
+      required: false
