@@ -4,11 +4,79 @@
 // Bridges programs from Social Hub cities to remote game servers or arena sectors.
 //=============================================================================
 class UTronIOPort extends Teleporter
+    config
     placeable;
 
 var() string PortTitle;
 var() string DestinationDescription;
 var() Sound TeleportSound;
+var() config bool bAllowExternalTravel;
+var() config string AllowedHosts[16];
+
+simulated function bool IsAllowedDestination(string DestURL)
+{
+    local int I, Pos;
+    local string Base, HostPart;
+    local bool bExplicitRemote;
+
+    if (DestURL == "")
+        return False;
+
+    for (I = 0; I < Len(DestURL); I++)
+    {
+        if (Asc(Mid(DestURL, I, 1)) < 32)
+            return False;
+    }
+
+    Pos = InStr(DestURL, "?");
+    if (Pos != -1)
+        Base = Left(DestURL, Pos);
+    else
+        Base = DestURL;
+
+    if (Base == "" || Left(Base, 1) == "#")
+        return True;
+
+    if (Left(Base, 9) ~= "unreal://")
+    {
+        bExplicitRemote = True;
+        Base = Mid(Base, 9);
+    }
+
+    if (InStr(Base, "://") != -1 || InStr(Base, "\\") != -1)
+        return False;
+
+    if (!bExplicitRemote && InStr(Base, ":") == -1 && InStr(Base, "/") == -1)
+    {
+        if (InStr(Base, ".") == -1)
+            return True;
+        if (((Right(Base, 4) ~= ".ut2") || (Right(Base, 4) ~= ".unr")) && InStr(Base, "..") == -1)
+            return True;
+    }
+
+    HostPart = Base;
+    Pos = InStr(HostPart, "/");
+    if (Pos != -1)
+        HostPart = Left(HostPart, Pos);
+    Pos = InStr(HostPart, ":");
+    if (Pos != -1)
+        HostPart = Left(HostPart, Pos);
+
+    if (HostPart == "")
+        return False;
+    if (HostPart ~= "127.0.0.1" || HostPart ~= "localhost")
+        return True;
+    if (bAllowExternalTravel)
+        return True;
+
+    for (I = 0; I < 16; I++)
+    {
+        if (AllowedHosts[I] != "" && HostPart ~= AllowedHosts[I])
+            return True;
+    }
+
+    return False;
+}
 
 simulated function Touch(Actor Other)
 {
@@ -17,6 +85,14 @@ simulated function Touch(Actor Other)
 
     if (!bEnabled)
         return;
+
+    if (URL != "" && !IsAllowedDestination(URL))
+    {
+        Log("[UTronIOPort] Blocked unapproved travel URL: " $ URL);
+        if (Pawn(Other) != None)
+            Pawn(Other).ClientMessage("I/O Port destination blocked by server travel policy.");
+        return;
+    }
 
     P = xPawn(Other);
     if (P != None && P.Controller != None)
@@ -51,6 +127,7 @@ defaultproperties
 {
     PortTitle="Main I/O Gateway Alpha"
     DestinationDescription="Direct uplink to central Game Grid arena."
+    bAllowExternalTravel=False
     DrawType=DT_StaticMesh
     StaticMesh=StaticMesh'XGame_rc.BallMesh'
     DrawScale=2.000000

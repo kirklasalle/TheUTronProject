@@ -61,7 +61,7 @@ function untrigger( actor other, pawn EventInstigator)
 
 
 Begin:
-    sleep(sleeptime/1000);
+    sleep(FMax(0.01, float(sleeptime)/1000.0));
     trigcounter=0;
     untrigcounter=0;
         if( Event != '' )

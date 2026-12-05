@@ -18,6 +18,8 @@ var int calls;  // used for execution profiling, incremented each time evaluate 
 function float evaluate()
 {
   calls ++;
+  if (children[0] == None)
+    return 0.0;
   return(children[0].evaluate());
 }
 
@@ -34,9 +36,8 @@ function WriteToString( out string genome )
   {
     for(i=0;i<childcount;i++)
      {
-     //genome = genome $ "(" ;// might not really need brackets, leave in for readability while testing
-      children[i].WriteToString(genome);
-     // genome = genome $ ")";
+      if (children[i] != None)
+        children[i].WriteToString(genome);
      }
   }
 }
@@ -83,7 +84,7 @@ local GPnode node;
        if(depth <2) char = mid(functions,rand(len(functions)),1); // add a bit of depth to start with for testing
         else char = mid(alltypes,rand(len(alltypes)),1);
        node = addchild( char,i);
-       if(node.Childcount >0)  node.RandomGrow(depth+1,maxdepth);
+       if(node != None && node.Childcount >0)  node.RandomGrow(depth+1,maxdepth);
       }
   }
 
@@ -115,7 +116,8 @@ Function ReadFromString( out string genome)
      }
     until (nextchar != "(" && nextchar !=")" );  // skip over parens if present
     node = addchild( nextchar,i);
-    node.ReadFromString(genome);
+    if (node != None)
+      node.ReadFromString(genome);
  }
 }
 
@@ -202,15 +204,19 @@ function gpnode addchild(string childtype, int i)
           break;
       default:
           log( " *gennode* Uh Oh! unknown token! "$childtype);
-          break;
+          return None;
     }
-   // log(" childclass = "$childclass);
+    if (childclass == None)
+      return None;
     node = gpnode( spawn(childclass));
     children[i]=node;
-    node.mypawn = mypawn;
-    node.parent=self;
-    node.childnum=i;
-    node.depth=depth+1;
+    if (node != None)
+    {
+      node.mypawn = mypawn;
+      node.parent=self;
+      node.childnum=i;
+      node.depth=depth+1;
+    }
     return(node);
 }
 
@@ -218,15 +224,16 @@ function prune()    // remove objects below this node
 {
   local int i;
   if(childcount == 0 ) return;
-  else
-    for(i=0;i<childcount;i++)
-      if(children[i].Childcount==0) children[i].Destroy();
-        else
-           {
-             children[i].prune();
-             children[i].Destroy();
-             children[i]=none;
-           }
+  for(i=0;i<childcount;i++)
+  {
+    if(children[i] != None)
+    {
+      if(children[i].Childcount > 0)
+        children[i].prune();
+      children[i].Destroy();
+      children[i]=none;
+    }
+  }
   return;
 }
 
@@ -235,7 +242,9 @@ function countnodes(out int nodecount)
  local int i;
  //recursively count nodes in tree below this one
  nodecount ++;
- for (i=0;i<childcount;i++)  children[i].countnodes(nodecount);
+ for (i=0;i<childcount;i++)
+   if (children[i] != None)
+     children[i].countnodes(nodecount);
  return;
 }
 
@@ -246,9 +255,13 @@ function gpnode cloneme()
   local gpnode newnode;
 
   newnode = spawn(class);
-  for(i=0;i<childcount;i++)
-    newnode.children[i] = children[i].cloneme();
+  if (newnode != None)
+  {
+    for(i=0;i<childcount;i++)
+      if (children[i] != None)
+        newnode.children[i] = children[i].cloneme();
     newnode.mypawn=mypawn;
+  }
   return(newnode);
 }
 
@@ -273,6 +286,7 @@ function gpnode findnode(out int nodenum)
   else
     {
        for (i=0;i<childcount;i++)
+         if (children[i] != None)
          {
            result = children[i].findnode(nodenum);
            if(result != none)
@@ -293,6 +307,7 @@ function bool testnode( class nodetype)  // tests to see if self or any of it's 
   else
      {
        for (i=0;i<childcount;i++)
+         if (children[i] != None)
          {
            result = children[i].testnode(nodetype);
            if(result) return(true);

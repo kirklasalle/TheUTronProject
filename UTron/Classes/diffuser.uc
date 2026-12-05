@@ -90,7 +90,8 @@ Begin:
     if(TileType==TT_Neuron) charge = touchiness; // to allow stacking of neurons
     // to make a counter delay element otherwise they all pass on enough charge to fire when the first one goes off
     for (nindex=0;nindex <num_neighbours; nindex ++)
-           diffuser(neighbours[nindex]).acceptcharge(charge*transfer, instigator);
+           if (diffuser(neighbours[nindex]) != None)
+             diffuser(neighbours[nindex]).acceptcharge(charge*transfer, instigator);
 
     gotostate('refractory');
 

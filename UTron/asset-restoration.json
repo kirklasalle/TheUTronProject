@@ -1,0 +1,904 @@
+{
+ "restorations": [
+  {
+   "date_utc": "2026-12-04T22:04:14.734428+00:00",
+   "tool": "tools/restore_build_assets.py",
+   "files": [
+    {
+     "file": "UTron/Textures/BIT_01.pcx",
+     "sha256": "6d6d19077dd761e8fa501249a118d75b690c25787250dfd8574d1334403c4f4a",
+     "method": "exported",
+     "object": "UTron.Skins.BIT_01",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.Bit:21",
+      "UTron.Bit_Practice:18",
+      "UTron.UTronSpectator:15"
+     ]
+    },
+    {
+     "file": "UTron/Textures/GreenArm_01.PCX",
+     "sha256": "cbf0bb32a43f52de970a8f93b5bd1a289983a4cc36deff4b5e9954e51a998617",
+     "method": "exported",
+     "object": "UTron.GreenArm_01",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.DeadlyDisc:49",
+      "UTron.energyorb:41",
+      "UTron.JaiLai:43"
+     ]
+    },
+    {
+     "file": "UTron/Textures/YellowArm_01.PCX",
+     "sha256": "31958a03d9c5c60c2dd4ce97c7ea8bd91ff695e9038a5a91678b65a4c1e062d7",
+     "method": "exported",
+     "object": "UTron.Armskins.YellowArm_01",
+     "from_package": "UTron Archive\\UTron Backups Version Library\\UTron Backup 5-15-2002\\UTron.u",
+     "from_package_sha256": "270b8284046f272165cd4684556a79abfe205de025514c8f63214e7d94744dc0",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.DeadlyDisc:50",
+      "UTron.energyorb:42",
+      "UTron.JaiLai:44"
+     ]
+    },
+    {
+     "file": "UTron/Textures/UTronXhair003_lvl01.PCX",
+     "sha256": "a6062023a2811923700b8901af78441a058339cadffdf3ce0c4bdf9a89930d06",
+     "method": "exported",
+     "object": "UTron.UTronXhair003_lvl01",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.DeadlyDisc:95"
+     ]
+    },
+    {
+     "file": "UTron/Textures/UTronXhair003_lvl02.PCX",
+     "sha256": "acdf24dcb4eafac5da203823ae8faa7aac107b5a4dcf6daa6fee54eb403a2962",
+     "method": "exported",
+     "object": "UTron.UTronXhair003_lvl02",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.DeadlyDisc:96"
+     ]
+    },
+    {
+     "file": "UTron/Textures/UTronXhair003_lvl03.PCX",
+     "sha256": "402abcf8a81ea565e97682f7bc0747116b4ed2fc7d5736e894520c7fbb9a3c00",
+     "method": "exported",
+     "object": "UTron.UTronXhair003_lvl03",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.DeadlyDisc:97"
+     ]
+    },
+    {
+     "file": "UTron/Textures/UTronXhair003_lvl04.PCX",
+     "sha256": "7706484d28c9d7018b42a4043d05b46a455369d86f48b293cf04ccf1bd76ce2e",
+     "method": "exported",
+     "object": "UTron.UTronXhair003_lvl04",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.DeadlyDisc:98"
+     ]
+    },
+    {
+     "file": "UTron/Textures/UTronXhair003_lvl05.PCX",
+     "sha256": "2c8977149e36a25db715f66c38317d02f4f626b2d5acb454c59a6e2266993172",
+     "method": "exported",
+     "object": "UTron.UTronXhair003_lvl05",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.DeadlyDisc:99"
+     ]
+    },
+    {
+     "file": "UTron/Textures/UTronXhair003_lvl06.PCX",
+     "sha256": "38738736dd1537e816a0b1a35b40dc673ba02dc66db8ed31fc58c8ca2caf73b4",
+     "method": "exported",
+     "object": "UTron.UTronXhair003_lvl06",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.DeadlyDisc:100"
+     ]
+    },
+    {
+     "file": "UTron/Textures/UTronXhair003_lvl07.PCX",
+     "sha256": "7861e018967fad5a1aae40e4c004faf49847247891935e6cb84c52740c973c13",
+     "method": "exported",
+     "object": "UTron.UTronXhair003_lvl07",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.DeadlyDisc:101"
+     ]
+    },
+    {
+     "file": "UTron/Textures/UTronXhair003_lvl08.PCX",
+     "sha256": "45508de795cbfc9f3a9fb92c3d5844a21b3da0a6590c5051c0f4f55b16ff9232",
+     "method": "exported",
+     "object": "UTron.UTronXhair003_lvl08",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.DeadlyDisc:102"
+     ]
+    },
+    {
+     "file": "UTron/Textures/UTronXhair003_lvl09.PCX",
+     "sha256": "6d9f4ef4647deaa61a9971b8e09f01c69d5fc4efd4cf40a95bfc00ead5e1828b",
+     "method": "exported",
+     "object": "UTron.UTronXhair003_lvl09",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.DeadlyDisc:103"
+     ]
+    },
+    {
+     "file": "UTron/Textures/hud_ico_disc_multi_shot.pcx",
+     "sha256": "23bb09cd548115701f98216b8a3c9007cb5069f87a5a4e4524d9330c200de502",
+     "method": "exported",
+     "object": "UTron.DMPIcon",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.DMP:6"
+     ]
+    },
+    {
+     "file": "UTron/Textures/energy1.PCX",
+     "sha256": "1e1d69a75b708a22b851bfff64ce7e0201060da1a99e1ee8377cbc73ae3c29c8",
+     "method": "exported",
+     "object": "UTron.Skins.energy1",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.energyorb:36"
+     ]
+    },
+    {
+     "file": "UTron/Textures/gridbug_01.PCX",
+     "sha256": "8b6937a2fd0dbb5f4b40ff6edffdb19175d43062affbd0b54eba3c6475d8a049",
+     "method": "exported",
+     "object": "UTron.Skins.gridbug_01",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.Gridbug:43"
+     ]
+    },
+    {
+     "file": "UTron/Textures/GridSnap_Icon.PCX",
+     "sha256": "81b4ce6eab58d195e90a8b3af988b8e2ffcba55dfc78f5921e17f2e0c513a828",
+     "method": "exported",
+     "object": "UTron.SnapIcon",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.GridSnap:6"
+     ]
+    },
+    {
+     "file": "UTron/Models/GuardStaff_a.3d",
+     "sha256": "c91bb97bd9938c5c26ccf9bb397fb555b7cabbd62a17d2d99ebdea2064da8ee5",
+     "method": "exported",
+     "object": "UTron.GuardStaff_a.3d",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.GuardStaff:15"
+     ]
+    },
+    {
+     "file": "UTron/Models/GuardStaff_d.3d",
+     "sha256": "a0d218d40a6ddbd275e7127fa69cf8391ee5ce10b05c1d1e3b4eab7adfc35c2f",
+     "method": "exported",
+     "object": "UTron.GuardStaff_d.3d",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.GuardStaff:15"
+     ]
+    },
+    {
+     "file": "UTron/Textures/jai-lai3rd_r.PCX",
+     "sha256": "433b32f130867dde903bbd4a7133e6e020c4a151450f6bd006fc3093cc8a1cfb",
+     "method": "exported",
+     "object": "UTron.jai-lai3rd_r",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.JaiLai:60"
+     ]
+    },
+    {
+     "file": "UTron/Textures/jai-lai3rd_b.PCX",
+     "sha256": "177b923afd618a11c30a90c9c40c0c29bd23e7df9e80505ea7ab905047e76454",
+     "method": "exported",
+     "object": "UTron.jai-lai3rd_b",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.JaiLai:61"
+     ]
+    },
+    {
+     "file": "UTron/Textures/jai-lai3rd_g.PCX",
+     "sha256": "90a647d17967cca8506e164e8e56e8368ad2e96de3f0378558e029703837c782",
+     "method": "exported",
+     "object": "UTron.jai-lai3rd_g",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.JaiLai:62"
+     ]
+    },
+    {
+     "file": "UTron/Textures/jai-lai3rd_y.PCX",
+     "sha256": "a40b0f6e87e92c2a6191e412e5109bbd70441a867247683174cb376f1324d1f5",
+     "method": "exported",
+     "object": "UTron.jai-lai3rd_y",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.JaiLai:63"
+     ]
+    },
+    {
+     "file": "UTron/Textures/jai-lai3rd_p.PCX",
+     "sha256": "6a0ceaf702e4c897077e55c5d18a127fecfaf054772ca34172aab56b8f78d205",
+     "method": "exported",
+     "object": "UTron.jai-lai3rd_p",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.JaiLai:64"
+     ]
+    },
+    {
+     "file": "UTron/Textures/RadarBlipText.PCX",
+     "sha256": "89e04ca646eef1ceb066bfa01df7f86ff85b35cd3d71c66e00387db3002e142f",
+     "method": "exported",
+     "object": "UTron.HUD.ARadarBlip",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.LightCycleHUD:34"
+     ]
+    },
+    {
+     "file": "UTron/Textures/FloorPlate3.PCX",
+     "sha256": "6d6c9cf69787bda5da042fa72876eba180f077b2866aa2c8958a1fe2e7f87dca",
+     "method": "exported",
+     "object": "UTron.HUD.ARadar",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.LightCycleHUD:37"
+     ]
+    },
+    {
+     "file": "UTron/Textures/blipR.pcx",
+     "sha256": "332fad858c656cb126b311a2c29b5d0b3e8a969510f935571c968cdee390baeb",
+     "method": "exported",
+     "object": "UTron.blipR",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.LightCycleHUD:46",
+      "UTron.RadarHUDMutator:10",
+      "UTron.UTronHUD:40",
+      "UTron.UTronTeamHUD:24"
+     ]
+    },
+    {
+     "file": "UTron/Textures/blipB.pcx",
+     "sha256": "c413d1ed32777ded595b3c92329883937ce50bb65bf3a319fb0f4bb412c2a077",
+     "method": "exported",
+     "object": "UTron.blipB",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.LightCycleHUD:47",
+      "UTron.RadarHUDMutator:11",
+      "UTron.UTronHUD:41",
+      "UTron.UTronTeamHUD:25"
+     ]
+    },
+    {
+     "file": "UTron/Textures/blipG.pcx",
+     "sha256": "a8fe5b81edfa8f167e364ee92deea7639f0199bd87c64488f4b7bbaa39e777ff",
+     "method": "exported",
+     "object": "UTron.blipG",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.LightCycleHUD:48",
+      "UTron.RadarHUDMutator:12",
+      "UTron.UTronHUD:42",
+      "UTron.UTronTeamHUD:26"
+     ]
+    },
+    {
+     "file": "UTron/Textures/blipY.pcx",
+     "sha256": "00b5556a0591b07e56cf70afa576b2e5e061db02ca4b97d9a8c55e0e1a06e572",
+     "method": "exported",
+     "object": "UTron.blipY",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.LightCycleHUD:49",
+      "UTron.RadarHUDMutator:13",
+      "UTron.UTronHUD:43",
+      "UTron.UTronTeamHUD:27"
+     ]
+    },
+    {
+     "file": "UTron/Textures/Mux_Icon.PCX",
+     "sha256": "a838e6214176ec5ed13d31202f4b9c5ea1152c5486f3371959b758724612e7f0",
+     "method": "exported",
+     "object": "UTron.MuxIcon",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.Mux:6"
+     ]
+    },
+    {
+     "file": "UTron/Textures/Omniblock_Icon.PCX",
+     "sha256": "ae990b33565bd26826ae9a7c74673cac9e9dbc40baa77926480e893bcdddb080",
+     "method": "exported",
+     "object": "UTron.OmniIcon",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.OmniBlock:6"
+     ]
+    },
+    {
+     "file": "UTron/Textures/Overclocker_Icon.PCX",
+     "sha256": "775b545816905862fb43cc032131913018ef08599e8206f4bb200025ccab587b",
+     "method": "exported",
+     "object": "UTron.OverclkIcon",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.overclocker:6"
+     ]
+    },
+    {
+     "file": "UTron/Textures/radar.pcx",
+     "sha256": "d03e141084d743b917bf28e5ff60d8c51838c6e6184c858fc0381ecec680bdf6",
+     "method": "exported",
+     "object": "UTron.radar",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.RadarHUDMutator:4",
+      "UTron.UTronHUD:34",
+      "UTron.UTronTeamHUD:18"
+     ]
+    },
+    {
+     "file": "UTron/Textures/good_blip.pcx",
+     "sha256": "d313eaf0ce538ce01d7de78bd310781bcc9ccbdbf9fc7a3b987a69ece37d87f4",
+     "method": "exported",
+     "object": "UTron.good_blip",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.RadarHUDMutator:5",
+      "UTron.UTronHUD:35",
+      "UTron.UTronTeamHUD:19"
+     ]
+    },
+    {
+     "file": "UTron/Textures/bad_blip.pcx",
+     "sha256": "1ebfcf0361e481b5164251e8d1a1a12ebbd474c305b73659e6df9eb5218e784c",
+     "method": "exported",
+     "object": "UTron.bad_blip",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.RadarHUDMutator:6",
+      "UTron.UTronHUD:36",
+      "UTron.UTronTeamHUD:20"
+     ]
+    },
+    {
+     "file": "UTron/Textures/proj_blip.pcx",
+     "sha256": "a8fbfc679d1961ea730137eee21e089e56ebf67414041db0c5d8202afd06c173",
+     "method": "exported",
+     "object": "UTron.proj_blip",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.RadarHUDMutator:7",
+      "UTron.UTronHUD:37",
+      "UTron.UTronTeamHUD:21"
+     ]
+    },
+    {
+     "file": "UTron/Textures/cblipRed.pcx",
+     "sha256": "159bd7e8760822948b88a32b7be3e0621fc5ada29575efb3825d08adde9f0411",
+     "method": "exported",
+     "object": "UTron.cblipRed",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.RadarHUDMutator:16"
+     ]
+    },
+    {
+     "file": "UTron/Textures/cblipBlue.pcx",
+     "sha256": "01c232a94cf1f5a79608b0e46e533232f43adc9e8f3a00fed575e8588c3e1fd9",
+     "method": "exported",
+     "object": "UTron.cblipBlue",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.RadarHUDMutator:17"
+     ]
+    },
+    {
+     "file": "UTron/Textures/cblipgreen.pcx",
+     "sha256": "b891ffb2a476b366d5eb5037b5582738b705c581abf616aae1cd6471a8929259",
+     "method": "exported",
+     "object": "UTron.cblipgreen",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.RadarHUDMutator:18"
+     ]
+    },
+    {
+     "file": "UTron/Textures/CblipYellow.pcx",
+     "sha256": "9967c6d30a238f68e5aa407043646d56cf22cd527563e68a87bc859d990254cc",
+     "method": "exported",
+     "object": "UTron.CblipYellow",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.RadarHUDMutator:19"
+     ]
+    },
+    {
+     "file": "UTron/Models/RecoPawn_a.3d",
+     "sha256": "6a95fb7569404525ff8929677854a1b6e5ab745115de5e5c4efa6861cab0083e",
+     "method": "exported",
+     "object": "UTron.RecoPawn_a.3d",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.RecoDrivable:5",
+      "UTron.RecoPawn:5",
+      "UTron.RecoPawnBot:3",
+      "UTron.RecoPawnBotTEST:3",
+      "UTron.RecoPawnTEST:3",
+      "UTron.RecoTEST:5"
+     ]
+    },
+    {
+     "file": "UTron/Models/RecoPawn_d.3d",
+     "sha256": "950b9f6c053a50aade9a0ce6f9900da187bf11105b08e038075096971fbb443e",
+     "method": "exported",
+     "object": "UTron.RecoPawn_d.3d",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.RecoDrivable:5",
+      "UTron.RecoPawn:5",
+      "UTron.RecoPawnBot:3",
+      "UTron.RecoPawnBotTEST:3",
+      "UTron.RecoPawnTEST:3",
+      "UTron.RecoTEST:5"
+     ]
+    },
+    {
+     "file": "UTron/Textures/Recognizer_Black.PCX",
+     "sha256": "18bb9cc6fc046af6825cf27baf5d557be6a37014dc39801cf6dbbf0fdaa7387b",
+     "method": "exported",
+     "object": "UTron.Skins.JRecognizer_Black",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.Recognizer:28",
+      "UTron.RecognizerBot:30",
+      "UTron.RecognizerScripted:35"
+     ]
+    },
+    {
+     "file": "UTron/Textures/Recognizer_Red.PCX",
+     "sha256": "fe9278566e89e8b9cfa7aceecc2abba8d7387216ad14808d73f2db2062c0ba49",
+     "method": "exported",
+     "object": "UTron.Skins.JRecognizer_Red",
+     "from_package": "System\\UTron.u",
+     "from_package_sha256": "a23c026e2d557ef3d9b951db7ee0291feab8a7bc6fd6ebc6a8ceb4c01979d46e",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.Recognizer:29",
+      "UTron.RecognizerBot:32",
+      "UTron.RecognizerScripted:37"
+     ]
+    },
+    {
+     "file": "UTron/Textures/Recognizer_Blue.PCX",
+     "sha256": "512cab4e2921c946cb94820219556bd6bc36921f9e7aee5291443c7030dfc7c8",
+     "method": "exported",
+     "object": "UTron.Skins.JRecognizer_Blue",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.RecognizerSelect:31"
+     ]
+    },
+    {
+     "file": "UTron/Textures/Recognizer_Green.PCX",
+     "sha256": "e7cd19ff3af339e2df0e7275a20afa62756130cc52be5f822711f92cc67b319a",
+     "method": "exported",
+     "object": "UTron.Skins.JRecognizer_Green",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.RecognizerSelect:32"
+     ]
+    },
+    {
+     "file": "UTron/Textures/Recognizer_Yellow.PCX",
+     "sha256": "d0f657160d091e9b6bffb6a5e3f2e1a52ce2824d9e01381776a51acbdd6d6855",
+     "method": "exported",
+     "object": "UTron.Skins.JRecognizer_Yellow",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.RecognizerSelect:33"
+     ]
+    },
+    {
+     "file": "UTron/Textures/Slapback_Icon.PCX",
+     "sha256": "36f42a0af9ef23835a3e2f750ca9acc07c58f92ba2b15b6b9a9b65b6d80d1356",
+     "method": "exported",
+     "object": "UTron.SlapIcon",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.slapback:6"
+     ]
+    },
+    {
+     "file": "UTron/Models/TankMesh_a.3d",
+     "sha256": "4e7e132ccbf27d50b10de242404cac49ef9c10cedffeb42529bb4e0f4657dfa9",
+     "method": "exported",
+     "object": "UTron.TankMesh_a.3d",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.TankMesh:15"
+     ]
+    },
+    {
+     "file": "UTron/Models/TankMesh_d.3d",
+     "sha256": "5d9057aca0a842412acb2a0ad87ed39a62db89fc338bb0f05a4133e9f40f9f1c",
+     "method": "exported",
+     "object": "UTron.TankMesh_d.3d",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.TankMesh:15"
+     ]
+    },
+    {
+     "file": "UTron/MODELS/2polyarrow_a.3d",
+     "sha256": "54c3a4456617d3d4fabaff826c49d525fd3fcdc907b50ec172773b4a19f4e16b",
+     "method": "exported",
+     "object": "UTron.arrowtile_a.3d",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.Tile:20"
+     ]
+    },
+    {
+     "file": "UTron/MODELS/2polyarrow_d.3d",
+     "sha256": "c390f5c3ead5a93f72aa5766af12a43515fc60a2b38bba5f8ec09ec43366e2a3",
+     "method": "exported",
+     "object": "UTron.arrowtile_d.3d",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.Tile:20"
+     ]
+    },
+    {
+     "file": "UTron/Textures/Parrowtex1.pcx",
+     "sha256": "40fbceeec4e15ee73599c581ad45799ee092a9ee1ffb9b178c106f6659804856",
+     "method": "exported",
+     "object": "UTron.Skins.ArrowTex",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.Tile:28"
+     ]
+    },
+    {
+     "file": "UTron/Sounds/ARCADESFXSpawn.wav",
+     "sha256": "61cb5330e9ac0b81a17751944d18d04bddb70cd3c0f76b6d4dbf8615151ba9e4",
+     "method": "exported",
+     "object": "UTron.vaders.Newlife",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.UTronDOT:11"
+     ]
+    },
+    {
+     "file": "UTron/TEXTURES/FacePanel0_.PCX",
+     "sha256": "acb0e9205f04f3b198d6bf4ef9ad1ae7a792be67ba294b295e709d65a8e1fa7b",
+     "method": "exported",
+     "object": "UTron.FacePanel0_",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.UTronHUD:54"
+     ]
+    },
+    {
+     "file": "UTron/TEXTURES/FacePanel1_.PCX",
+     "sha256": "5367db716fedc7203b386dbf3319b30bcb3789ad29e00e097acf5ff7fbdd8095",
+     "method": "exported",
+     "object": "UTron.FacePanel1_",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.UTronHUD:55"
+     ]
+    },
+    {
+     "file": "UTron/TEXTURES/FacePanel2_.PCX",
+     "sha256": "f49ea87cda9333f5671e91f0caf1649eacdc467f040a410b53ee9c7109e7749a",
+     "method": "exported",
+     "object": "UTron.FacePanel2_",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.UTronHUD:56"
+     ]
+    },
+    {
+     "file": "UTron/TEXTURES/FacePanel3_.PCX",
+     "sha256": "56031d06d02b438035fae4a59b28e05a1cc5b1f03c62de1a62d7fa8043f0cf1b",
+     "method": "exported",
+     "object": "UTron.FacePanel3_",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.UTronHUD:57"
+     ]
+    },
+    {
+     "file": "UTron/TEXTURES/FacePanel1a_.PCX",
+     "sha256": "99763373cfda898e00b45a3ea43b6572f031e5e0ac671c36ff3d7b1a1db478b4",
+     "method": "exported",
+     "object": "UTron.FacePanel1a_",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.UTronHUD:58"
+     ]
+    },
+    {
+     "file": "UTron/TEXTURES/FacePanel2a_.PCX",
+     "sha256": "5e7a529ca59d05512e7365892f18063a6f604b18a6815b1bd5c0e273112bcc98",
+     "method": "exported",
+     "object": "UTron.FacePanel2a_",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.UTronHUD:59"
+     ]
+    },
+    {
+     "file": "UTron/TEXTURES/FacePanel3a_.PCX",
+     "sha256": "fa7aca95bafad6a87bc24611292708a5a3d6cc933d89e951fd1f609de704630d",
+     "method": "exported",
+     "object": "UTron.FacePanel3a_",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.UTronHUD:60"
+     ]
+    },
+    {
+     "file": "UTron/TEXTURES/FacePanel1b_.PCX",
+     "sha256": "f92d866333be050c04b3bf840f7e389b384cb6611b6428b20df2a5a98b0d124c",
+     "method": "exported",
+     "object": "UTron.FacePanel1b_",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.UTronHUD:61"
+     ]
+    },
+    {
+     "file": "UTron/TEXTURES/FacePanel2b_.PCX",
+     "sha256": "31d60e11bd6097669b83e7b5b07224e4f176d9ac0ffb0a5941425662fc867643",
+     "method": "exported",
+     "object": "UTron.FacePanel2b_",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.UTronHUD:62"
+     ]
+    },
+    {
+     "file": "UTron/TEXTURES/FacePanel3b_.PCX",
+     "sha256": "3d6b63a269fcda0be3c9fafb3eb3d2b0c7fa45a8adf788716ded42579bd30de5",
+     "method": "exported",
+     "object": "UTron.FacePanel3b_",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.UTronHUD:63"
+     ]
+    },
+    {
+     "file": "UTron/Textures/Bars.pcx",
+     "sha256": "1a2ba361ead1e06cf0a768a4469c303f13e55e2e1105a41b18590340a31a2140",
+     "method": "exported",
+     "object": "UTron.TwoBars",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.UTronHUD:66"
+     ]
+    },
+    {
+     "file": "UTron/Textures/UTronXhair003_targeting.pcx",
+     "sha256": "e916b4d323d6db39f107e474af514326d0e45eead2ce2f10e74d40d63d45e75a",
+     "method": "exported",
+     "object": "UTron.UTronXhair003_targeting",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.UTronHUD:68",
+      "UTron.UTronHUD:77"
+     ]
+    },
+    {
+     "file": "UTron/Textures/UTronXhair003_targetlocked.pcx",
+     "sha256": "9c457489f98bdffb339b071d412bd5d5f24af55725e85dbf5af4e6ea2db56b82",
+     "method": "exported",
+     "object": "UTron.UTronXhair003_targetlocked",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.UTronHUD:69",
+      "UTron.UTronHUD:78"
+     ]
+    },
+    {
+     "file": "UTron/../UTronMenu/Textures/UTNLogo11.pcx",
+     "sha256": "4be9d17e2f5f7bb158456c56dcb82721387b04d1e910f6e1a0af626e43b463c4",
+     "method": "exported",
+     "object": "UTron.UTNLogo11",
+     "from_package": "System\\UTron.u",
+     "from_package_sha256": "a23c026e2d557ef3d9b951db7ee0291feab8a7bc6fd6ebc6a8ceb4c01979d46e",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.UTronIntroHUD:8"
+     ]
+    },
+    {
+     "file": "UTron/../UTronMenu/Textures/UTNLogo22.pcx",
+     "sha256": "ab9b2defb1cbb0fa9598401ed02c84005681497f0dd57c5ca8df43fad1dd7bcb",
+     "method": "exported",
+     "object": "UTron.UTNLogo22",
+     "from_package": "System\\UTron.u",
+     "from_package_sha256": "a23c026e2d557ef3d9b951db7ee0291feab8a7bc6fd6ebc6a8ceb4c01979d46e",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.UTronIntroHUD:9"
+     ]
+    },
+    {
+     "file": "UTron/../UTronMenu/Textures/UTNLogo33.pcx",
+     "sha256": "81dfb300ec23ca5f8329f763d73a8098bb7933330d76dd49d59bfe3d11791c34",
+     "method": "exported",
+     "object": "UTron.UTNLogo33",
+     "from_package": "System\\UTron.u",
+     "from_package_sha256": "a23c026e2d557ef3d9b951db7ee0291feab8a7bc6fd6ebc6a8ceb4c01979d46e",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.UTronIntroHUD:10"
+     ]
+    },
+    {
+     "file": "UTron/Textures/Teleport.PCX",
+     "sha256": "5004fc969eecda1c251ea2dc45175e49d89feaeb052b15eaebc799007d29957d",
+     "method": "exported",
+     "object": "UTron.Skins.TPEffect",
+     "from_package": "G:\\utronarcadebeta1x\\UTronArcadebeta1\\UTronProject\\System\\UTron.u",
+     "from_package_sha256": "1d6d5e63f8ab3d664b82e75bcde4eaebad4c8f36ed005e116797f16dffa68813",
+     "from_file": null,
+     "referenced_by": [
+      "UTron.UTronOutEffects:10"
+     ]
+    }
+   ]
+  }
+ ]
+}

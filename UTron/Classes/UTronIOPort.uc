@@ -8,13 +8,16 @@
 //  designated game servers via Level.Game.SendPlayer.
 // ====================================================================
 
-class UTronIOPort extends Teleporter;
+class UTronIOPort extends Teleporter
+    config(UTronProject);
 
 var() string PortTitle;
 var() string DestinationDescription;
 var() bool bShowBeamFX;
 var() sound TeleportSound;
 var() sound AmbientHum;
+var() config bool bAllowExternalTravel;
+var() config string AllowedHosts[16];
 
 replication
 {
@@ -33,12 +36,86 @@ simulated function PostBeginPlay()
     }
 }
 
+simulated function bool IsAllowedDestination(string DestURL)
+{
+    local int I, Pos;
+    local string Base, HostPart;
+    local bool bExplicitRemote;
+
+    if (DestURL == "")
+        return False;
+
+    for (I = 0; I < Len(DestURL); I++)
+    {
+        if (Asc(Mid(DestURL, I, 1)) < 32)
+            return False;
+    }
+
+    Pos = InStr(DestURL, "?");
+    if (Pos != -1)
+        Base = Left(DestURL, Pos);
+    else
+        Base = DestURL;
+
+    if (Base == "" || Left(Base, 1) == "#")
+        return True;
+
+    if (Left(Base, 9) ~= "unreal://")
+    {
+        bExplicitRemote = True;
+        Base = Mid(Base, 9);
+    }
+
+    if (InStr(Base, "://") != -1 || InStr(Base, "\\") != -1)
+        return False;
+
+    if (!bExplicitRemote && InStr(Base, ":") == -1 && InStr(Base, "/") == -1)
+    {
+        if (InStr(Base, ".") == -1)
+            return True;
+        if ((Right(Base, 4) ~= ".unr") && InStr(Base, "..") == -1)
+            return True;
+    }
+
+    HostPart = Base;
+    Pos = InStr(HostPart, "/");
+    if (Pos != -1)
+        HostPart = Left(HostPart, Pos);
+    Pos = InStr(HostPart, ":");
+    if (Pos != -1)
+        HostPart = Left(HostPart, Pos);
+
+    if (HostPart == "")
+        return False;
+    if (HostPart ~= "127.0.0.1" || HostPart ~= "localhost")
+        return True;
+    if (bAllowExternalTravel)
+        return True;
+
+    for (I = 0; I < 16; I++)
+    {
+        if (AllowedHosts[I] != "" && HostPart ~= AllowedHosts[I])
+            return True;
+    }
+
+    return False;
+}
+
 simulated function Touch(actor Other)
 {
     local PlayerPawn P;
 
     if (!bEnabled)
         return;
+
+    if (URL != "" && !IsAllowedDestination(URL))
+    {
+        Log("[UTronIOPort] Blocked unapproved travel URL: " $ URL);
+        P = PlayerPawn(Other);
+        if (P != None)
+            P.ClientMessage("I/O Port destination blocked by server travel policy.");
+        return;
+    }
 
     P = PlayerPawn(Other);
     if (P != None && URL != "")
@@ -59,6 +136,7 @@ defaultproperties
     PortTitle="Designated I/O Gateway"
     DestinationDescription="Standard Grid Arena Gateway"
     bShowBeamFX=True
+    bAllowExternalTravel=False
     URL="unreal://127.0.0.1:7777/UTron-DDA-Disctutor.unr"
     TeleportSound=Sound'Botpack.Translocator.Translocate'
     AmbientHum=Sound'Botpack.PulseGun.PulseBolt'

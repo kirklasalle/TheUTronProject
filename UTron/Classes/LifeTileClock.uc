@@ -60,7 +60,7 @@ function untrigger( actor other, pawn EventInstigator)
 
 
 Begin:
-    sleep(sleeptime/1000);
+    sleep(FMax(0.01, float(sleeptime)/1000.0));
     trigcounter=-1;  // to compensate for extra trig given to trigger light, as trig light doesn't untrig this actor
     untrigcounter=0;
         if( Event != '' )

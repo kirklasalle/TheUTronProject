@@ -32,9 +32,9 @@ local int Lives,i;
 if(!bLocatedNeighbours) // cache nearby tiles for speedup, possibly. Assumes tiles are fixed.
   {
     i=0;
-    foreach RadiusActors(   class 'LifeTile', Nearby ,SearchRad)
+     foreach RadiusActors(   class 'LifeTile', Nearby ,SearchRad)
      {
-          if( Nearby != self )
+          if( Nearby != self && i < 8 )
           {
             neighbours[i]=Nearby;
             i++;
@@ -48,7 +48,7 @@ if(!bLocatedNeighbours) // cache nearby tiles for speedup, possibly. Assumes til
   Lives=0;
   For (i=0;i<Numhbours;i++)
   { 
-    if(Neighbours[i].scaleglow > deadbright ) Lives ++;
+    if(Neighbours[i] != None && Neighbours[i].scaleglow > deadbright ) Lives ++;
   } 
    
   return(lives);
@@ -89,7 +89,6 @@ begin:
                foreach AllActors( class 'Actor', Target, Event )
                {
                     Target.Touch( self );
-                    log("*************************touched ",target.name);
                }     
      oldstate = true;
 
@@ -197,7 +196,6 @@ begin:
                foreach AllActors( class 'Actor', Target, Event )
                {
                     Target.UnTouch( self );
-                    log("*************************Untouched ",target.name);
                }     
      oldstate = false;
      }          

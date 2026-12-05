@@ -29,14 +29,14 @@ The selected `python` initially lacked `mcp`. Optional dependencies were install
 only under the owned cache from `tools\requirements-catalog-mcp.txt`:
 
 ```powershell
-python -m pip install --target '.mcp\.cache\utron-catalog\python-deps' -r tools\requirements-catalog-mcp.txt
+py -3.15 -m pip install --require-hashes --no-deps --target '.mcp\.cache\utron-catalog\python-deps' -r tools\requirements-catalog-mcp.lock
 $env:PYTHONPATH = 'D:\Projects\GameDevelopment\TheUTronProject\.mcp\.cache\utron-catalog\python-deps'
 python tools\catalog_mcp_server.py
 ```
 
 Dependency installation may contact the package index; serving/querying is local
 and has no network calls. The global Python environment and existing nested
-`.mcp` service registrations are unchanged. Tested installed MCP version: 1.30.0.
+`.mcp` service registrations are unchanged. Tested installed MCP version: 1.30.0. `requirements-catalog-mcp.lock` pins every package by version and SHA-256 for CPython 3.15/win_amd64; the cache's binary wheels only load in that interpreter, and `test_catalog_mcp_server.py` launches the adapter with the matching interpreter (via the `py` launcher) or skips with the reason.
 The manifest accepts MCP 1.x; future resolutions can differ, so retest after
 reinstalling. Deleting the owned cache also removes these optional dependencies.
 

@@ -25,19 +25,34 @@ if ($Map -notmatch '^[A-Za-z0-9_\-\[\].]+$') {
 }
 $system = Join-Path $workspacePath 'System'
 $textures = Join-Path $workspacePath 'Textures'
+$maps = Join-Path $workspacePath 'Maps'
 $classes = Join-Path $workspacePath 'UTronRecoveryCheck\Classes'
-New-Item -ItemType Directory -Path $system, $textures, $classes | Out-Null
+New-Item -ItemType Directory -Path $system, $textures, $maps, $classes | Out-Null
 foreach ($filter in @('ucc.exe', '*.dll', '*.u', '*.int', 'Default.ini', 'User.ini')) {
     Get-ChildItem -LiteralPath (Join-Path $engine 'System') -File -Filter $filter |
         Copy-Item -Destination $system
 }
+Get-ChildItem -LiteralPath (Join-Path $project 'System') -File -Filter '*.u' |
+    Where-Object { $_.BaseName -ne 'UTronRecovery' } |
+    Copy-Item -Destination $system -Force
 $existingRecovery = Join-Path $system 'UTronRecovery.u'
 if (Test-Path -LiteralPath $existingRecovery) {
     Remove-Item -LiteralPath $existingRecovery
 }
 Copy-Item -LiteralPath (Join-Path $project 'UTronRecovery') -Destination $workspacePath -Recurse
-Copy-Item -LiteralPath (Join-Path $engine 'SystemLocalized') -Destination $workspacePath -Recurse
+$localized = Join-Path $engine 'SystemLocalized'
+if (Test-Path -LiteralPath $localized) {
+    Copy-Item -LiteralPath $localized -Destination $workspacePath -Recurse
+}
 Copy-Item -LiteralPath (Join-Path $project 'Textures\UTronDiscs.utx') -Destination $textures
+$mapPath = Join-Path $project "Maps\$Map.unr"
+if (!(Test-Path -LiteralPath $mapPath)) {
+    $mapPath = Join-Path $engine "Maps\$Map.unr"
+}
+if (!(Test-Path -LiteralPath $mapPath)) {
+    throw "Map not found in project or engine Maps directories: $Map.unr"
+}
+Copy-Item -LiteralPath $mapPath -Destination $maps
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'unrealscript\DiscRecoveryTest.uc') -Destination $classes
 $ini = Get-Content -Raw -LiteralPath (Join-Path $engine 'System\Default.ini')
 if (!$ini.Contains('Paths=../Music/*.umx') -or !$ini.Contains('[Editor.EditorEngine]')) {
@@ -45,7 +60,8 @@ if (!$ini.Contains('Paths=../Music/*.umx') -or !$ini.Contains('[Editor.EditorEng
 }
 $ini = [regex]::Replace($ini, '(?m)^EditPackages=[^\r\n]*\r?\n', '')
 $ini = [regex]::Replace($ini, '(?m)^ServerActors=IpServer\.UdpServerUplink[^\r\n]*\r?\n', '')
-$paths = "`r`nPaths=$engine\Textures\*.utx`r`nPaths=$engine\Sounds\*.uax" +
+$paths = "`r`nPaths=../Maps/*.unr`r`nPaths=$project\Textures\*.utx`r`nPaths=$project\Sounds\*.uax`r`nPaths=$project\Music\*.umx" +
+    "`r`nPaths=$engine\Textures\*.utx`r`nPaths=$engine\Sounds\*.uax" +
     "`r`nPaths=$engine\Music\*.umx`r`nPaths=$engine\Maps\*.unr`r`n"
 $ini = $ini.Replace('Paths=../Music/*.umx', 'Paths=../Music/*.umx' + $paths)
 $packages = "`r`nEditPackages=Core`r`nEditPackages=Engine`r`nEditPackages=UnrealShare" +
@@ -107,7 +123,7 @@ $report = [ordered]@{
     recovery_package_sha256 = (Get-FileHash -LiteralPath $existingRecovery -Algorithm SHA256).Hash
     source_sha256 = @{}
     primary_package_sha256 = (Get-FileHash -LiteralPath (Join-Path $system 'UTron.u') -Algorithm SHA256).Hash
-    map_sha256 = (Get-FileHash -LiteralPath (Join-Path $engine "Maps\$Map.unr") -Algorithm SHA256).Hash
+    map_sha256 = (Get-FileHash -LiteralPath $mapPath -Algorithm SHA256).Hash
     runtime_accessed_none_warnings = @([regex]::Matches($text, '[^\r\n]*Accessed None[^\r\n]*') |
         ForEach-Object { $_.Value })
     scope = 'Authority-side native animation/flight/inventory checks; not client-rendering or network certification.'

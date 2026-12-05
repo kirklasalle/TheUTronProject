@@ -32,9 +32,12 @@ def live_server():
         tcp_thread.join(timeout=2)
 
 
+_NO_PROXY_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+
 def _post(url, body, headers=None):
     req = urllib.request.Request(url, data=body, headers=headers or {"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=3) as resp:
+    with _NO_PROXY_OPENER.open(req, timeout=3) as resp:
         return resp.status, json.loads(resp.read().decode()), resp.headers
 
 
@@ -64,7 +67,7 @@ def test_quote_selection_is_deterministic():
 
 def test_http_health(live_server):
     base, tcp_port = live_server
-    with urllib.request.urlopen(f"{base}/health", timeout=3) as resp:
+    with _NO_PROXY_OPENER.open(f"{base}/health", timeout=3) as resp:
         data = json.loads(resp.read().decode())
         assert resp.headers.get("Access-Control-Allow-Origin") is None
     assert data["status"] == "ONLINE"
