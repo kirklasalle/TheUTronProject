@@ -152,7 +152,7 @@ function ExecuteItem(UWindowPulldownMenuItem I)
 			GetPlayerOwner().PlaySound(sound'UTronAIvoice.AIdiplomaticcontact');
 		break;
 	case Patch:
-		GetPlayerOwner().ConsoleCommand("start http://dynamic4.gamespy.com/~utron/modules.php?name=Downloads");
+		GetPlayerOwner().ClientMessage("Updates & Documentation: https://github.com/kirklasalle/TheUTronProject");
 		break;
 	case Disconnect:
 		GetPlayerOwner().ConsoleCommand("disconnect");
@@ -162,7 +162,7 @@ function ExecuteItem(UWindowPulldownMenuItem I)
 		if(GetLevel().NetMode == NM_Client)
 			GetPlayerOwner().ConsoleCommand("disconnect");	
 		GetPlayerOwner().ConsoleCommand("reconnect");
-		GetPlayerOwner().PlaySound(sound'UTronAIvoice.AIatemptopen');
+		GetPlayerOwner().PlaySound(sound'UTronAIvoice.All.AIatemptopen');
 		Root.Console.CloseUWindow();
 		break;		
 	}
@@ -173,36 +173,21 @@ function ExecuteItem(UWindowPulldownMenuItem I)
 
 function MessageBoxDone(UWindowMessageBox W, MessageBoxResult Result)
 {
-/*
-	switch(W)
+	switch (W)
 	{
-		
 	case SuggestPlayerSetup:
-		switch(Result)
-		{
-		case MR_Yes:
-			UTronMenuBar(GetMenuBar()).Options.PlayerSetup();
-			break;
-		case MR_No:
+		if (Result == MR_Yes && UTronMenuBar(GetMenuBar()) != None && UTronOptionsMenu(UTronMenuBar(GetMenuBar()).Options) != None)
+			UTronOptionsMenu(UTronMenuBar(GetMenuBar()).Options).PlayerSetup();
+		else
 			LoadUBrowser();
-			break;
-		}
 		break;
-		
 	case SuggestNetspeed:
-		switch(Result)
-		
-		{
-		case MR_Yes:
-			UTronMenuBar(GetMenuBar()).Options.ShowPreferences(True);
-			break;
-		case MR_No:
+		if (Result == MR_Yes && UTronMenuBar(GetMenuBar()) != None && UTronOptionsMenu(UTronMenuBar(GetMenuBar()).Options) != None)
+			UTronOptionsMenu(UTronMenuBar(GetMenuBar()).Options).ShowPreferences(True);
+		else
 			LoadUBrowser();
-			break;
-		}
 		break;
 	}
-*/	
 }
 
 function LoadUBrowser()

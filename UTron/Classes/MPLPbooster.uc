@@ -10,7 +10,7 @@ function Touch( actor Other )
 
           if ( Pawn(Other)!=None && Pawn(Other).bIsPlayer)
           {
-               d = MPLP(Pawn(Other).FindInventoryType(class'DispersionPistol'));
+               d = MPLP(Pawn(Other).FindInventoryType(class'UTron.MPLP'));
                if ( (d != None) && (d.PowerLevel < 10) )
                //     ActivateSound = PowerUpSounds[d.PowerLevel];
                Level.Game.PickupQuery(Pawn(Other), Self);

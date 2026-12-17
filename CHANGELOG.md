@@ -6,7 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
-## [Unreleased] - 2026-12-04 (Roadmap Execution, Follow-Ups & Full Rebuild)
+## [2.0.0] - 2026-12-17 (Clean-Core Blueprint Rebuild & 7-Gate Certification)
+
+### Clean-Core v2.0 Architecture, Asset Vault Hygiene & Multi-Engine Parity
+- **Clean-Core Blueprint Rebuild (`docs/UTron_v2_Master_Blueprint.md`):** Archived all `388` historical non-GPL 2000–2002 `.uc` files into `Archive/LegacySource2002/`, pruned `109` unreachable dead/duplicate classes from active packages while preserving all `19` map-ABI `UTron.*` classes across the `77` `.unr` levels, and compiled **5/5** UT99 packages (`UTron.u`, `UTronMedia.u`, `UTronMenu.u`, `UTronBrowser.u`, `UTronRecovery.u`) with **`0` errors and `0` warnings** (`tools/Test-FullBuild.ps1 -FailOnWarnings`).
+- **Clean-Room MIT Server Browser (`LIC-02`):** Replaced all `9` GPLv2-tainted 2002 `UTronBrowser` classes with a 100% MIT-licensed 3-class OldUnreal/333networks server browser (`master.oldunreal.com`, `master.333networks.com`).
+- **Retail-Collision Elimination & Media Deduplication (`REL-01`, `REL-02`):** Verified package imports across all `77` `.unr` maps, removed `Music/Nali.umx` + `15` zero-import shadow/duplicate media binaries (`78.39 MB` saved), added `find_retail_collisions()` in `tools/curate_maps.py` and `Release/Build_Release.ps1`, restored `FlynnSkins.utx`, `GuardSkins.utx`, `SarkSkins.utx`, and `UTronDeco.u`, repaired `System/UTronProject.ini` (`LangPaths`, clean `ServerPackages`, re-indexed `ListFactories[0..12]`), and added `System/UTronEditor.ini` + all skin/voice `.int` files.
+- **3D Meshes, Skeletal Jai-Lai PSA & Bosses (`tools/generate_v2_meshes.py`):** Generated 22-bone skeletal `JaiLai.PSA` (145 frames across 11 sequences matching `JaiLai.PSK`), curved 3D `JaiLaiM` pickup, 302-frame 1st-person `GuardStaff`, 32-frame animated `UTronMCPCoreBoss` + 8-sector destructible `UTronMCPShieldRing`, and 1982 wedge-canopy `UTronDigitronCar` (*Apex Digitron*).
+- **Gameplay, AI, Security & Map Wiring (`CRIT-01..09`, `SEC-01..07`, `MAP-01..06`):** Added `UTronCycleBot` (`LightCycleGame`), `UTronTankBot` + free-steering `TankMesh` (`TankGame`), deterministic `UTronWeaponReplaceMutator` (`UTronDDA` / `UTronDOT` / `UTronArcadeClassic`), travel-persistent `UTronQuestInventory` + `UTronQuestTrigger` + live `IpDrv.TcpLink` `UTronAIMLTcpClient` (`127.0.0.1:8089`, `UTronRedigitized`), bounded `UTronCommander` / `UTronSpectator`, replicated `Wall.RepCollisionRadius`, repaired all 10 `UTronMedia` voice packs (including `UTronAIVoice.All.*`), wired the 4 I/O Tower discipline portals + return uplinks + multi-rider `PlayerStart` expansion, and hardened `.github/workflows/{ci,sync-wiki}.yml` + `mcp>=1.30.0` dependency floors.
+- **UT2004 v2.0 Upgrade (`UTron2004.u` + `.ucl`):** Rebuilt with **`0` errors and `0` warnings** (`717,669` bytes), embedding real UTron `.3d` meshes, neon `.pcx` textures, and 1982 `.wav` audio cues, FIFO-capped planar light-wall ribbon collision (`MaxTrailSegments=120`), authoritative `ServerTurn90` RPC, live `TcpLink` AIML bridge, fixed `UTronArcadeMenu` travel URLs, and UAH `v3.4.0` watertight-certified `.t3d` arenas (`DOT-DiscsOfTron2004.t3d` elevated combat pedestals).
+
+---
+
+## [1.0.0-Beta.8] - 2026-12-04 (Roadmap Execution, Follow-Ups & Full Rebuild)
 
 ### Canonical 4-Gametype Roster, UT2004 Rebuild & Production Pipeline
 - **Canonical 4-Gametype Map Architecture (`UTronMenu`, `UTronProject.ini`):** Enforced exact rosters in `UTronStartGameCW.uc` / `UTronMenuStartMatchClientWindow.uc` and restored `Maps/DOT-gridbug.unr`: *Discs of UTron Arcade* (1 map: `DOT-$TipTRONicIV`), *UTron Arcade Classic* (5 maps: I/O Tower 4-portal hub `UTron-IO-Center2-Beta1` + `UTron-Tank-IOTower-42`, `UTron-LC-LightCycleGrid`, `DOT-gridbug`, `UTron-AST-UTron-Beta-CommandCenter`), *Deadly Disc Arena* (open mapper roster), and *UTron Redigitized* (5-stage *Tron Re-Digitized* campaign in `UTronQuestManager.uc`).

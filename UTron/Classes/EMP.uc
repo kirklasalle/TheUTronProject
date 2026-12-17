@@ -243,7 +243,7 @@ Begin:
 defaultproperties
 {
       Bpulse=None
-      ShieldActive=False
+      ShieldActive=True
       AmmoName=Class'Botpack.RocketPack'
       ReloadCount=1
       PickupAmmoCount=1

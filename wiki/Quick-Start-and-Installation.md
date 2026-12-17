@@ -9,17 +9,20 @@
 
 ---
 
-## 2. Installing UT99 UTron (`v1.0.0-Beta.8`)
+## 2. Installing UT99 UTron (`v2.0.0` Clean-Core)
 
 ### Option A: Automated Release ZIP (`Release/Build_Release.ps1`)
-1. Generate or extract `UTron-Release-1.0.0-Beta.8.zip` directly over a dedicated UT99 v469e folder (so `System/`, `Maps/`, `Textures/`, `Sounds/`, `Music/`, and `.bat` launchers merge cleanly).
-2. *(Opt-In Disc Recovery)* Include `UTronRecovery.u` and `UTronRecovery.int` (via `-IncludeRecovery`) if using the recovered 201-frame Disc animations and Jai-Lai launcher.
+1. Generate or extract `UTron-Release-2.0.0.zip` directly over a dedicated UT99 v469e folder (so `System/`, `Maps/`, `Textures/`, `Sounds/`, `Music/`, and `.bat` launchers merge cleanly with zero retail UT99 file collisions).
+2. *(Opt-In Disc Recovery)* Include `UTronRecovery.u` and `UTronRecovery.int` (via `-IncludeRecovery`) if using the `BetaRestoration` mutator.
 3. Launch using any root `.bat` file:
    - `Launch_UTron.bat` — Full TC entry (`UTronIntro.unr` + UTron menus & HUD)
-   - `Launch_UTron_DDA_DiscCombat.bat` — Instant *Deadly Disc Arena* (`DDA-UTron4-BETA1`)
-   - `Launch_UTron_LightCycles.bat` — Light Cycle Grid match
-   - `Launch_UTron_CityHub.bat` — Cyberic City Hub (`DC-UTron-Cyberic-SECTOR4b`)
-   - `Launch_UTron_Editor.bat` — UnrealEd 2.2 preconfigured with `UTronProject.ini`
+   - `Launch_UTron_ArcadeClassic.bat` — *UTron Arcade Classic* (`UTron-IO-Center2-Beta1` 4-Portal I/O Tower Hub)
+   - `Launch_UTron_DiscsOfUTron.bat` — *Discs of UTron Arcade* (`DOT-$TipTRONicIV`)
+   - `Launch_UTron_DDA_DiscCombat.bat` — *Deadly Disc Arena* (`DDA-UTron4-BETA1` / `UTron.UTronDDA`)
+   - `Launch_UTron_LightCycles.bat` — 90° Light Cycle Grid (`UTron-LC-LightCycleGrid` / `UTron.LightCycleGame`)
+   - `Launch_UTron_Redigitized.bat` — *UTron Redigitized* RPG Campaign (`DC-UTron-Cyberic-SECTOR4b` / `UTron.UTronRedigitized`)
+   - `Launch_UTron_CityHub.bat` — Non-Lethal Sector 4 Social Metropolis (`UTron.UTronHubGame`)
+   - `Launch_UTron_Editor.bat` — UnrealEd 2.2 preconfigured with `UTronEditor.ini`
 
 ### Option B: Direct Source Sync from Repository
 Copy `System\UTron*.u`, `System\UTron*.int`, `System\UTronProject.ini`, plus `Maps\*.unr`, `Textures\*.utx`, `Sounds\*.uax`, and `Music\*.umx` into a clean UT99 v469e install, or compile cleanly from source using [`tools/Test-FullBuild.ps1`](https://github.com/kirklasalle/TheUTronProject/blob/main/tools/Test-FullBuild.ps1).

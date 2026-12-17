@@ -383,11 +383,12 @@ function bool WallInFront() {
     StartTrace=CycleOldLocation;
 //	w=Trace(HitLocation, HitNormal, EndTrace, Location, true,extent);
 
-	foreach traceactors(class'wall', w, HitLocation, HitNormal, EndTrace, StartTrace) {
-	//	 log(" iterator found actor"@w);
-       if (W.IsA('LevelInfo'))
+	foreach TraceActors(class'Actor', a, HitLocation, HitNormal, EndTrace, StartTrace) {
+	//	 log(" iterator found actor"@a);
+       if (a.IsA('LevelInfo'))
 			return true;
-		if (w.IsA('Wall') &&
+		w = Wall(a);
+		if (w != None &&
          w.Collides(Location+vector(Rotation)*CollisionRadius))
 			return true;
 	}

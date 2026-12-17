@@ -50,17 +50,105 @@ Begin Actor Class=Brush Name=DiscsAbyssChamber
         End PolyList
     End Brush
 End Actor
+Begin Actor Class=Brush Name=PlayerPedestalBrush
+    CsgOper=CSG_Add
+    PolyFlags=0
+    Begin Brush Name=PlayerPedestalBrush_Brush
+        Begin PolyList
+            Begin Polygon Flags=0
+                Vertex   -792.0,-192.0,-800.0
+                Vertex   -792.0,192.0,-800.0
+                Vertex   -408.0,192.0,-800.0
+                Vertex   -408.0,-192.0,-800.0
+            End Polygon
+            Begin Polygon Flags=0
+                Vertex   -792.0,-192.0,100.0
+                Vertex   -408.0,-192.0,100.0
+                Vertex   -408.0,192.0,100.0
+                Vertex   -792.0,192.0,100.0
+            End Polygon
+            Begin Polygon Flags=0
+                Vertex   -792.0,-192.0,-800.0
+                Vertex   -408.0,-192.0,-800.0
+                Vertex   -408.0,-192.0,100.0
+                Vertex   -792.0,-192.0,100.0
+            End Polygon
+            Begin Polygon Flags=0
+                Vertex   -792.0,192.0,-800.0
+                Vertex   -792.0,192.0,100.0
+                Vertex   -408.0,192.0,100.0
+                Vertex   -408.0,192.0,-800.0
+            End Polygon
+            Begin Polygon Flags=0
+                Vertex   -792.0,-192.0,-800.0
+                Vertex   -792.0,-192.0,100.0
+                Vertex   -792.0,192.0,100.0
+                Vertex   -792.0,192.0,-800.0
+            End Polygon
+            Begin Polygon Flags=0
+                Vertex   -408.0,-192.0,-800.0
+                Vertex   -408.0,192.0,-800.0
+                Vertex   -408.0,192.0,100.0
+                Vertex   -408.0,-192.0,100.0
+            End Polygon
+        End PolyList
+    End Brush
+End Actor
+Begin Actor Class=Brush Name=SarkPedestalBrush
+    CsgOper=CSG_Add
+    PolyFlags=0
+    Begin Brush Name=SarkPedestalBrush_Brush
+        Begin PolyList
+            Begin Polygon Flags=0
+                Vertex   408.0,-192.0,-800.0
+                Vertex   408.0,192.0,-800.0
+                Vertex   792.0,192.0,-800.0
+                Vertex   792.0,-192.0,-800.0
+            End Polygon
+            Begin Polygon Flags=0
+                Vertex   408.0,-192.0,100.0
+                Vertex   792.0,-192.0,100.0
+                Vertex   792.0,192.0,100.0
+                Vertex   408.0,192.0,100.0
+            End Polygon
+            Begin Polygon Flags=0
+                Vertex   408.0,-192.0,-800.0
+                Vertex   792.0,-192.0,-800.0
+                Vertex   792.0,-192.0,100.0
+                Vertex   408.0,-192.0,100.0
+            End Polygon
+            Begin Polygon Flags=0
+                Vertex   408.0,192.0,-800.0
+                Vertex   408.0,192.0,100.0
+                Vertex   792.0,192.0,100.0
+                Vertex   792.0,192.0,-800.0
+            End Polygon
+            Begin Polygon Flags=0
+                Vertex   408.0,-192.0,-800.0
+                Vertex   408.0,-192.0,100.0
+                Vertex   408.0,192.0,100.0
+                Vertex   408.0,192.0,-800.0
+            End Polygon
+            Begin Polygon Flags=0
+                Vertex   792.0,-192.0,-800.0
+                Vertex   792.0,192.0,-800.0
+                Vertex   792.0,192.0,100.0
+                Vertex   792.0,-192.0,100.0
+            End Polygon
+        End PolyList
+    End Brush
+End Actor
 Begin Actor Class=Engine.PlayerStart Name=PlayerPedestal
-    Location=(X=-600.00,Y=0.00,Z=100.00)
+    Location=(X=-600.00,Y=0.00,Z=160.00)
 End Actor
 Begin Actor Class=Engine.PlayerStart Name=SarkPedestal
-    Location=(X=600.00,Y=0.00,Z=100.00)
+    Location=(X=600.00,Y=0.00,Z=160.00)
 End Actor
 Begin Actor Class=UTron2004.UTronIdentityDiscPickup Name=DiscPickup0
-    Location=(X=-500.00,Y=0.00,Z=110.00)
+    Location=(X=-500.00,Y=0.00,Z=132.00)
 End Actor
 Begin Actor Class=UTron2004.UTronIdentityDiscPickup Name=DiscPickup1
-    Location=(X=500.00,Y=0.00,Z=110.00)
+    Location=(X=500.00,Y=0.00,Z=132.00)
 End Actor
 Begin Actor Class=Engine.Light Name=AbyssGlowCyan
     Location=(X=-600.00,Y=0.00,Z=250.00)

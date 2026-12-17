@@ -8,15 +8,15 @@ Welcome to the **TheUTronProject Official Wiki** — the central encyclopedia, p
 
 ---
 
-## Verified Baseline (`v1.0.0-Beta.8`)
+## Verified Baseline (`v2.0.0` Clean-Core)
 
-| Track / Metric | Verified State (2026-12-04) |
+| Track / Metric | Verified State (2026-12-17) |
 |---|---|
 | **UT99 / GOTY Target** | **OldUnreal 469e** canonical baseline (`469f` supported as forward-compatibility target for 64-bit & UnrealEd 2.2 `FBX`/`OBJ` workflows) |
-| **UT2004 Port Target** | **OldUnreal Patch v3374** (`UTron2004.u` + `.ucl` rebuilt cleanly with `0` errors) |
-| **Core UT99 Packages** | `UTron.u` (`276` classes), `UTronMedia.u` (`20`), `UTronMenu.u` (`92`), `UTronBrowser.u` (`9`), `UTronRecovery.u` (`3`) — all rebuilt from restored source (`0` missing `#exec` inputs) |
-| **Curated Map Library** | **`77` active `.unr` maps** (`0` inspection errors, `0` exact duplicates, `0` missing source classes, `0` package-stem collisions) |
-| **Automated Verification** | **9/9** canonical server smoke checks (`issues=0`), **45/45** netplay soak checks + **2/2** live 469e client sessions, **73/73** GP Bot & **47/47** Living Grid CA benchmarks, **194** Disc Recovery checks, **182** Cycle Lifecycle checks, **78** passing `pytest` tests |
+| **UT2004 Port Target** | **OldUnreal Patch v3374** (`UTron2004.u` `717,669` B + `.ucl` rebuilt cleanly with **`0` errors, `0` warnings**, embedded UTron meshes/textures/audio) |
+| **Core UT99 Packages** | `UTron.u` (`202` classes), `UTronMedia.u` (`10`), `UTronMenu.u` (`70`), clean-room MIT `UTronBrowser.u` (`3`), `UTronRecovery.u` (`3`) — all **5/5** rebuilt with **`0` errors, `0` warnings** |
+| **Curated Map Library** | **`77` active `.unr` maps** (`0` inspection errors, `0` exact duplicates, `0` missing source classes, `0` retail package collisions) |
+| **Automated Verification** | **11/11** `UTronProject.ini` server smoke checks (`issues=0`), **45/45** netplay soak checks + **2/2** live 469e client sessions (`0` load warnings), **73/73** GP Bot & **47/47** Living Grid CA benchmarks, **3/3** UAH `v3.4.0` watertight T3D checks |
 
 ---
 

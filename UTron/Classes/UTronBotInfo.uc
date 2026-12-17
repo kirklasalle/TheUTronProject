@@ -6,33 +6,6 @@
 //=============================================================================
 class UTronBotInfo extends ChallengeBotInfo config(UTronUser);
 
-var() config string VoiceType[32];
-var() config String BotFaces[32];
-var() config bool	bAdjustSkill;
-var() config bool	bRandomOrder; 
-var   config byte	Difficulty;
-
-var() config string BotNames[32];
-var() config int BotTeams[32];
-var() config float BotSkills[32];
-var() config float BotAccuracy[32];
-var() config float CombatStyle[32]; 
-var() config float Alertness[32];
-var() config float Camping[32];
-var() config float StrafingAbility[32];
-var() config string FavoriteWeapon[32];
-var	  byte ConfigUsed[32];
-var() config string BotClasses[32];
-var() config string BotSkins[32];
-var() config byte BotJumpy[32];
-var string AvailableClasses[32], AvailableDescriptions[32], NextBotClass;
-var int NumClasses;
-var localized string Skills[8];
-var string DesiredName;
-
-var int PlayerKills, PlayerDeaths;
-var float AdjustedDifficulty;
-
 function PreBeginPlay()
 {
 	//DON'T Call parent prebeginplay

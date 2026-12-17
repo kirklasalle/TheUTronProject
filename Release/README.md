@@ -1,76 +1,49 @@
-
 > [!IMPORTANT]
 > ### ⚠️ Legal & Fan Tribute Notice
 > **TRON** and all associated titles, characters, names, environments, and distinctive likenesses are registered trademarks and copyright of **The Walt Disney Company**.  
 > **TheUTronProject** is an independent, non-commercial, open-source fan tribute and total conversion for *Unreal Tournament (1999)* created solely for historical preservation, digital archaeology, and community gameplay. This project is **not** affiliated with, authorized by, sponsored by, or endorsed by Disney, Epic Games, or Digital Extremes. No commercial rights are claimed, and zero revenue or donations are accepted.
 
+# UTron v2.0 Clean-Core Release & UMOD Packaging Specification
 
-# UTron Release & UMOD Packaging Specification
+This directory manages distribution packaging and one-click launchers for the **UTron v2.0 Clean-Core Total Conversion** across **Unreal Tournament (1999/GOTY — OldUnreal 469e)** and **Unreal Tournament 2004 (OldUnreal Patch 3374)**.
 
-This directory manages the distribution packaging for the **UTron Total Conversion** for Unreal Tournament (1999/GOTY).
-
-> **Release hold (updated 2026-12-04):** `Build_Release.ps1` now packages from an
-> explicit manifest (UTron packages, `UTron.int`, `UTronProject.ini`, the
-> third-party `drivable.u`/`Utrdev.u` the maps import, launchers, docs) and fails
-> on any missing file; it writes `SHA256SUMS.txt` into the archive. Pass
-> `-IncludeRecovery` to add the opt-in `UTronRecovery` package. The UMOD manifest
-> now requires UT 469 and lists the same files. **Neither output is
-> release-certified:** the shipped `System/UTron.u` predates the current source
-> and cannot yet be rebuilt from the repository (REPRO-01 in the
-> [2026-12-04 due-diligence report](../docs/UTron_Engineering_Due_Diligence_2026-12-04.md)),
-> and the third-party package provenance is unresolved. See also
-> [audit A02](../docs/UTron_Code_Documentation_Audit_2026-11-01.md) and the
-> [map/package approval workflow](../docs/UTron_Map_Curation_Playbook.md).
-> Installation instructions below describe intended formats, not a currently
-> verified installer. Build only in isolated staging, never over a user's installation.
-
-> **Gameplay release hold:** [Core-feature acceptance gates](../docs/UTron_Gameplay_Standards_and_Restoration_Plan.md)
-> now require beta-grounded Deadly Disc restoration, verified LightCycle/baton
-> behavior and the correct per-gametype HUD. Dev Inventory is an incomplete
-> prototype; its INT entries must not ship without a rebuilt UTron package
-> containing the new class. Development-loadout sessions do not qualify
-> ordinary arcade balance, competitive scores or RPG progression.
+> **Verified v2.0.0 Release Gates (2026-12-17):**
+> - All **5** UT99 packages (`UTron.u`, `UTronMedia.u`, `UTronMenu.u`, clean-room MIT `UTronBrowser.u`, `UTronRecovery.u`) compile from repository source with **`0` errors and `0` warnings** (`tools/Test-FullBuild.ps1 -FailOnWarnings`).
+> - `Build_Release.ps1` enforces the **`REL-01` Retail UT99 Package-Stem Collision Gate** (guaranteeing zero stock files like `Nali.umx` or `Botpack.u` can ever be overwritten), packages all 4-team skin packages (`TronSkins`, `SarkSkins`, `FlynnSkins`, `GuardSkins`), `UTronEditor.ini`, and `UTronProject.ini`, and emits `SHA256SUMS.txt`.
+> - Stage 2 **UT2004 (`Release/UT2004/UTron2004.u` + `.ucl`)** compiles with **`0` errors and `0` warnings** (`tools/Test-FullBuild2004.ps1`), embedding authentic UTron 3D meshes, neon textures, and 1982 audio cues.
 
 ---
 
 ## 📦 Distribution Formats
 
-UTron distributes in two primary formats:
-
-1. **UMOD (`.umod`) Installer** — Native Unreal Tournament Module installer that registers seamlessly with UT's `Setup.exe`.
-2. **Standalone Archive (`.zip`)** — Direct file extract matching the UT99 directory structure (`System/`, `Maps/`, `Textures/`, `Sounds/`, `Music/`).
+1. **Standalone Archive (`.zip` via `Build_Release.ps1`)** — Direct extract matching the UT99 directory layout (`System/`, `Maps/`, `Textures/`, `Sounds/`, `Music/`, `Help/UTron/`, plus root `.bat` launchers) with `SHA256SUMS.txt`.
+2. **UMOD (`UTron200.umod` via `UTron_Installer_Manifest.ini`)** — Native Unreal Tournament Module installer manifest targeting OldUnreal Patch 469e+.
 
 ---
 
-## 🛠️ How to Build the UMOD Installer
+## 🛠️ How to Build the Release Archive
 
-1. Ensure the compiled packages exist in `System/`:
-   - `UTron.u`
-   - `UTronMedia.u`
-   - `UTronMenu.u`
-   - `UTronBrowser.u`
-   - `drivable.u`, `Utrdev.u` (third-party, imported by maps)
-   - `UTronRecovery.u` (optional group)
-2. Run the packaging command from the UT root directory using UCC:
-   ```powershell
-   ucc.exe master ..\Release\UTron_Installer_Manifest.ini
-   ```
-3. The resulting `UTron100.umod` will be emitted into this `Release/` directory.
+```powershell
+.\Release\Build_Release.ps1 -Version "2.0.0" -IncludeRecovery -OutputDir "C:\UTronWork\Releases"
+```
+
+To build `UTron200.umod` from an isolated staging folder containing UT99's `ucc.exe`:
+```powershell
+ucc.exe master ..\Release\UTron_Installer_Manifest.ini
+```
 
 ---
 
-## 🚀 How to Install
+## 🚀 How to Install & Launch (UT99 / OldUnreal 469e)
 
-### Method A: UMOD (Recommended for standard UT99 installations)
-1. Double-click `UTron100.umod`.
-2. Follow the Unreal Tournament Setup Wizard.
-3. Select your Unreal Tournament installation folder.
-4. Launch UT and select **UTron** from the game menu.
-
-### Method B: Manual Extraction
-1. Extract the contents of the ZIP release directly into your Unreal Tournament root folder (e.g. `C:\UnrealTournament\`).
-2. Verify that files align with existing subfolders (`Maps/`, `Textures/`, `Sounds/`, `System/`, `Music/`).
-3. Add `ServerPackages=UTron` and `ServerPackages=UTronMedia` to `System\UnrealTournament.ini` for multiplayer hosting.
-4. WebAdmin ships disabled with blank credentials. Before setting `[UWeb.WebServer] bEnabled=True`, set a non-default
-   `AdminUsername` and a strong `AdminPassword` under `[UTServerAdmin.UTServerAdmin]`. Server and game passwords
-   are no longer hard-coded in any UTron game type; set `GamePassword` in your INI if you want a private server.
+1. Extract `UTron-Release-2.0.0.zip` into your Unreal Tournament 99 (OldUnreal 469e) root folder, or launch via an isolated overlay directory.
+2. Use any of the included one-click launchers:
+   - `Launch_UTron.bat` — Full UTron Total Conversion (`UTronIntro.unr` + `UTronMenu`)
+   - `Launch_UTron_ArcadeClassic.bat` — **UTron Arcade Classic** (`UTron-IO-Center2-Beta1.unr` 4-Portal I/O Tower Hub)
+   - `Launch_UTron_DiscsOfUTron.bat` — **Discs of UTron Arcade** (`DOT-$TipTRONicIV.unr`)
+   - `Launch_UTron_DDA_DiscCombat.bat` — **Deadly Disc Arena** (`DDA-UTron4-BETA1.unr` / `UTron.UTronDDA`)
+   - `Launch_UTron_LightCycles.bat` — **90° Light Cycle Grid** (`UTron-LC-LightCycleGrid.unr` / `UTron.LightCycleGame`)
+   - `Launch_UTron_Redigitized.bat` — **UTron Redigitized RPG Campaign** (`DC-UTron-Cyberic-SECTOR4b.unr` / `UTron.UTronRedigitized`)
+   - `Launch_UTron_CityHub.bat` — **Non-Lethal Sector 4 Social Metropolis** (`UTron.UTronHubGame`)
+   - `Launch_UTron_Editor.bat` — **UnrealEd 2.2** pre-configured with `INI=UTronEditor.ini`
+3. WebAdmin ships disabled (`bEnabled=False`) with blank credentials, and `UTronIOPort` ships with `bAllowExternalTravel=False` (`AllowedHosts` allow-list).

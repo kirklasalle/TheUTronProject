@@ -69,7 +69,7 @@ defaultproperties
 {
       decay=0.000000
       TickCount=0
-      RemoteRole=ROLE_SimulatedProxy
+      RemoteRole=ROLE_None
       LifeSpan=0.150000
       DrawType=DT_Mesh
       Style=STY_Translucent

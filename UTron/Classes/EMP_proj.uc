@@ -6,7 +6,6 @@
 // ====================================================================
 
 class EMP_proj extends Grenade;
-var bool bHitWater;
 
 
 simulated function PostBeginPlay()

@@ -1,27 +1,28 @@
 // ====================================================================
-//  Class:  UTron.UTronCustomIOPort
-//  Parent: UTron.UTronIOPort
-//
-//  -=ViRTUAL INTERACTiVE=-
-//  UTron Central User-Designated I/O Gateway
-//  Allows players to configure their custom destination address
-//  via console commands or interactive trigger to launch themselves.
+//  UTron.UTronCustomIOPort
+//  Policy-validated Custom I/O Gateway configured via 'mutate ioport <url>'.
 // ====================================================================
-
 class UTronCustomIOPort extends UTronIOPort;
 
 var() config string DefaultUserAddress;
 
-function SetCustomDestination(string NewURL)
+function bool SetCustomDestination(string NewURL)
 {
+    if (!IsAllowedDestination(NewURL))
+        return False;
+
     URL = NewURL;
     DefaultUserAddress = NewURL;
     SaveConfig();
+    return True;
 }
 
-simulated function Touch(actor Other)
+simulated function Touch(Actor Other)
 {
     local PlayerPawn P;
+
+    if (!bEnabled)
+        return;
 
     P = PlayerPawn(Other);
     if (P != None)
@@ -32,11 +33,11 @@ simulated function Touch(actor Other)
         if (URL == "")
         {
             P.ClientMessage("Central I/O Terminal: No target address specified.");
-            P.ClientMessage("Use console command 'mutate ioport <address>' to set destination.");
+            P.ClientMessage("Use console command 'mutate ioport <map_or_address>' to set destination.");
             return;
         }
 
-        P.ClientMessage("Central I/O Terminal: Teleporting to user destination " $ URL);
+        P.ClientMessage("Central I/O Terminal: Routing to " $ URL);
     }
 
     Super.Touch(Other);
@@ -45,8 +46,8 @@ simulated function Touch(actor Other)
 defaultproperties
 {
     PortTitle="Central Custom I/O Console"
-    DestinationDescription="Player-Specified Remote Server Gateway"
-    DefaultUserAddress="unreal://127.0.0.1:7777/UTron-DDA-Disctutor.unr"
+    DestinationDescription="User-Designated Sector Gateway"
+    DefaultUserAddress="UTron-IO-Center2-Beta1.unr?Game=UTron.UTronArcadeClassic"
     ScaleGlow=4.000000
     DrawScale=3.000000
 }

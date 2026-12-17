@@ -12,7 +12,7 @@ class TeamBeaconTag extends Effects;
 defaultproperties
 {
       bHidden=True
-      RemoteRole=ROLE_SimulatedProxy
+      RemoteRole=ROLE_None
       DrawType=DT_Sprite
       Style=STY_None
       Texture=Texture'Botpack.Icons.I_TeamN'

@@ -1,4 +1,4 @@
-﻿//-----------------------------------------------------------
+//-----------------------------------------------------------
 //
 //-----------------------------------------------------------
 class Recogvader extends actor;
@@ -99,8 +99,8 @@ function playdead(pawn p)
 
 function prebeginplay()
 {
-  multiskins[1]= texture'ammocountbar';
-  multiskins[2]= texture'ammocountbar';
+  multiskins[1]= Texture'UTrondiscs.Base.RedDisc_01';
+  multiskins[2]= Texture'UTrondiscs.Base.RedDisc_01';
   disable('tick');
   destination=location;
 }
@@ -161,7 +161,7 @@ defaultproperties
       velo=(X=0.000000,Y=0.000000,Z=0.000000)
       Destination=(X=0.000000,Y=0.000000,Z=0.000000)
       DrawType=DT_Mesh
-      Mesh=SkeletalMesh'UTron.RecognizerMesh'
+      Mesh=LodMesh'UTron.Recognizer'
       DrawScale=0.750000
       ScaleGlow=0.700000
       CollisionRadius=100.000000

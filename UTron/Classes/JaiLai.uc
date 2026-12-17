@@ -34,7 +34,7 @@ class JaiLai extends UTronTournamentWeapon;
 
 // Digest and compress the animation data. Must come after the sequence declarations.
 // 'VERBOSE' gives more debugging info in UCC.log
-//#exec ANIM DIGEST ANIM=JaiLaiAnims  VERBOSE
+#exec ANIM DIGEST ANIM=JaiLaiAnims
 
 
 //====Arm Skins===================================
@@ -54,7 +54,7 @@ class JaiLai extends UTronTournamentWeapon;
 #exec MESH SEQUENCE MESH=JaiLaiM SEQ=All       STARTFRAME=0 NUMFRAMES=1
 #exec MESH SEQUENCE MESH=JaiLaiM SEQ=JaiLai3RD STARTFRAME=0 NUMFRAMES=1
 #exec MESHMAP NEW   MESHMAP=JaiLaiM MESH=JaiLaiM
-#exec MESHMAP SCALE MESHMAP=JaiLaiM X=0.1 Y=0.1 Z=0.2
+#exec MESHMAP SCALE MESHMAP=JaiLaiM X=0.4 Y=0.4 Z=0.4
 
 //====JaiLaiSkin===================================
 #exec TEXTURE IMPORT NAME=jai-lai3rd_r FILE=Textures\jai-lai3rd_r.PCX //GROUP=JaiLaikins FLAGS=2     //JAiLAi Skin test
@@ -66,7 +66,8 @@ class JaiLai extends UTronTournamentWeapon;
 #exec MESHMAP SETTEXTURE MESHMAP=JaiLaiMesh NUM=1 TEXTURE=jai-lai3rd_r TLOD=30
 #exec MESHMAP SETTEXTURE MESHMAP=JaiLaiMesh NUM=1 TEXTURE=jai-lai3rd_b TLOD=30
 #exec MESHMAP SETTEXTURE MESHMAP=JaiLaiMesh NUM=1 TEXTURE=jai-lai3rd_g TLOD=30
-#exec MESHMAP SETTEXTURE MESHMAP=JaiLaiMesh NUM=1 TEXTURE=jai-lai3rd_y TLOD=30
+#exec MESHMAP SETTEXTURE MESHMAP=JaiLaiMesh NUM=1 TEXTURE=jai-lai3rd_y TLOD=30
+#exec MESHMAP SETTEXTURE MESHMAP=JaiLaiM NUM=0 TEXTURE=jai-lai3rd_b TLOD=30
 
 Var	Bool	bLoaded, bDebug;
 var texture TeamArmSkins[4], TeamJaiLaiSkins[4];
@@ -90,7 +91,7 @@ function Fire( float Value )
 		Start = Owner.Location + CalcDrawOffset();
 		Start = Start + FireOffset.X * X + FireOffset.Y * Y + FireOffset.Z * Z;
 		AdjustedAim = pawn(owner).AdjustToss(AltProjectileSpeed, Start, AimError, True, bAltWarnTarget);
-		Spawn(class'JaiLaiBall',,, Start,AdjustedAim);
+		JBL = Spawn(class'JaiLaiBall', Owner, , Start, AdjustedAim);
 		bLoaded=False;
 		ClientAltFire(Value);
 		//GoToState('NormalFire');
@@ -229,38 +230,27 @@ Begin:
 
 state catching
 {
-	function Tick( float DeltaTime )
-	{
-		//Replace with some sort of catch anim
-		//PlayAnim('Catch1');//testing
-		//Pawn(Owner).ClientMessage("Ready for catching!",'CriticalEvent');
-		if((pawn(Owner).bAltFire == 1) || bLoaded)
-
-		{
-			log("***********************Did we catch it!?!?!");
-			Pawn(Owner).ClientMessage("Loaded or waiting",'CriticalEvent');
- 			bloaded=True;
-			JBL.Destroy();
-			finish();
-			GoToState('idle');//testing
-
-
-		}
-		else
-		if (!bLoaded)
-		{
-		bloaded=FAlse;
-		finish();
-		GoToState('idle');//testing
-		}
-		//GoToState('idle');
-	}
-	function AnimEnd()
-	{
-	}
-	function BeginState()
-	{
-	}
+    function Tick(float DeltaTime)
+    {
+        if (Owner == None)
+            return;
+        if (JBL == None || JBL.bDeleteMe)
+        {
+            bLoaded = True;
+            Finish();
+            GotoState('Idle');
+            return;
+        }
+        if (Pawn(Owner) != None && Pawn(Owner).bAltFire == 1 && VSize(JBL.Location - Owner.Location) < 220.0)
+        {
+            bLoaded = True;
+            JBL.Destroy();
+            JBL = None;
+            PlayAltFiring();
+            Finish();
+            GotoState('Idle');
+        }
+    }
 Begin:
 }
 //===============================
@@ -319,7 +309,7 @@ defaultproperties
       TeamArmSkins(3)=Texture'UTronDiscs.Base.YellowArm_01'
       TeamJaiLaiSkins(0)=Texture'UTron.jai-lai3rd_r'
       TeamJaiLaiSkins(1)=Texture'UTron.jai-lai3rd_b'
-      TeamJaiLaiSkins(2)=None
+      TeamJaiLaiSkins(2)=Texture'UTron.jai-lai3rd_g'
       TeamJaiLaiSkins(3)=Texture'UTron.jai-lai3rd_y'
       JBL=None
       AttackAnimStyle=0

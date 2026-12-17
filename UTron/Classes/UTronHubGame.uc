@@ -1,33 +1,27 @@
 // ====================================================================
-//  Class:  UTron.UTronHubGame
-//  Parent: UTron.UTronGameInfo
-//
-//  -=ViRTUAL INTERACTiVE=-
-//  UTron City Hub Social Server Ruleset
-//  Provides persistent city-scale non-lethal community hangout spaces,
-//  social chat spaces, I/O Port server jumping, and conversational AI.
+//  UTron.UTronHubGame
+//  Clean-Core v2.0 Peaceful Multi-Server City Hub Gametype.
+//  Eliminates unknown defaultproperty bNoWeapons warning (AST-01) and enforces
+//  genuinely weaponless peaceful social/portal hub rules.
 // ====================================================================
+class UTronHubGame extends UTronGameInfo
+    config(UTronProject);
 
-class UTronHubGame extends UTronGameInfo;
+var() config bool bPeacefulHub;
+var UTronAIMLBridge AIMLBridge;
 
-var() string HubCityName;
-var() string HubMotD;
-
-event PostBeginPlay()
+event PreBeginPlay()
 {
-    Super.PostBeginPlay();
-    Log("=================================================");
-    Log("  UTron Digital City Hub Server Initialized");
-    Log("  City Sector: " $ HubCityName);
-    Log("=================================================");
+    Super.PreBeginPlay();
+    AIMLBridge = Spawn(class'UTron.UTronAIMLBridge');
 }
 
-event playerpawn Login
+event PlayerPawn Login
 (
     string Portal,
     string Options,
     out string Error,
-    class<playerpawn> SpawnClass
+    class<PlayerPawn> SpawnClass
 )
 {
     local PlayerPawn NewPlayer;
@@ -35,25 +29,56 @@ event playerpawn Login
     NewPlayer = Super.Login(Portal, Options, Error, SpawnClass);
     if (NewPlayer != None)
     {
-        NewPlayer.ClientMessage("Welcome to the Digital City Hub: " $ HubCityName);
-        NewPlayer.ClientMessage("Hub Announcement: " $ HubMotD);
-        NewPlayer.ClientMessage("Step into I/O Ports to transport to remote game servers.");
+        NewPlayer.ClientMessage("=== UTron I/O City Hub ===");
+        NewPlayer.ClientMessage("Non-combat transit sector. Step into I/O Ports to enter Game Grid arenas.");
     }
     return NewPlayer;
 }
 
-// Disable lethal combat in the social hub city
-function int ReduceDamage(int Damage, name DamageType, pawn injured, pawn instigatedBy)
+function AddDefaultInventory(Pawn PlayerPawn)
 {
-    return 0; // Absolute safety in the social city hub
+    local Inventory Inv, NextInv;
+
+    if (PlayerPawn == None)
+        return;
+
+    if (bPeacefulHub)
+    {
+        for (Inv = PlayerPawn.Inventory; Inv != None; Inv = NextInv)
+        {
+            NextInv = Inv.Inventory;
+            if (Inv.IsA('Weapon'))
+            {
+                PlayerPawn.DeleteInventory(Inv);
+                Inv.Destroy();
+            }
+        }
+        PlayerPawn.Weapon = None;
+        PlayerPawn.PendingWeapon = None;
+        return;
+    }
+
+    Super.AddDefaultInventory(PlayerPawn);
+}
+
+function int ReduceDamage(int Damage, name DamageType, Pawn Injured, Pawn InstigatedBy)
+{
+    if (bPeacefulHub)
+        return 0;
+    return Super.ReduceDamage(Damage, DamageType, Injured, InstigatedBy);
 }
 
 defaultproperties
 {
-    HubCityName="Tron City Metropolis (Sector 0)"
-    HubMotD="Peaceful Program Gathering Zone. Respect all Users & Programs."
-    bNoWeapons=True
-    bCanViewOthers=True
-    BeaconName="UTronHub"
-    GameName="UTron City Hub"
+    bPeacefulHub=True
+    DefaultWeapon=None
+    HUDType=Class'UTron.UTronHUD'
+    ScoreBoardType=Class'UTron.UTronFFAScoreBoard'
+    MapListType=Class'UTron.RedigitizedMaplist'
+    MapPrefix="UTron-IO"
+    BeaconName="HUB"
+    GameName="UTron I/O City Hub"
+    bDeathMatch=False
+    FragLimit=0
+    TimeLimit=0
 }

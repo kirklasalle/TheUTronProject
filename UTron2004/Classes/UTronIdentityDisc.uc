@@ -25,7 +25,7 @@ function AdjustPlayerDamage(out int Damage, Pawn InstigatedBy, Vector HitLocatio
         if (vector(Instigator.Rotation) Dot Normal(HitLocation - Instigator.Location) < 0.2)
         {
             Damage *= 0.15; // 85% damage deflection by Identity Shield
-            Instigator.PlaySound(Sound'WeaponSounds.ShockRifle.ShockRifleAltFire', SLOT_Misc, 1.0,, 400.0);
+            Instigator.PlaySound(Sound'UTron2004.DSCdeflect', SLOT_Misc, 1.4,, 500.0);
         }
     }
 }
@@ -51,7 +51,7 @@ defaultproperties
     DisplayFOV=70.000000
     PlayerViewOffset=(X=20.000000,Y=10.000000,Z=-8.000000)
     SmallViewOffset=(X=24.000000,Y=12.000000,Z=-10.000000)
-    SelectSound=Sound'PickupSounds.ShockRiflePickup'
+    SelectSound=Sound'UTron2004.ARCADESFXSpawn'
     AIRating=0.750000
     CurrentRating=0.750000
     bCanThrow=False

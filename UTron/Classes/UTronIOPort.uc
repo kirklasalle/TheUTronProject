@@ -11,6 +11,8 @@
 class UTronIOPort extends Teleporter
     config(UTronProject);
 
+#exec OBJ LOAD FILE=..\Sounds\UTronMedia1.uax PACKAGE=UTronMedia1
+
 var() string PortTitle;
 var() string DestinationDescription;
 var() bool bShowBeamFX;
@@ -138,7 +140,7 @@ defaultproperties
     bShowBeamFX=True
     bAllowExternalTravel=False
     URL="unreal://127.0.0.1:7777/UTron-DDA-Disctutor.unr"
-    TeleportSound=Sound'Botpack.Translocator.Translocate'
+    TeleportSound=Sound'UTronMedia1.ARCADESFXSpawn'
     AmbientHum=Sound'Botpack.PulseGun.PulseBolt'
     DrawType=DT_Mesh
     Mesh=LodMesh'UTron.Ring'

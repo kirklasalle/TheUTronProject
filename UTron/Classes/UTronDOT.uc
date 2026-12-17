@@ -1,80 +1,43 @@
 // ====================================================================
-//  Class:  UTron.UTronDOT
-//  Parent: UTron.UTronTeamGamePlus
-//
-//  <Enter a description here>
+//  UTron.UTronDOT
+//  Clean-Core v2.0 Discs of UTron Arcade Gametype (Canonical Map: DOT-$TipTRONicIV).
 // ====================================================================
-
 class UTronDOT extends UTronArcadeGame
-        config(UTronProject);
+    config(UTronProject);
 
 #exec AUDIO IMPORT FILE="Sounds\ARCADESFXSpawn.wav" NAME="Newlife" GROUP=vaders
 
 var() int PointsPerKill;
-var bool bscoreteamkills;
-var config bool bHighDetailGhosts;
 var int TotalKills, NumGhosts;
-var localized string AltStartupMessage;
-var PlayerPawn LocalPlayer;
 
-
-//============================================================
-function bool CheckReplacement(Actor Other, out byte bSuperRelevant)
-
+event PreBeginPlay()
 {
-     if(Other.IsA('ImpactHammer') || Other.IsA('Enforcer') || Other.Isa('Shockrifle')
-      || Other.Isa('PulseGun') || Other.Isa('Ripper') || Other.Isa('Minigun2')
-      || Other.Isa('UT_Eightball') || Other.IsA('Translocator'))
-              return false;
-     //return true;
-}
+    local Mutator RepMut;
 
-function bool IsRelevant(actor Other)
-{
-    local Mutator M;
-    local bool bArenaMutator;
-
-    for (M = BaseMutator; M != None; M = M.NextMutator)
-    {
-        if (M.IsA('Arena'))
-            bArenaMutator = True;
-    }
-
-    if ( bArenaMutator )
-    {
-        if ( Other.IsA('Inventory') && (Inventory(Other).MyMarker != None) && !Other.IsA('UT_Jumpboots') && !Other.IsA('Ammo'))
-        {
-            Inventory(Other).MyMarker.markedItem = None;
-            return false;
-        }
-    } else {
-        if ( Other.IsA('Inventory') && (Inventory(Other).MyMarker != None) && !Other.IsA('UT_Jumpboots'))
-        {
-            Inventory(Other).MyMarker.markedItem = None;
-            return false;
-        }
-    }
-
-    return Super.IsRelevant(Other);
+    Super.PreBeginPlay();
+    RepMut = Spawn(class'UTron.UTronWeaponReplaceMutator');
+    if (RepMut != None && BaseMutator != None)
+        BaseMutator.AddMutator(RepMut);
 }
 
 function StartMatch()
 {
-
-	//play sound for start game Original Disc Of Tron start audio
-        PlaySound(Sound'UTronMedia1.ARCADESarkGameStart',SLOT_Misc, 13.0, true,,);
-	Super.Startmatch();
+    PlaySound(Sound'UTronMedia1.ARCADESarkGameStart', SLOT_Misc, 13.0, True);
+    Super.StartMatch();
 }
 
-function AddDefaultInventory(pawn PlayerPawn)
+function AddDefaultInventory(Pawn PlayerPawn)
 {
     local Weapon NewWeapon;
     local Inventory Inv, NextInv;
 
-    if (PlayerPawn.IsA('Spectator') || (bRequireReady && (CountDown > 0)))
+    if (PlayerPawn == None || PlayerPawn.IsA('Spectator')
+        || PlayerPawn.PlayerRestartState == 'PlayerSpectating'
+        || (bRequireReady && CountDown > 0))
+    {
         return;
+    }
 
-    // Clear generic weapons
     for (Inv = PlayerPawn.Inventory; Inv != None; Inv = NextInv)
     {
         NextInv = Inv.Inventory;
@@ -85,7 +48,6 @@ function AddDefaultInventory(pawn PlayerPawn)
         }
     }
 
-    // Equip Discs of UTron Arcade signature weapons
     GiveWeapon(PlayerPawn, "UTron.DeadlyDisc");
     GiveWeapon(PlayerPawn, "UTron.JaiLai");
 
@@ -96,16 +58,28 @@ function AddDefaultInventory(pawn PlayerPawn)
         PlayerPawn.PendingWeapon = None;
         NewWeapon.Instigator = PlayerPawn;
         NewWeapon.BringUp();
-        if (PlayerPawn.IsA('PlayerPawn'))
+        if (PlayerPawn(PlayerPawn) != None)
             PlayerPawn(PlayerPawn).ChangedWeapon();
     }
 }
 
-function bool RestartPlayer(pawn aPlayer)
+function Killed(Pawn Killer, Pawn Other, name DamageType)
+{
+    if (Killer != None && Killer != Other)
+    {
+        TotalKills++;
+        scorepoints(Killer, PointsPerKill);
+    }
+    Super.Killed(Killer, Other, DamageType);
+}
+
+function bool RestartPlayer(Pawn aPlayer)
 {
     local bool bSuccess;
+
     bSuccess = Super.RestartPlayer(aPlayer);
-    if (bSuccess && aPlayer != None)
+    if (bSuccess && aPlayer != None && !aPlayer.IsA('Spectator')
+        && aPlayer.PlayerRestartState != 'PlayerSpectating')
     {
         aPlayer.Health = aPlayer.Default.Health;
         aPlayer.bHidden = False;
@@ -116,27 +90,28 @@ function bool RestartPlayer(pawn aPlayer)
 
 defaultproperties
 {
-      PointsPerKill=100
-      bScoreTeamKills=False
-      bHighDetailGhosts=False
-      TotalKills=0
-      NumGhosts=0
-      AltStartupMessage=""
-      LocalPlayer=None
-      maxcombatants=4
-      WaitTimeout=10
-      FriendlyFireScale=1.000000
-      MaxTeams=4
-      GoalTeamScore=10.000000
-      FragLimit=3
-      TimeLimit=5
-      bUseTranslocator=True
-      TourneyMessage="Greetings Program!"
-      MaxCommanders=0
-      bNoMonsters=True
-      ScoreBoardType=Class'UTron.UTronDOTScoreBoard'
-      BotMenuType="UTronMenu.UTronBotConfigSClient"
-      RulesMenuType="UTronMenu.UTronRulesCWindow"
-      MapListType=Class'UTron.DOTMaplist'
-      GameName="Discs of UTron Arcade"
+    PointsPerKill=250
+    PointsPerNewLife=2500
+    StartLives=3
+    bScoreTeamKills=False
+    bHighDetailGhosts=False
+    maxcombatants=4
+    WaitTimeout=10
+    FriendlyFireScale=1.000000
+    MaxTeams=4
+    GoalTeamScore=10.000000
+    FragLimit=0
+    TimeLimit=10
+    bUseTranslocator=False
+    TourneyMessage="Greetings Program!"
+    MaxCommanders=0
+    bNoMonsters=True
+    ScoreBoardType=Class'UTron.UTronDOTScoreBoard'
+    HUDType=Class'UTron.UTronHUD'
+    BotMenuType="UTronMenu.UTronBotConfigSClient"
+    RulesMenuType="UTronMenu.UTronRulesCWindow"
+    MapListType=Class'UTron.DOTMaplist'
+    MapPrefix="DOT"
+    BeaconName="DOT"
+    GameName="Discs of UTron Arcade"
 }

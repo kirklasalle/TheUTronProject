@@ -34,7 +34,7 @@ simulated function PostBeginPlay()
 		}
 
 		// 3. Play authentic cybernetic crash explosion sound
-		PlaySound(Sound(DynamicLoadObject("UTronSFX.Explosion1", class'Sound')), SLOT_Misc, 12.0);
+		PlaySound(Sound'UnrealShare.General.Expl03', SLOT_Misc, 12.0);
 	}
 }
 

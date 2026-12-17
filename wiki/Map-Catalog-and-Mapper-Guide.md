@@ -6,7 +6,7 @@ The `Maps/` directory contains **77 curated unique `.unr` files** (`0` inspectio
 
 ## 1. Canonical Gametype Map Prefixes & Menu Routing
 
-`UTronMenu` (`UTronStartGameCW.uc` and `UTronMenuStartMatchClientWindow.uc`) enforces exact rosters per mode:
+`UTronMenu` (`UTronMenuStartMatchClientWindow.uc` and `UTronMenuMapListCW.uc`) enforces exact rosters per mode:
 
 | Gametype Class | Map Allocation | Notes |
 |---|---|---|

@@ -7,8 +7,8 @@
 ## 1. Verified Patch 3374 Build (`Release/UT2004/`)
 
 Rebuilt cleanly in an isolated sandbox against **OldUnreal UT2004 v3374** (`tools/Test-FullBuild2004.ps1` $\to$ `UCC.exe make` + `UCC.exe exportcache`):
-- **`Release/UT2004/UTron2004.u`:** `90,681` bytes (`0` errors, `1` pre-existing warning; SHA-256 `3965241F9502D6226C63C661077B1176F434CA3ED903D70DC0A704980BB7B8F5`)
-- **`Release/UT2004/UTron2004.ucl`:** `4,968` bytes (`ucl_exit=0`; SHA-256 `2744CF7F69F9FE6A7AD59790120ABE3113E15ADE79F291D4E568504C1A897B44`)
+- **`Release/UT2004/UTron2004.u`:** `717,669` bytes (**`0` errors, `0` warnings**, embedding real UTron `.3d` meshes, neon `.pcx` textures, and 1982 `.wav` audio cues; SHA-256 `CD52858D4615A554EC4ED9569E60CF561D66E2927A1F8CC75A4964BA70BD7D11`)
+- **`Release/UT2004/UTron2004.ucl`:** `4,975` bytes (`ucl_exit=0`; SHA-256 `9898DADC63AAD6172676E3243F86D2D1C38E64BA2F854AED92AFBCD17EBE5524`)
 
 ---
 

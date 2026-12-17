@@ -9,8 +9,6 @@ class EMPfield extends ForceFieldProj;
 
 #exec OBJ LOAD FILE=..\Sounds\UTronMedia1.uax PACKAGE=UTronMedia1
 
-var() int Charge;
-
 
 	function PostBeginPlay()
 	{

@@ -1,3 +1,10 @@
+//=============================================================================
+// UTronLightCycle
+// Clean-Core v2.0 90-Degree Orthogonal Light Cycle for UT2004 (CRIT-09 Fixed).
+// - FIFO-bounded trail wall history (MaxTrailSegments = 120)
+// - Authoritative ServerTurn90 RPC for dedicated servers
+// - Authentic UTron CYCLEengine, CYCLEcycturn, CYCLEstart, and SFXDeRez sounds
+//=============================================================================
 class UTronLightCycle extends ONSVehicle
     config(User);
 
@@ -6,25 +13,60 @@ var float TurnCooldown;
 var float CycleSpeed;
 var float BoostSpeed;
 var bool bBoosting;
+var int MaxTrailSegments;
 var vector LastCornerLocation;
 var UTronLightCycleTrailSegment CurrentSegment;
 var array<UTronLightCycleTrailSegment> TrailHistory;
 
+replication
+{
+    reliable if (Role < ROLE_Authority)
+        ServerTurn90;
+    reliable if (Role == ROLE_Authority)
+        HeadingYaw;
+}
+
 simulated function PostBeginPlay()
 {
     Super.PostBeginPlay();
-    HeadingYaw = (Rotation.Yaw + 8192) & 49152; // Snap initial heading to nearest 90 degrees (0, 16384, 32768, 49152)
+    HeadingYaw = (Rotation.Yaw + 8192) & 49152;
     LastCornerLocation = Location;
+    Skins[0] = Texture'UTron2004.BlueDisc_01';
+    if (Role == ROLE_Authority)
+        StartNewTrailSegment();
+}
+
+function ServerTurn90(int Dir)
+{
+    if (TurnCooldown > 0.0 || Driver == None)
+        return;
+
+    if (Dir < 0)
+        HeadingYaw = (HeadingYaw - 16384) & 65535;
+    else
+        HeadingYaw = (HeadingYaw + 16384) & 65535;
+
+    TurnCooldown = 0.20;
+    PlaySound(Sound'UTron2004.CYCLEcycturn', SLOT_Misc, 1.4,, 600.0);
     StartNewTrailSegment();
 }
 
 function StartNewTrailSegment()
 {
+    // Evict oldest trail segment when FIFO cap is reached (CRIT-09)
+    while (TrailHistory.Length >= MaxTrailSegments && MaxTrailSegments > 0)
+    {
+        if (TrailHistory[0] != None)
+            TrailHistory[0].Destroy();
+        TrailHistory.Remove(0, 1);
+    }
+
     CurrentSegment = Spawn(class'UTronLightCycleTrailSegment', self,, Location, rot(0,0,0));
     if (CurrentSegment != None)
     {
         CurrentSegment.OwnerCycle = self;
         CurrentSegment.TrailInstigator = Driver;
+        CurrentSegment.UpdateSegment(Location, Location);
         TrailHistory[TrailHistory.Length] = CurrentSegment;
         LastCornerLocation = Location;
     }
@@ -36,15 +78,15 @@ simulated function Destroyed()
     for (i = 0; i < TrailHistory.Length; i++)
     {
         if (TrailHistory[i] != None)
-        {
             TrailHistory[i].Destroy();
-        }
     }
+    TrailHistory.Length = 0;
     Super.Destroyed();
 }
 
 simulated function Died(Controller Killer, class<DamageType> damageType, vector HitLocation)
 {
+    PlaySound(Sound'UTron2004.SFXDeRez', SLOT_Pain, 2.0,, 800.0);
     Spawn(class'XEffects.ShockExplosionCore',,, Location);
     Super.Died(Killer, damageType, HitLocation);
 }
@@ -58,42 +100,39 @@ simulated function Tick(float DeltaTime)
     Super.Tick(DeltaTime);
 
     if (TurnCooldown > 0)
-    {
         TurnCooldown -= DeltaTime;
-    }
 
     if (Driver != None)
     {
-        // Check for Discrete 90-Degree Orthogonal Turns (Movie & Arcade Accurate)
         if (TurnCooldown <= 0.0)
         {
             if (Steering < -0.3 || (PlayerController(Controller) != None && PlayerController(Controller).aStrafe < -0.3))
             {
-                // Turn Left 90 Degrees
-                HeadingYaw = (HeadingYaw - 16384) & 65535;
-                TurnCooldown = 0.22;
-                PlaySound(Sound'WeaponSounds.ShockRifle.ShockRifleAltFire', SLOT_Misc, 1.2,, 500.0);
-                StartNewTrailSegment();
+                if (Role == ROLE_Authority)
+                    ServerTurn90(-1);
+                else
+                {
+                    TurnCooldown = 0.20;
+                    ServerTurn90(-1);
+                }
             }
             else if (Steering > 0.3 || (PlayerController(Controller) != None && PlayerController(Controller).aStrafe > 0.3))
             {
-                // Turn Right 90 Degrees
-                HeadingYaw = (HeadingYaw + 16384) & 65535;
-                TurnCooldown = 0.22;
-                PlaySound(Sound'WeaponSounds.ShockRifle.ShockRifleAltFire', SLOT_Misc, 1.2,, 500.0);
-                StartNewTrailSegment();
+                if (Role == ROLE_Authority)
+                    ServerTurn90(1);
+                else
+                {
+                    TurnCooldown = 0.20;
+                    ServerTurn90(1);
+                }
             }
         }
 
         bBoosting = (Throttle > 0.5);
         if (bBoosting)
-        {
             CurrentForwardSpeed = BoostSpeed;
-        }
         else
-        {
             CurrentForwardSpeed = CycleSpeed;
-        }
 
         TargetRot = rot(0, 0, 0);
         TargetRot.Yaw = HeadingYaw;
@@ -103,30 +142,19 @@ simulated function Tick(float DeltaTime)
         Velocity.X = MoveVec.X;
         Velocity.Y = MoveVec.Y;
 
-        // Update active light wall segment
-        if (CurrentSegment != None)
-        {
+        if (Role == ROLE_Authority && CurrentSegment != None)
             CurrentSegment.UpdateSegment(LastCornerLocation, Location);
-        }
     }
-}
-
-simulated function Bump(Actor Other)
-{
-    if (Other.IsA('UTronLightCycleTrailSegment'))
-    {
-        TakeDamage(10000.0, None, Location, vect(0,0,0), class'UTronDamTypeLightWall');
-    }
-    Super.Bump(Other);
 }
 
 defaultproperties
 {
     VehicleNameString="UTron Light Cycle"
     VehiclePositionString="in a Light Cycle"
-    VehicleDescription="The iconic high-speed Light Cycle from TRON. Travels at extreme velocities and executes strict instantaneous 90-degree orthogonal snap turns, leaving a fatal light wall barrier in its wake."
+    VehicleDescription="The iconic high-speed Light Cycle from TRON. Travels at extreme velocities and executes strict instantaneous 90-degree orthogonal snap turns, leaving a fatal planar light wall barrier in its wake."
     CycleSpeed=1800.000000
     BoostSpeed=2600.000000
+    MaxTrailSegments=120
     Health=300
     HealthMax=300
     DrawType=DT_Mesh
@@ -134,16 +162,11 @@ defaultproperties
     DrawScale=1.200000
     AmbientGlow=255
     bUnlit=True
-    bDynamicLight=True
-    LightType=LT_Steady
-    LightEffect=LE_NonIncidence
-    LightBrightness=255.000000
-    LightHue=140
-    LightSaturation=20
-    LightRadius=10.000000
-    SoundVolume=180
+    bDynamicLight=False
+    SoundVolume=200
     SoundRadius=600.000000
-    IdleSound=Sound'WeaponSounds.ShockRifle.ShockRifleFire'
+    IdleSound=Sound'UTron2004.CYCLEengine'
+    StartUpSound=Sound'UTron2004.CYCLEstart'
     TPCamDistance=380.000000
     TPCamLookat=(X=-20.000000,Y=0.000000,Z=40.000000)
     TPCamWorldOffset=(X=0.000000,Y=0.000000,Z=80.000000)

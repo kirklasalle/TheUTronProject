@@ -1,0 +1,10 @@
+[Public]
+Object=(Name=SarkSkins.sark1,Class=Texture,Description="Commander Sark")
+Object=(Name=SarkSkins.sark2,Class=Texture)
+Object=(Name=SarkSkins.sark3,Class=Texture)
+Object=(Name=SarkSkins.sark4,Class=Texture)
+Object=(Name=SarkSkins.sark1T_0,Class=Texture)
+Object=(Name=SarkSkins.sark1T_1,Class=Texture)
+Object=(Name=SarkSkins.sark1T_2,Class=Texture)
+Object=(Name=SarkSkins.sark1T_3,Class=Texture)
+Object=(Name=SarkSkins.sark5sark,Class=Texture,Description="Sark")

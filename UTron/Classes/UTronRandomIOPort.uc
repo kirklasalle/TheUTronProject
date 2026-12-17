@@ -1,47 +1,39 @@
 // ====================================================================
-//  Class:  UTron.UTronRandomIOPort
-//  Parent: UTron.UTronIOPort
-//
-//  -=ViRTUAL INTERACTiVE=-
-//  UTron Quantum Random I/O Port Gateway
-//  Selects a random active game server from the community server pool
-//  and teleports the stepping program dynamically.
+//  UTron.UTronRandomIOPort
+//  Server-authoritative Random I/O Gateway (v2.0).
+//  Defaults to canonical local UTron maps so policy checks pass out of the box.
 // ====================================================================
-
 class UTronRandomIOPort extends UTronIOPort;
 
-var() string ServerPool[16];
-var() int ServerCount;
+var() config string ServerPool[16];
+var() config int ServerCount;
 
 function PostBeginPlay()
 {
     Super.PostBeginPlay();
-    if (ServerCount == 0)
+    if (ServerCount <= 0)
     {
-        // Seed default community grid servers
-        ServerPool[0] = "unreal://utron.gamegrid.net:7777/UTron-DDA-Disctutor.unr";
-        ServerPool[1] = "unreal://utron.gamegrid.net:7778/Cycle-MapBeta3.unr";
-        ServerPool[2] = "unreal://utron.gamegrid.net:7779/DM-Discs_Of_Tron.unr";
-        ServerPool[3] = "unreal://utron.gamegrid.net:7780/DDA-UTron4-BETA1.unr";
+        ServerPool[0] = "DDA-UTron4-BETA1.unr?Game=UTron.UTronDDA";
+        ServerPool[1] = "UTron-LC-LightCycleGrid.unr?Game=UTron.LightCycleGame";
+        ServerPool[2] = "DOT-$TipTRONicIV.unr?Game=UTron.UTronDOT";
+        ServerPool[3] = "UTron-Tank-IOTower-42.unr?Game=UTron.TankGame";
         ServerCount = 4;
     }
 }
 
-simulated function Touch(actor Other)
+simulated function Touch(Actor Other)
 {
-    local int Pick;
     local PlayerPawn P;
+    local int Pick;
 
-    if (ServerCount > 0)
-    {
-        Pick = Rand(ServerCount);
-        URL = ServerPool[Pick];
-        PortTitle = "Quantum Random Portal (Server #" $ (Pick + 1) $ ")";
-    }
+    if (!bEnabled)
+        return;
 
     P = PlayerPawn(Other);
-    if (P != None)
+    if (P != None && ServerCount > 0 && Role == ROLE_Authority)
     {
+        Pick = Rand(Min(ServerCount, 16));
+        URL = ServerPool[Pick];
         P.ClientMessage("Quantum Random I/O Routing engaged! Target: " $ URL);
     }
 
@@ -51,7 +43,7 @@ simulated function Touch(actor Other)
 defaultproperties
 {
     PortTitle="Quantum Random I/O Port"
-    DestinationDescription="Random Live Community Game Server"
-    ScaleGlow=3.500000
-    DrawScale=2.500000
+    DestinationDescription="Random Canonical UTron Arena Gateway"
+    LightHue=195
+    LightBrightness=255
 }

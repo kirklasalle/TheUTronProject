@@ -94,18 +94,18 @@ function Created()
 	ControlOffset += 25;
 
 	// Auto Adjust
-	/*AutoAdjustCheck = UWindowCheckbox(CreateControl(class'UWindowCheckbox', ControlLeft, ControlOffset, ControlWidth, 1));
+	AutoAdjustCheck = UWindowCheckbox(CreateControl(class'UWindowCheckbox', ControlLeft, ControlOffset, ControlWidth, 1));
 	AutoAdjustCheck.SetText(AutoAdjustText);
 	AutoAdjustCheck.SetHelpText(AutoAdjustHelp);
 	AutoAdjustCheck.SetFont(F_Normal);
-	AutoAdjustCheck.Align = TA_Right;  */
+	AutoAdjustCheck.Align = TA_Right;
 
 	// Random Order
-	/*RandomCheck = UWindowCheckbox(CreateControl(class'UWindowCheckbox', ControlRight, ControlOffset, ControlWidth, 1));
+	RandomCheck = UWindowCheckbox(CreateControl(class'UWindowCheckbox', ControlRight, ControlOffset, ControlWidth, 1));
 	RandomCheck.SetText(RandomText);
 	RandomCheck.SetHelpText(RandomHelp);
 	RandomCheck.SetFont(F_Normal);
-	RandomCheck.Align = TA_Right;*/
+	RandomCheck.Align = TA_Right;
 	ControlOffset += 25;
 
 }
@@ -194,6 +194,7 @@ function Notify(UWindowDialogControl C, byte E)
 			RandomChecked();
 			break;
 		}
+	break;
 	case DE_Click:
 		switch(C)
 		{

@@ -19,12 +19,6 @@ class UTronTournamentMale extends UTronTournamentPlayer
 #exec OBJ LOAD FILE=..\Sounds\UTronVoice.uax //PACKAGE=UTronVoice
 #exec OBJ LOAD FILE=..\Sounds\UTronMedia1.uax //PACKAGE=UTronMedia
 
-
-
-var class<UTronCriticalEventPlus> TimeMessageClass;
-var mesh PMesh;
-var bool bLockView;
-
 /*
 replication
 {
@@ -57,9 +51,9 @@ function UpdateRotation(float DeltaTime, float maxPitch)
 
 function TimeMessage(int Num)
 {
-    if ( TimeMessageClass == None )
-        TimeMessageClass = class<UTronCriticalEventPlus>(DynamicLoadObject("UTronTimeMessage", class'Class'));
-    ReceiveLocalizedMessage( TimeMessageClass, 16 - Num );
+    if ( UTronTimeMessageClass == None )
+        UTronTimeMessageClass = class<UTronCriticalEventPlus>(DynamicLoadObject("UTron.UTronTimeMessage", class'Class'));
+    ReceiveLocalizedMessage( UTronTimeMessageClass, 16 - Num );
 }
 
 function PlayWinMessage(bool bWinner)
@@ -318,7 +312,6 @@ function PlayRightHit(float tweentime)
 
 defaultproperties
 {
-      TimeMessageClass=None
       PMesh=None
       bLockView=False
 }

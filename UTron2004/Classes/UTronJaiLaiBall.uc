@@ -127,6 +127,8 @@ defaultproperties
     bCollideWorld=True
     bBounce=True
     Physics=PHYS_Falling
+    RicochetSound=Sound'UTron2004.DiscBounce'
+    CatchSound=Sound'UTron2004.DSCdeflect'
     LifeSpan=12.000000
     DrawType=DT_StaticMesh
     StaticMesh=StaticMesh'XGame_rc.BallMesh'

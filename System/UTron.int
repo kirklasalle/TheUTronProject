@@ -1,46 +1,48 @@
 [General]
-Start=UTron(Starting)
+Start=UTron (Starting)
 Exit=UTron (Exiting)
 Run=UTron (Running)
 Product=UTron
-Copyright=Copyright 2000 ViRTUAL INTERACTiVE
+Copyright=Copyright 2000-2026 ViRTUAL INTERACTiVE
 Engine=Unreal Engine
 
 [Public]
-Object=(Name=UTron.UTronDOT,Class=Class,MetaClass=Botpack.TournamentGameInfo,Description="UTron Game Domain")
 Object=(Name=UTron.UTronArcadeClassic,Class=Class,MetaClass=Botpack.TournamentGameInfo,Description="UTron Game Domain")
-Object=(Name=UTron.UTronRedigitized,Class=Class,MetaClass=Botpack.TournamentGameInfo,Description="UTron Game Domain")
+Object=(Name=UTron.UTronDOT,Class=Class,MetaClass=Botpack.TournamentGameInfo,Description="UTron Game Domain")
 Object=(Name=UTron.UTronDDA,Class=Class,MetaClass=Botpack.TournamentGameInfo,Description="UTron Game Domain")
+Object=(Name=UTron.UTronRedigitized,Class=Class,MetaClass=Botpack.TournamentGameInfo,Description="UTron Game Domain")
 Object=(Name=UTron.Tronmatch,Class=Class,MetaClass=Botpack.TournamentGameInfo,Description="UTron Game Domain")
+Object=(Name=UTron.LightCycleGame,Class=Class,MetaClass=Botpack.TournamentGameInfo,Description="UTron Game Domain")
+Object=(Name=UTron.TankGame,Class=Class,MetaClass=Botpack.TournamentGameInfo,Description="UTron Game Domain")
+Object=(Name=UTron.UTronHubGame,Class=Class,MetaClass=Botpack.TournamentGameInfo,Description="UTron Game Domain")
 
-Object=(Name=UTron.EnergyORB,Class=Class,MetaClass=UTron.UTronTournamentWeapon,Description="EnergyORB")
-Object=(Name=UTron.MPLP,Class=Class,MetaClass=UTron.UTronTournamentWeapon,Description="MPLP")
-Object=(Name=UTron.DeadlyDisc,Class=Class,MetaClass=UTron.UTronTournamentWeapon,Description="Deadly Disc")
-Object=(Name=UTron.JaiLai,Class=Class,MetaClass=UTron.UTronTournamentWeapon,Description="JaiLai")
-Object=(Name=UTron.GuardStaff,Class=Class,MetaClass=UTron.UTronTournamentWeapon,Description="Guard Staff")
-Object=(Name=UTron.EMP,Class=Class,MetaClass=UTron.UTronTournamentWeapon,Description="EMP")
+Object=(Name=UTron.DeadlyDisc,Class=Class,MetaClass=Botpack.TournamentWeapon,Description="Deadly Disc")
+Object=(Name=UTron.JaiLai,Class=Class,MetaClass=Botpack.TournamentWeapon,Description="Jai-Lai Cesta")
+Object=(Name=UTron.CycleBaton,Class=Class,MetaClass=Botpack.TournamentWeapon,Description="Light Cycle Baton")
+Object=(Name=UTron.MPLP,Class=Class,MetaClass=Botpack.TournamentWeapon,Description="Man-Portable Logic Probe")
+Object=(Name=UTron.GuardStaff,Class=Class,MetaClass=Botpack.TournamentWeapon,Description="Elite Guard Staff")
+Object=(Name=UTron.EMP,Class=Class,MetaClass=Botpack.TournamentWeapon,Description="EMP Pulse Disruptor")
+Object=(Name=UTron.EnergyORB,Class=Class,MetaClass=Botpack.TournamentWeapon,Description="Energy ORB")
 
 Object=(Name=UTron.DiscAmmo,Class=Class,MetaClass=Botpack.TournamentAmmo,Description="Disc Ammo")
-Object=(Name=UTron.CycleBaton,Class=Class,MetaClass=Botpack.TournamentWeapon,Description="Cycle Baton")
-Object=(Name=UTron.DiscArena,Class=Class,MetaClass=Engine.Mutator,Description="UTron Disk Arena")
-Object=(Name=UTron.UTronDevInventory,Class=Class,MetaClass=Engine.Mutator,Description="UTron Dev Inventory")
+Object=(Name=UTron.DiscArena,Class=Class,MetaClass=Engine.Mutator,Description="UTron Deadly Disc Arena Mutator")
+Object=(Name=UTron.UTronWeaponReplaceMutator,Class=Class,MetaClass=Engine.Mutator,Description="UTron Total Conversion Weapon Converter")
+Object=(Name=UTron.UTronDevInventory,Class=Class,MetaClass=Engine.Mutator,Description="UTron Dev Inventory (Admin/Offline)")
 
-Preferences=(Caption="Deadly Disc Arena",Parent="GameTypes",Class=UTron.UTronDDA,Immediate=True)
-Preferences=(Caption="UTron Match",Parent="GameTypes",Class=UTron.Tronmatch,Immediate=True)
-Preferences=(Caption="Discs of UTron Arcade",Parent="GameTypes",Class=UTron.UTronDOT,Immediate=True)
+Object=(Name=UTron.Tron,Class=Class,MetaClass=Botpack.TournamentPlayer,Description="Tron")
+Object=(Name=UTron.Flynn,Class=Class,MetaClass=Botpack.TournamentPlayer,Description="Flynn")
+Object=(Name=UTron.Guard,Class=Class,MetaClass=Botpack.TournamentPlayer,Description="MCP Guard")
+Object=(Name=UTron.Sark,Class=Class,MetaClass=Botpack.TournamentPlayer,Description="Commander Sark")
+
+Object=(Name=UTron.TronBot,Class=Class,MetaClass=Botpack.Bot,Description="Tron")
+Object=(Name=UTron.FlynnBot,Class=Class,MetaClass=Botpack.Bot,Description="Flynn")
+Object=(Name=UTron.GuardBot,Class=Class,MetaClass=Botpack.Bot,Description="MCP Guard")
+Object=(Name=UTron.SarkBot,Class=Class,MetaClass=Botpack.Bot,Description="Commander Sark")
+
 Preferences=(Caption="UTron Arcade Classic",Parent="GameTypes",Class=UTron.UTronArcadeClassic,Immediate=True)
+Preferences=(Caption="Discs of UTron Arcade",Parent="GameTypes",Class=UTron.UTronDOT,Immediate=True)
+Preferences=(Caption="Deadly Disc Arena",Parent="GameTypes",Class=UTron.UTronDDA,Immediate=True)
 Preferences=(Caption="UTron Redigitized",Parent="GameTypes",Class=UTron.UTronRedigitized,Immediate=True)
-Preferences=(Caption="LightCycle Arena",Parent="GameTypes",Class=UTron.LightCycleGame,Immediate=True)
-
-[Public]
-Object=(Name=UTron.Flynn,Class=Class,MetaClass=UTron.UTronTournamentPlayer,Description="Flynn")
-Object=(Name=UTron.Tron,Class=Class,MetaClass=UTron.UTronTournamentPlayer,Description="Tron")
-Object=(Name=UTron.Guard,Class=Class,MetaClass=UTron.UTronTournamentPlayer,Description="Guard")
-Object=(Name=UTron.Sark,Class=Class,MetaClass=UTron.UTronTournamentPlayer,Description="Sark")
-Object=(Name=UTron.Recognizer,Class=Class,MetaClass=UTron.UTronTournamentPlayer,Description="Recognizer")
-
-Object=(Name=UTron.FlynnBot,Class=Class,MetaClass=UTron.UTronMaleBotPlus,Description="Flynn Beta")
-Object=(Name=UTron.TronBot,Class=Class,MetaClass=UTron.UTronMaleBotPlus,Description="Tron Beta")
-Object=(Name=UTron.GuardBot,Class=Class,MetaClass=UTron.UTronMaleBotPlus,Description="Guard Beta")
-Object=(Name=UTron.SarkBot,Class=Class,MetaClass=UTron.UTronMaleBotPlus,Description="Sark Beta")
-Object=(Name=UTron.RecognizerBot,Class=Class,MetaClass=UTron.UTronMaleBotPlus,Description="Recognzer Beta")
+Preferences=(Caption="UTron Match (FFA)",Parent="GameTypes",Class=UTron.Tronmatch,Immediate=True)
+Preferences=(Caption="Light Cycle Arena",Parent="GameTypes",Class=UTron.LightCycleGame,Immediate=True)
+Preferences=(Caption="Tank Battle Arena",Parent="GameTypes",Class=UTron.TankGame,Immediate=True)

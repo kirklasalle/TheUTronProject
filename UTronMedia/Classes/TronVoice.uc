@@ -13,37 +13,39 @@ class TronVoice extends UTronVoicePack; //VoiceMale;
 
 function SetOtherMessage(int messageIndex, PlayerReplicationInfo Recipient, out Sound MessageSound, out Float MessageTime)
 {
-	if ( messageIndex == 3 )
-	{
-		if ( FRand() < 0.3 )
-			messageIndex = 7;
-		else if ( FRand() < 0.5 )
-			messageIndex = 15;
-	}
-	else if ( messageIndex == 4 )
-	{
-		if ( FRand() < 0.3 )
-			messageIndex = 6;
-		else if ( FRand() < 0.5 )
-			messageIndex = 13;
-	}
-	else if ( messageIndex == 10 )
-	{
-		SetTimer(3 + FRand(), false); // wait for initial request to be spoken
-		if ( FRand() < 0.5 )
-		{
-			DelayedResponse = AckString[2]$CommaText$GetCallSign(recipient);
-			Phrase[0] = AckSound[2];
-			PhraseTime[0] = AckTime[2];
-			if ( (Level.NetMode == NM_Standalone) && (recipient.TeamID == 0) )
-			{
-				Phrase[1] = NameSound[recipient.Team];
-				PhraseTime[1] = NameTime[recipient.Team];
-			}
-			return;
-		}
-	}
-	Super.SetOtherMessage(messageIndex, Recipient, MessageSound, MessageTime);
+    local int AckIdx;
+
+    if (messageIndex == 3)
+    {
+        if (FRand() < 0.3)
+            messageIndex = 7;
+    }
+    else if (messageIndex == 4)
+    {
+        if (FRand() < 0.3)
+            messageIndex = 6;
+    }
+    else if (messageIndex == 10)
+    {
+        SetTimer(3.0 + FRand(), false);
+        if (FRand() < 0.5 && numAcks > 0)
+        {
+            AckIdx = Min(2, numAcks - 1);
+            if (Recipient != None)
+                DelayedResponse = AckString[AckIdx] $ CommaText $ GetCallSign(Recipient);
+            else
+                DelayedResponse = AckString[AckIdx];
+            Phrase[0] = AckSound[AckIdx];
+            PhraseTime[0] = AckTime[AckIdx];
+            if (Level.NetMode == NM_Standalone && Recipient != None && Recipient.TeamID == 0 && Recipient.Team < 4)
+            {
+                Phrase[1] = NameSound[Recipient.Team];
+                PhraseTime[1] = NameTime[Recipient.Team];
+            }
+            return;
+        }
+    }
+    Super.SetOtherMessage(messageIndex, Recipient, MessageSound, MessageTime);
 }
 
 defaultproperties
@@ -108,52 +110,33 @@ defaultproperties
       TauntAbbrev(16)="Space Cowboy"
       TauntAbbrev(17)="Watchdog the MCP"
       numTaunts=18
-      OrderSound(2)=Sound'UTronVoice.Sark.SARKconscripts'
-      OrderSound(4)=Sound'UTronVoice.Sark.SARKgetthem01'
-      OrderSound(11)=Sound'UTronVoice.Sark.SARKcontinuepursute'
-      OrderString(0)="Serve your system."
-      OrderString(1)="wait!"
-      OrderString(2)="I want those conscripts."
+      OrderSound(0)=Sound'UTronVoice.Tron.TRONWatchDog'
+      OrderSound(2)=Sound'UTronVoice.Tron.TRONGoodLuck'
+      OrderSound(4)=Sound'UTronVoice.Tron.TRONFreesys'
+      OrderSound(11)=Sound'UTronVoice.Tron.TRONnotifTronpgm01'
+      OrderString(0)="Watchdog the sector."
+      OrderString(1)="Hold position, Program."
+      OrderString(2)="Engage MCP forces!"
       OrderString(3)="Cover me."
-      OrderString(4)="Engage according to operational parameters."
-      OrderString(10)="Get them!!."
-      OrderString(11)="Continue pursuit of the remaining conscipts."
+      OrderString(4)="Fight for the Users."
+      OrderString(10)="Breach their core!"
+      OrderString(11)="Not while Tron is running!"
       OrderAbbrev(0)="Defend"
       OrderAbbrev(2)="Attack"
-      OrderAbbrev(4)="Freelance."
-      OtherSound(1)=Sound'UTronVoice.Sark.SARKagainstthoseguys'
-      OtherSound(2)=Sound'UTronVoice.Sark.SARKbetterthings'
-      OtherSound(3)=Sound'UTronVoice.Sark.SARKgroup7'
-      OtherSound(4)=Sound'UTronVoice.Sark.SARKguts'
-      OtherSound(5)=Sound'UTronVoice.Sark.SARKmostefficient'
-      OtherSound(6)=Sound'UTronVoice.Sark.SARKmsureu'
-      OtherSound(7)=Sound'UTronVoice.Sark.SARKoutofhands'
-      OtherSound(10)=Sound'UTronVoice.Sark.SARKsrvsystm'
-      OtherSound(11)=Sound'UTronVoice.Sark.SARKtampring'
-      OtherSound(12)=Sound'UTronVoice.Sark.SARKthankyouMC'
-      OtherSound(13)=Sound'UTronVoice.Sark.SARKuserwroteyou'
-      OtherSound(14)=Sound'UTronVoice.Sark.SARKwhatkinaprog'
-      otherstring(0)="That can be arranged!"
-      otherstring(1)="I'd love to go up against one of those guys!"
-      otherstring(2)="I've got things to do then to have religious discussions with you."
-      otherstring(3)="I've shut down group 7 for a very good reason."
-      otherstring(4)="I've been hoping you'd send me somebody with a little nit of guts!"
-      otherstring(5)="The MCP is the most efficient way of handling what we do!"
-      otherstring(6)="Yes I'm sure you understand it should only be a couple of days."
-      otherstring(7)="It's out of your hands now."
-      otherstring(8)="Renounce this superstisious and histerical belief."
-      otherstring(9)="You should of joined me, we'd have made a great team."
-      otherstring(10)="The MCP has chosen you to serve your system on the game grid"
-      otherstring(11)="Someone with that access has been tampering."
-      otherstring(12)="Thank you Master Control."
-      otherstring(13)="A user even wrote you."
-      otherstring(14)="What kind of program is he?!?"
-      OtherAbbrev(1)="to go against those guys!"
-      OtherAbbrev(2)="religious discussions."
-      OtherAbbrev(3)="Shutdown group 7 access."
-      OtherAbbrev(6)="I'm sure you understand."
-      OtherAbbrev(8)="Renounce superstisiuos belief."
-      OtherAbbrev(9)="You should've joined me."
-      OtherAbbrev(11)="Someone is tampering."
-      OtherAbbrev(12)="A user even wrote you."
+      OrderAbbrev(4)="Freelance"
+      OtherSound(0)=Sound'UTronVoice.Tron.TRONTron'
+      OtherSound(1)=Sound'UTronVoice.Tron.TRONFreesys'
+      OtherSound(2)=Sound'UTronVoice.Tron.TRONGoodPower'
+      OtherSound(3)=Sound'UTronVoice.Tron.TRONGoodLuck'
+      OtherSound(4)=Sound'UTronVoice.Tron.TRONMyUser'
+      OtherString(0)="Tron online."
+      OtherString(1)="My User has information that could make this a free system again."
+      OtherString(2)="You forget how good the power feels until you get to a pure source."
+      OtherString(3)="Good luck, hotshot."
+      OtherString(4)="I fight for the Users!"
+      OtherAbbrev(0)="Tron online"
+      OtherAbbrev(1)="Free system"
+      OtherAbbrev(2)="Pure power"
+      OtherAbbrev(3)="Good luck"
+      OtherAbbrev(4)="For the Users"
 }

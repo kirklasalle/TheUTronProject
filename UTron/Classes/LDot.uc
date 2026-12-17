@@ -30,6 +30,7 @@ defaultproperties
       PRI=None
       Canvas=None
       DrawText=None
+      RemoteRole=ROLE_None
       Style=STY_Translucent
       Texture=Texture'UnrealShare.SKEffect.Skj_a00'
       DrawScale=0.150000

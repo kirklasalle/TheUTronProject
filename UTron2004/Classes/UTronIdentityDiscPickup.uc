@@ -4,9 +4,11 @@ defaultproperties
 {
     InventoryType=class'UTronIdentityDisc'
     PickupMessage="You acquired an Identity Disc."
-    PickupSound=Sound'PickupSounds.ShockRiflePickup'
+    PickupSound=Sound'UTron2004.ARCADESFXSpawn'
     PickupForce="ShockRiflePickup"
-    DrawType=DT_StaticMesh
-    StaticMesh=StaticMesh'NewWeaponPickups.ShockPickupSM'
-    DrawScale=0.400000
+    DrawType=DT_Mesh
+    Mesh=LodMesh'UTron2004.DiscPickup'
+    DrawScale=1.250000
+    AmbientGlow=240
+    bUnlit=True
 }

@@ -26,6 +26,48 @@ PACKAGE_DIRS = {
 SOURCE_PACKAGES = ("UTron", "UTronMedia", "UTronMenu", "UTronBrowser")
 DEFAULT_ROOT = Path(__file__).resolve().parents[1]
 
+# Canonical UT99 / Unreal retail package stems that a Total Conversion must never overwrite.
+RETAIL_PACKAGE_STEMS = frozenset(s.casefold() for s in (
+    # Core / Engine / UI / Net code packages
+    "Core", "Engine", "Editor", "Fire", "IpDrv", "IpServer", "UBrowser",
+    "UMenu", "UTMenu", "UTBrowser", "UWindow", "UWeb", "UnrealShare",
+    "UnrealI", "Botpack", "de", "MultiMesh", "Relics", "RelicsBindings",
+    "EpicCustomModels",
+    # Stock UT99 Music (.umx)
+    "Nali", "Foregone", "Mech8", "Seeker", "Skyward", "Cannon", "Lock",
+    "Run", "SaveMe", "Suprfist", "Superfist", "Underworld", "Uttitle",
+    "Razor-ub", "Organic", "Phantom", "Course", "Colossus", "Mission",
+    "Enigma", "Strider", "Botmca9", "Botpck10", "Credits", "Ending",
+    # Stock UT99 Skins / Textures (.utx)
+    "Palettes", "SoldierSkins", "CommandoSkins", "FCommandoSkins",
+    "SGirlSkins", "BossSkins", "Female1Skins", "Female2Skins", "Male1Skins",
+    "Male2Skins", "Male3Skins", "SkTrooperSkins", "TCowMeshSkins",
+    "TNaliMeshSkins", "TSkMSkins", "LadrStatic", "LadrArrow", "LadderFonts",
+    "Belt_fx", "AlfaFX",
+    # Stock UT99 Sounds (.uax) & Boot Maps (.unr)
+    "Activates", "AmbAncient", "AmbCity", "AmbModern", "AmbOutside",
+    "Addon1", "Announcer", "BossVoice", "DoorsAnc", "DoorsMod", "Extro",
+    "Female1Voice", "Female2Voice", "FemaleSounds", "LadderSounds",
+    "Male1Voice", "Male2Voice", "Male3Voice", "MaleSounds", "noxxsnd",
+    "openingwave", "Pan1", "rain", "TutVoiceAS", "TutVoiceCTF",
+    "TutVoiceDM", "TutVoiceDOM", "VRikers",
+    "Entry", "CityIntro", "UT-Logo-Map", "EOL_Statues",
+))
+
+
+def find_retail_collisions(root: Path) -> list[str]:
+    """Return relative paths of any shipped package file that collides with a retail UT99 stem."""
+    collisions: list[str] = []
+    for folder, ext in PACKAGE_DIRS.items():
+        directory = root / folder
+        if not directory.is_dir():
+            continue
+        for candidate in sorted(directory.iterdir()):
+            if candidate.is_file() and candidate.suffix.casefold() == ext:
+                if candidate.stem.casefold() in RETAIL_PACKAGE_STEMS:
+                    collisions.append(f"{folder}/{candidate.name}")
+    return sorted(collisions)
+
 
 class CurationError(ValueError):
     """An input failed an explicit curation gate."""

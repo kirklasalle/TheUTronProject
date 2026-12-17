@@ -1,4 +1,4 @@
-﻿// ====================================================================
+// ====================================================================
 //  Class:  UTron.LightCycleHUD
 //  Parent: Botpack.ChallengeTeamHUD
 //
@@ -56,7 +56,6 @@ var bool Initialized;
 var bool postonce;
 var texture radarIcon;
 var texture radarBlipIcon;
-var PlayerPawn PlayerOwner;
 var float current_radius;
 var float radius;
 var bool showItems;
@@ -134,7 +133,7 @@ simulated function PostRender( canvas Canvas )
 
 	//----------------
 	//RADAR - Originaly coded by mb10 (Spencer)
-	local float Scale;
+    // Uses inherited ChallengeHUD.Scale
     local Actor act;
     local vector position;
     local float theta;
@@ -577,7 +576,7 @@ if ( !PlayerOwner.bBehindView)
 //exec function GrowHUD() { SaveConfig(); }
 //exec function ShrinkHUD() { SaveConfig(); }
 simulated function ChangeCrosshair(int d) { }
-simulated function Texture LoadCrosshair(int c) { }
+simulated function Texture LoadCrosshair(int c) { return None; }
 simulated function DrawAmmo(Canvas Canvas) { }
 simulated function DrawWeapons(Canvas Canvas) { }
 function DrawTalkFace(Canvas Canvas, int i, float YPos) { }

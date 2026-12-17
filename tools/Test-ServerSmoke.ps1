@@ -16,7 +16,8 @@ param(
     [string[]]$Map,
     [int]$Seconds = 20,
     [ValidateRange(1024, 65533)]
-    [int]$Port = 17981
+    [int]$Port = 17981,
+    [switch]$UseProjectIni
 )
 
 $ErrorActionPreference = 'Stop'
@@ -28,9 +29,19 @@ if (!(Test-Path (Join-Path $system 'Build.ini')) -or !(Test-Path (Join-Path $sys
 }
 $maps = Join-Path $ws 'Maps'
 New-Item -ItemType Directory -Path $maps -Force | Out-Null
-$ini = Get-Content -Raw (Join-Path $system 'Build.ini')
-if ($ini -notmatch 'Paths=\.\./Maps/\*\.unr') {
-    $ini = $ini.Replace('[Core.System]', "[Core.System]`r`nPaths=../Maps/*.unr")
+if ($UseProjectIni) {
+    $engine = 'G:\UnrealTournament'
+    $ini = Get-Content -Raw (Join-Path $project 'System\UTronProject.ini')
+    $ini = [regex]::Replace($ini, '(?m)^Paths=[^\r\n]*\r?\n', '')
+    $ini = [regex]::Replace($ini, '(?m)^ServerActors=IpServer\.UdpServerUplink[^\r\n]*\r?\n', '')
+    $projPaths = @('../System/*.u', '../Maps/*.unr', '../Textures/*.utx', '../Sounds/*.uax', '../Music/*.umx',
+        "$engine\Textures\*.utx", "$engine\Sounds\*.uax", "$engine\Music\*.umx", "$engine\Maps\*.unr") | ForEach-Object { "Paths=$_" }
+    $ini = $ini.Replace('[Core.System]', "[Core.System]`r`n" + ($projPaths -join "`r`n"))
+} else {
+    $ini = Get-Content -Raw (Join-Path $system 'Build.ini')
+    if ($ini -notmatch 'Paths=\.\./Maps/\*\.unr') {
+        $ini = $ini.Replace('[Core.System]', "[Core.System]`r`nPaths=../Maps/*.unr")
+    }
 }
 [IO.File]::WriteAllText((Join-Path $system 'Smoke.ini'), $ini, [Text.Encoding]::ASCII)
 

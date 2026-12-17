@@ -1,6 +1,6 @@
 # Canonical 4-Gametype Architecture
 
-UTron organizes all gameplay into **four distinct canonical game modes** enforced directly in `UTronMenu` (`UTronStartGameCW.uc`, `UTronMenuStartMatchClientWindow.uc`) and `System/UTronProject.ini`.
+UTron organizes all gameplay into **four distinct canonical game modes** enforced directly in `UTronMenu` (`UTronMenuStartMatchClientWindow.uc`, `UTronMenuMapListCW.uc`) and `System/UTronProject.ini`.
 
 ---
 

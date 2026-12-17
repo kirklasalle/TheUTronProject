@@ -1,19 +1,17 @@
-class UTronBrowserUpdateServerLink extends UTBrowserUpdateServerLink;
+// ====================================================================
+//  UTronBrowser.UTronBrowserUpdateServerLink
+//  Clean-room MIT offline-safe update link stub (no plaintext HTTP fetch).
+// ====================================================================
+class UTronBrowserUpdateServerLink extends UTBrowserUpdateServerLink
+    config(UTronProject);
 
-var() config string		UpdateServerAddress;
-
-function SetupURIs()
+function QueryUpdateServer()
 {
-
-	  MaxURI = 3;
-      URIs[3] = "/utron/updateserver/utronMotd.html";
-      URIs[2] = "/utron/updateserver/motdfallback.html";
-      URIs[1] = "/utron/updateserver/utronmasterserver.txt";
-      URIs[0] = "/utron/updateserver/utronircserver.txt";
+    // Disabled legacy plaintext HTTP fetch to defunct 2002 domains (SEC-07).
 }
 
 defaultproperties
 {
-      UpdateServerAddress="www.PlanetUnreal.com"
-      UpdateServerTimeout=30
+    UpdateServerAddress=""
+    UpdateServerTimeout=5
 }

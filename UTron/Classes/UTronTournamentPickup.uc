@@ -39,34 +39,25 @@ replication
 
 simulated event PostNetBeginPlay()
 {
-  // hopefully this only gets called on new copies on clients
-  log(" *pickup* postnet registering with HUD "$self$" owner = "$owner$"  "$RegisterWithHud(self));
-  if(Ambient_Energy_Drain >0) settimer((1.0/ambient_energy_drain),true);
+    if (Owner != None)
+        RegisterWithHud(Self);
 }
 
 
 simulated function bool registerWithHud(utronTournamentpickup item)
 {
-  local playerpawn ppowner;
-  local UtronHud UTHud;
+    local PlayerPawn ppowner;
+    local UTronHUD UTHud;
 
-  // spawncopy chain of events ends up setting item instigator to the
-  // actual pawn that's being given this item
-
- if (playerpawn(item.instigator) != none) ppowner = playerpawn(item.Instigator);
- else
-    {
-      log("owner not a playerpawn, owner = "$item.instigator);
-      return(false);
-    }
-
- if( ppowner.MyHud.isa('UtronHud') ) UTHud = UtronHud(ppowner.MyHud);
- else
- {
-   log(" owner hud not a utronhud it was a "$ppowner.MyHud);
-    return(false);
- }
- return(UTHud.AddToStash(item));
+    if (item == None || Level.NetMode == NM_DedicatedServer)
+        return False;
+    ppowner = PlayerPawn(item.Instigator);
+    if (ppowner == None)
+        ppowner = PlayerPawn(item.Owner);
+    if (ppowner == None || ppowner.myHUD == None || !ppowner.myHUD.IsA('UTronHUD'))
+        return False;
+    UTHud = UTronHUD(ppowner.myHUD);
+    return UTHud.AddToStash(item);
 }
 
 // don't forget to remove from stash when necessary too!
@@ -87,7 +78,7 @@ function inventory SpawnCopy( pawn Other )     //called when pickup is picked up
 
 simulated function float usecharge( float amount )
 {
- if(dockslot == -1) return(0);
+ if (dockslot == -1 || Pawn(Owner) == None) return 0;
  if(pawn(owner).Health <= (Usage_Energy_Drain * amount) )
    {
      if(bSafePickup)
@@ -106,13 +97,13 @@ function timer()
 {
   local int temphealth;
 //  log(" *pickup* Timer called in "$self$" dockslot = "$dockslot);
-  if(dockslot==-1) return;
+  if (dockslot == -1 || Pawn(Owner) == None) return;
   temphealth = pawn(owner).Health;
   temphealth = temphealth - Ambient_energy_Drain;
   if(bSafePickup && temphealth <= DeactivateThreshold)
     {
       pawn(owner).Health = DeactivateThreshold;
-      utronHUD(playerpawn(owner).myHUD).undockit(dockslot);
+      if (PlayerPawn(Owner) != None && UTronHUD(PlayerPawn(Owner).myHUD) != None) UTronHUD(PlayerPawn(Owner).myHUD).undockit(dockslot); else dockslot = -1;
       return;
     }
   if(temphealth > 1)  // if this will still leave owner alive then just subtract health
@@ -134,7 +125,7 @@ function BecomeItem()
 
 	super.BecomeItem();
 
-	if ( Instigator.IsA('Bot') || Level.Game.bTeamGame || !Level.Game.IsA('DeathMatchPlus')
+	if ( Instigator == None || Instigator.IsA('Bot') || Level.Game.bTeamGame || !Level.Game.IsA('DeathMatchPlus')
 		|| DeathMatchPlus(Level.Game).bNoviceMode
 		|| (DeathMatchPlus(Level.Game).NumBots > 4) )
 		return;

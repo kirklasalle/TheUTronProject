@@ -1,7 +1,7 @@
 # 🔷 UTron — Project Status Dashboard & Release Roadmap
 
-**Version:** 1.0.0-Beta.8  
-**Date:** 2026-12-04  
+**Version:** 2.0.0 (Clean-Core Blueprint Rebuild)  
+**Date:** 2026-12-17  
 **Owner & Lead Designer:** Kirk LaSalle (ViRTUAL INTERACTiVE)  
 **Platform Targets:** UT99/GOTY (OldUnreal **469e** canonical baseline; **469f** forward-compatibility target) + UT2004 (OldUnreal **Patch 3374** Stage 2 port)
 
@@ -15,20 +15,20 @@ The **UTron Project** is a total conversion (TC) for *Unreal Tournament (1999)* 
 3. **Deadly Disc Arena (DDA):** Fast-paced gladiator disc tournament combat.
 4. **UTron Redigitized:** An open-world RPG server-hub total conversion featuring living logic tiles, NPC quest dialogue, and the short-film storyline of the I/O pipeline digitizer escape.
 
-### Current Verified Technical Baseline (2026-12-04)
-- **Canonical Target & Team Game:** OldUnreal **v469e** is the canonical UT99 baseline (`v469f` forward-compatibility target), paired with **UT2004 v3374** Stage 2 binaries. Team play remains active via `UTron.UTronDDA` (`TeamGamePlus` subclass; 0 maps import legacy `UTronTeamGame`).
-- **Full-Source Rebuilds (`REPRO-01`):**
-  - UT99 packages rebuilt cleanly in isolated workspace (`tools/Test-FullBuild.ps1`: **0 errors, 5 warnings, 4/4 packages built**) + `DeadlyDisc.uc` unowned-pickup fix + `UTronMenu` canonical 4-gametype roster.
-  - UT2004 (`tools/Test-FullBuild2004.ps1` against OldUnreal Patch 3374) rebuilt cleanly (`0 errors, 1 warning, ucl_exit=0`) with `SEC-06` `UTronIOPort.IsAllowedDestination`, `UTronAIMLBridge`, and `UTronArcadeMenu`.
+### Current Verified Technical Baseline (2026-12-17 — v2.0.0 Clean-Core)
+- **Clean-Core Modular Rebuild (`docs/UTron_v2_Master_Blueprint.md`):** Archived the 388 historical 2000–2002 `.uc` classes under `Archive/LegacySource2002/`, replaced the GPLv2-tainted legacy browser with a clean-room MIT `UTronBrowser` (`master.oldunreal.com` + `master.333networks.com`), removed `78.39 MB` of duplicate/retail-colliding media (including `Music/Nali.umx`, `REL-01`), and restored all 4 team skin packages (`TronSkins`, `SarkSkins`, `FlynnSkins`, `GuardSkins`).
+- **Zero-Warning Full-Source Rebuilds (`Gate 2` & `Gate 6`):**
+  - UT99 (`tools/Test-FullBuild.ps1 -FailOnWarnings`): **0 errors, 0 warnings, 5/5 packages built** (`UTron.u` 202 classes, `UTronMedia.u` 10, `UTronMenu.u` 70, `UTronBrowser.u` 3, `UTronRecovery.u` 3).
+  - UT2004 (`tools/Test-FullBuild2004.ps1` against OldUnreal Patch 3374): **0 errors, 0 warnings, ucl_exit=0** (`UTron2004.u` 40 classes, `717,669` bytes embedding real UTron `.3d` meshes, neon `.pcx` textures, and 1982 `.wav` audio cues, planar light-wall physics, replicated `ServerTurn90`, and live `TcpLink` AIML client).
   - Verified package SHA-256 hashes (`System/` & `Release/UT2004/`):
-    - `UTron.u`: `7633D615F07CB6440E87D1C14DB262510930C44F0E70A5265DE1705CBA087699` (276/276 classes)
-    - `UTronMedia.u`: `752A990681E44BE70D85FD54387996EBA3B81F3059596806BE4DE79E46094B11` (20/20 classes)
-    - `UTronMenu.u`: `700FA21CE14628C79CCAFB42DB7D02B0A22A7E9199AB17ADFEE9B5C6E26ACF58` (92/92 classes)
-    - `UTronBrowser.u`: `0F987969EFC7D2AC4ABB0EB3F17EDA4B97FD11D96ED2EE444421B9E694FC5290` (9/9 classes)
-    - `UTronRecovery.u`: `2B476979C8F50DC9C86800593235C3FE258ECC78AECFD82B2CF83D24ACCC2319` (3/3 classes)
-    - `UTron2004.u`: `3965241F9502D6226C63C661077B1176F434CA3ED903D70DC0A704980BB7B8F5` (UT2004 v3374)
-    - `UTron2004.ucl`: `2744CF7F69F9FE6A7AD59790120ABE3113E15ADE79F291D4E568504C1A897B44`
-- **Automated Verification & Netplay Soak:** `Test-ServerSmoke.ps1` passed **9/9** canonical maps (`issues=0`, including `DOT-gridbug`); `Test-NetplaySoak.ps1` passed **45/45** checks + **2/2** live sequential `UnrealTournament.exe` loopback clients welcomed & map-loaded (`?numbots=2` replication); `Test-RDBenchmarks.ps1` passed **GP BENCH (73/73)** and **CA BENCH (47/47)** with `0` `Accessed None`; `Test-CycleLifecycle.ps1` passed (**182 checks, 20 cycles**); `Test-DiscRecovery.ps1` passed (**194 checks, 20 cycles, 0 compile errors/warnings**); `Release/Build_Release.ps1` verified `163.64 MB` archive + `SHA256SUMS.txt`; `pytest -v tools/` passed (**78 passed, 1 skipped, 53 subtests passed**).
+    - `UTron.u`: `A3932A4CE3076C7FDE02FD1B581F986286E268E3C2946BC3D2D947D9BE5F8831` (202 classes)
+    - `UTronMedia.u`: `3336CAB67B290100E1F67E71C91A842072C6E87FA038620FDB589DAD2C387731` (10 classes)
+    - `UTronMenu.u`: `2AFB220C4A5EF35A6CE008D699364CA8C5C1FD04A97E50D9517620633164F6BB` (70 classes)
+    - `UTronBrowser.u`: `DF47C91992D964C753587B4A8323262EB8D7CA72D4E772387101B622150BEE81` (3 classes, clean-room MIT)
+    - `UTronRecovery.u`: `78706F70AC116A32AF6BF4A3B9B0CB3E8D751C35B68A2D2E25D22449996FA1E5` (3 classes)
+    - `UTron2004.u`: `CD52858D4615A554EC4ED9569E60CF561D66E2927A1F8CC75A4964BA70BD7D11` (40 classes, UT2004 v3374)
+    - `UTron2004.ucl`: `9898DADC63AAD6172676E3243F86D2D1C38E64BA2F854AED92AFBCD17EBE5524`
+- **Automated Verification & Netplay Soak (`Gates 3–5`):** `Test-ServerSmoke.ps1 -UseProjectIni` passed **11/11** canonical maps (`issues=0`, booting directly from `System/UTronProject.ini`); `Test-NetplaySoak.ps1` passed **45/45** checks + **2/2** live sequential `UnrealTournament.exe` loopback clients welcomed & map-loaded (`0` load/script warnings); `Test-RDBenchmarks.ps1` passed **GP BENCH (73/73)** and **CA BENCH (47/47)** with `0` `Accessed None`; UAH `v3.4.0` `validate_t3d_geometry_watertight` certified **3/3** UT2004 `.t3d` maps (`watertight=true`).
 - **Map, Asset & Production Guides:** **77 active maps** in `Maps/` (`0` inspection errors, `0` duplicates, `0` absent classes, `0` package-stem collisions after `REG-02` cleanup). See [Due-Diligence Report](docs/UTron_Engineering_Due_Diligence_2026-12-04.md), [Provenance & Collision Register](docs/UTron_Asset_Provenance_and_Collision_Register.md), [GP & Living Grid R&D Track](docs/UTron_RD_Track_GP_and_Living_Grid.md), and [Blender & UnrealEd Production Pipeline](docs/UTron_Blender_and_UnrealEd_Production_Pipeline.md).
 - **HUD Frame Resolution Scaling:** Re-engineered with responsive 5x4 responsive grid geometry ($\text{TileW}=\frac{\text{ClipX}}{5.0}, \text{TileH}=\frac{\text{ClipY}}{4.0}$) with `Canvas.DrawTile()`, guaranteeing pixel-flush alignment across 1080p, 1440p, 4K, and ultrawide displays.
 - **UI & Menu Streamlining:** Eliminated rogue radar mutator overlap and bypassed intrusive legacy speech/waiting-room popup windows in `UTronDDA.uc`.

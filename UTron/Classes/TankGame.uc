@@ -1,203 +1,133 @@
-//-----------------------------------------------------------
-// Funky Lightcycle game -
-// Originally coded and tested by Dalai
-// Later adaptation by the UTron coding team
-//-----------------------------------------------------------
-class TankGame extends TeamGamePlus	//UTronTournamentGameInfo
- Config(UTronProject);
+// ====================================================================
+//  UTron.TankGame
+//  Clean-Core v2.0 Battle Tank Labyrinth Gametype.
+//  Fixes Self.SetLocation bug, SpawnClass check, & CPU UTronTankBot spawning.
+// ====================================================================
+class TankGame extends TeamGamePlus
+    config(UTronProject);
 
+var bool bPause;
 
- var bool bPause;
-
-
-//=======================
-event InitGame( string Options, out string Error )
+event PostBeginPlay()
 {
-  Super.InitGame(Options, Error);
+    local PlayerStart FirstPS;
+    local UTronIOPort ReturnPort;
 
-  Fraglimit = 0;
-}
-//======================
-
-// make sure the player is logging in as a lightcycle
-event playerpawn Login
-(
-	string Portal,
-	string Options,
-	out string Error,
-	class<playerpawn> SpawnClass
-)
-{
-	local PlayerPawn NewPlayer;
-
-
-	if (class<CyclePawn>(SpawnClass)==none)
-		SpawnClass=class'TankMesh';
-		NewPlayer = Super.Login(Portal, Options, Error, SpawnClass);
-
-	return NewPlayer;
-}
-
-// player gets no equip by default
-function AddDefaultInventory( pawn PlayerPawn )
-{
-   local Weapon NewWeapon;
-     local Bot B;
-
-     if ( PlayerPawn.IsA('UTronSpectator') || (bRequireReady && (CountDown > 0)) )
-          return;
-
-     // Spawn Deadly Disc
-    GiveWeapon(PlayerPawn, "UTron.TankGun");
-}
-
-// insert code to spawn CPU Tank here, when the class is coded, obv ;)
-function bool AddBot() {
-	return true;
-}
-
-
-function bool RestartPlayer( pawn aPlayer )	 {
-	local bool foundStart;
-	local vector NewLocation;
-
-    foundStart=Super.RestartPlayer(aPlayer);
-     // don't know if this is needed for our TankMesh, left over from cycle game
-	if (aPlayer.IsA('TankMesh')) {
-	//	TankMesh(aPlayer).DistanceTravelledSinceLastTurn=-100;
-		//NewLocation.X=int(aPlayer.Location.X/50)*50;
-		//NewLocation.Y=int(aPlayer.Location.Y/50)*50;
-		SetLocation(NewLocation);
-		//TankMesh(aPlayer).bDontDropWallThisTick=true;
-		//TankMesh(aPlayer).DistanceTravelledSinceLastTurn=0;
-	}
-
-	return foundStart;
-}
-/*
-
-// Bot's aren't as easy to change the default PlayerReplicationInfo,
-// we have to alter the SpawnBot() function to change the class, and
-// unfortunately we can't just call the Parent function after we
-// make our change, so this is just another cut & paste.
-function Bot SpawnBot(out NavigationPoint StartSpot)
-{
-  local bot NewBot;
-  local int BotN;
-  local Pawn P;
-  local class<bot> BotSpawnClass;
-
-  if ( bRatedGame )
-    return SpawnRatedBot(StartSpot);
-
-  Difficulty = BotConfig.Difficulty;
-
-  if ( Difficulty >= 4 )
-  {
-    bNoviceMode = false;
-    Difficulty = Difficulty - 4;
-  }
-  else
-  {
-    if ( Difficulty > 3 )
+    Super.PostBeginPlay();
+    foreach AllActors(class'Engine.PlayerStart', FirstPS)
+        break;
+    if (FirstPS != None)
     {
-      Difficulty = 3;
-      bThreePlus = true;
-    }
-    bNoviceMode = true;
-  }
-  BotN = BotConfig.ChooseBotInfo();
-
-  // Find a start spot.
-  StartSpot = FindPlayerStart(None, 255);
-  if( StartSpot == None )
-  {
-  log("Could not find starting spot for Bot");
-  return None;
-  }
-
-  // Get the spawn class and then change the replication
-  // info class, then try to spawn it normally.
-  BotSpawnClass = BotConfig.CHGetBotClass(BotN);
-  BotSpawnClass.Default.PlayerReplicationInfoClass = class'CycleBotReplicationInfo';
-  NewBot = Spawn(BotSpawnClass,,,StartSpot.Location,StartSpot.Rotation);
-
-  if ( NewBot == None )
-    log("Couldn't spawn LightCycle at "$StartSpot);
-
-  if ( (bHumansOnly || Level.bHumansOnly) && !NewBot.bIsHuman )
-  {
-    log("can't add non-Cycle bot to this game");
-    NewBot.Destroy();
-    NewBot = None;
-  }
-
-  if ( NewBot == None )
-    {
-        BotSpawnClass = BotConfig.CHGetBotClass(0);
-        BotSpawnClass.Default.PlayerReplicationInfoClass = class'CycleBotReplicationInfo';
-                NewBot = Spawn(BotSpawnClass,,,StartSpot.Location,StartSpot.Rotation);
-    }
-
-  if ( NewBot != None )
-  {
-    // Set the player's ID.
-    NewBot.PlayerReplicationInfo.PlayerID = CurrentID++;
-
-    NewBot.PlayerReplicationInfo.Team = BotConfig.GetBotTeam(BotN);
-    BotConfig.CHIndividualize(NewBot, BotN, NumBots);
-    NewBot.ViewRotation = StartSpot.Rotation;
-    // broadcast a welcome message.
-    BroadcastMessage( NewBot.PlayerReplicationInfo.PlayerName$EnteredMessage,
- false );
-
-    ModifyBehaviour(NewBot);
-    AddDefaultInventory( NewBot );
-    NumBots++;
-    if ( bRequireReady && (CountDown > 0) )
-      NewBot.GotoState('Dying', 'WaitingForStart');
-    NewBot.AirControl = AirControl;
-
-    if ( (Level.NetMode != NM_Standalone) && (bNetReady || bRequireReady) )
-    {
-      // replicate skins
-      for ( P=Level.PawnList; P!=None; P=P.NextPawn )
-        if ( P.bIsPlayer && (P.PlayerReplicationInfo != None) &&
- P.PlayerReplicationInfo.bWaitingPlayer && P.IsA('PlayerPawn') )
+        ReturnPort = Spawn(class'UTron.UTronIOPort', , , FirstPS.Location - vector(FirstPS.Rotation) * 180.0);
+        if (ReturnPort != None)
         {
-          if ( NewBot.bIsMultiSkinned )
-            PlayerPawn(P).ClientReplicateSkins(NewBot.MultiSkins[0],
- NewBot.MultiSkins[1], NewBot.MultiSkins[2], NewBot.MultiSkins[3]);
-          else
-            PlayerPawn(P).ClientReplicateSkins(NewBot.Skin);
+            ReturnPort.PortTitle = "I/O Tower Hub Uplink";
+            ReturnPort.DestinationDescription = "Return to Central I/O Tower";
+            ReturnPort.URL = "UTron-IO-Center2-Beta1#To-IO?Game=UTron.UTronArcadeClassic";
         }
     }
-  }
-
-  return NewBot;
 }
-*/
-//=========================
+
+event PlayerPawn Login
+(
+    string Portal,
+    string Options,
+    out string Error,
+    class<PlayerPawn> SpawnClass
+)
+{
+    if (!ClassIsChildOf(SpawnClass, class'Spectator') && class<TankMesh>(SpawnClass) == None)
+        SpawnClass = class'TankMesh';
+
+    return Super.Login(Portal, Options, Error, SpawnClass);
+}
+
+function AddDefaultInventory(Pawn PlayerPawn)
+{
+    local Weapon W;
+
+    if (PlayerPawn == None || PlayerPawn.IsA('Spectator') || (bRequireReady && CountDown > 0))
+        return;
+
+    GiveWeapon(PlayerPawn, "UTron.TankGun");
+    GiveWeapon(PlayerPawn, "UTron.DeadlyDisc");
+
+    W = Weapon(PlayerPawn.FindInventoryType(class'UTron.TankGun'));
+    if (W != None)
+    {
+        PlayerPawn.Weapon = W;
+        PlayerPawn.PendingWeapon = None;
+        W.Instigator = PlayerPawn;
+        W.BringUp();
+        if (PlayerPawn(PlayerPawn) != None)
+            PlayerPawn(PlayerPawn).ChangedWeapon();
+    }
+}
+
+function bool AddBot()
+{
+    local NavigationPoint StartSpot;
+    local UTronTankBot NewTankBot;
+    local byte BotTeam;
+
+    BotTeam = byte(NumBots % Max(1, MaxTeams));
+    StartSpot = FindPlayerStart(None, BotTeam);
+    if (StartSpot == None)
+        return False;
+
+    NewTankBot = Spawn(class'UTron.UTronTankBot', , , StartSpot.Location, StartSpot.Rotation);
+    if (NewTankBot == None)
+        return False;
+
+    NumBots++;
+    if (NewTankBot.PlayerReplicationInfo != None)
+    {
+        NewTankBot.PlayerReplicationInfo.PlayerID = CurrentID++;
+        NewTankBot.PlayerReplicationInfo.Team = BotTeam;
+        NewTankBot.PlayerReplicationInfo.PlayerName = "MCP_Tank_" $ string(NumBots);
+    }
+    AddDefaultInventory(NewTankBot);
+    return True;
+}
+
+function bool RestartPlayer(Pawn aPlayer)
+{
+    local bool bFoundStart;
+
+    bFoundStart = Super.RestartPlayer(aPlayer);
+    if (bFoundStart && aPlayer != None && !aPlayer.IsA('Spectator'))
+    {
+        aPlayer.Health = aPlayer.Default.Health;
+        if (TankMesh(aPlayer) != None)
+            TankMesh(aPlayer).ApplyTankTeamSkin();
+        AddDefaultInventory(aPlayer);
+    }
+    return bFoundStart;
+}
 
 defaultproperties
 {
-      bPause=False
-      MinPlayers=1
-      FragLimit=0
-      bChangeLevels=False
-      StartUpMessage="Transport to Tank grid complete!"
-      TourneyMessage="Greeting Program!"
-      WaitingMessage1="Waiting for other transport signals."
-      MaxCommanders=0
-      InitialBots=1
-      bNoMonsters=True
-      HUDType=Class'UTron.LightCycleHUD'
-      MapListType=Class'UTron.DOTMaplist'
-      MapPrefix="DOT"
-      BeaconName="DOT"
-      GameName="Tank Battle Arena"
-      MaxPlayers=4
-      ServerLogName="UTronServer.log"
-      bLocalLog=True
-      bWorldLog=True
+    bPause=False
+    MaxTeams=4
+    GoalTeamScore=20.000000
+    MinPlayers=2
+    FragLimit=0
+    TimeLimit=12
+    bChangeLevels=True
+    StartUpMessage="Transport to Battle Tank Grid complete!"
+    TourneyMessage="Greetings Program!"
+    WaitingMessage1="Waiting for other transport signals."
+    MaxCommanders=0
+    InitialBots=3
+    bNoMonsters=False
+    HUDType=Class'UTron.UTronTeamHUD'
+    ScoreBoardType=Class'UTron.UTronTeamScoreBoard'
+    MapListType=Class'UTron.ArcadeMaplist'
+    MapPrefix="UTron-Tank"
+    BeaconName="TNK"
+    GameName="Tank Battle Arena"
+    MaxPlayers=8
+    ServerLogName="UTronServer.log"
+    bLocalLog=True
+    bWorldLog=True
 }

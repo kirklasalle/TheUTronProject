@@ -231,7 +231,7 @@ simulated function caught()
 
    		Destroy();
 		j.bLoaded = True;
-		Pawn(Owner).ClientMessage("catch successful!",'CriticalEvent');
+		if (Pawn(Owner) != None) Pawn(Owner).ClientMessage("catch successful!",'CriticalEvent');
 		//j.gotostate('Idle');
 		log("***********************I think we caught it!");
 	}

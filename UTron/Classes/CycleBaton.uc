@@ -4,6 +4,7 @@ class CycleBaton extends TournamentWeapon;
 #exec MESH IMPORT MESH=CycleBatonRod ANIVFILE=Models\CycleBatonRod_a.3d DATAFILE=Models\CycleBatonRod_d.3d MLOD=0
 #exec MESH ORIGIN MESH=CycleBatonRod X=-50 Y=0 Z=0 PITCH=64 YAW=-64
 #exec MESH SEQUENCE MESH=CycleBatonRod SEQ=All STARTFRAME=0 NUMFRAMES=1
+#exec MESHMAP NEW MESHMAP=CycleBatonRod MESH=CycleBatonRod
 #exec MESHMAP SCALE MESHMAP=CycleBatonRod X=0.13923 Y=0.13923 Z=0.27846
 #exec MESHMAP SETTEXTURE MESHMAP=CycleBatonRod NUM=0 TEXTURE=UTronDiscs.Base.metalDisc_01
 

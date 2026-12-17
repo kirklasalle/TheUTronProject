@@ -7,8 +7,6 @@
 
 class UTronDOTOutMessage extends LMSOutMessage;//CriticalEventLowPlus;
 
-var localized string OutMessage;
-
 static function string GetString(
 	optional int Switch,
 	optional PlayerReplicationInfo RelatedPRI_1, 

@@ -295,6 +295,20 @@ class WorkflowTests(unittest.TestCase):
             self.assertEqual(main(args + [str(self.base / "comparison.json")]), 0)
             self.assertEqual(main(args + [str(reference / "report.json")]), 2)
 
+    def test_retail_collision_detector_catches_stock_overwrites(self):
+        from curate_maps import DEFAULT_ROOT, find_retail_collisions
+        self.assertEqual(find_retail_collisions(self.root), [])
+        (self.root / "Music").mkdir(exist_ok=True)
+        (self.root / "Music" / "Nali.umx").write_bytes(b"clobber")
+        (self.root / "System").mkdir(exist_ok=True)
+        (self.root / "System" / "Botpack.u").write_bytes(b"clobber")
+        self.assertEqual(
+            find_retail_collisions(self.root),
+            ["Music/Nali.umx", "System/Botpack.u"],
+        )
+        # Live repository invariant: zero retail UT99 package collisions.
+        self.assertEqual(find_retail_collisions(DEFAULT_ROOT), [])
+
 
 if __name__ == "__main__":
     unittest.main()

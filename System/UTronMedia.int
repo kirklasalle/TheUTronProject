@@ -1,0 +1,10 @@
+[Public]
+Object=(Name=UTronMedia.TronVoice,Class=Class,MetaClass=Botpack.VoiceMale,Description="Tron")
+Object=(Name=UTronMedia.FlynnVoice,Class=Class,MetaClass=Botpack.VoiceMale,Description="Flynn")
+Object=(Name=UTronMedia.SarkVoice,Class=Class,MetaClass=Botpack.VoiceMale,Description="Commander Sark")
+Object=(Name=UTronMedia.GuardVoice,Class=Class,MetaClass=Botpack.VoiceMale,Description="MCP Guard")
+Object=(Name=UTronMedia.Guard2Voice,Class=Class,MetaClass=Botpack.VoiceMale,Description="Elite Guard")
+Object=(Name=UTronMedia.UTronMale1Voice,Class=Class,MetaClass=Botpack.VoiceMale,Description="Video Warrior")
+Object=(Name=UTronMedia.UTronFemaleAIVoice,Class=Class,MetaClass=Botpack.VoiceFemale,Description="Grid AI Female")
+Object=(Name=UTronMedia.MCPVoice,Class=Class,MetaClass=Botpack.VoiceBoss,Description="Master Control Program")
+Object=(Name=UTronMedia.BitVoice,Class=Class,MetaClass=Botpack.VoiceBoss,Description="Bit (Yes / No)")

@@ -17,7 +17,7 @@ defaultproperties
     ProjSpawnOffset=(X=25.000000,Y=0.000000,Z=0.000000)
     FireAnim="Throw"
     FireAnimRate=1.200000
-    FireSound=Sound'WeaponSounds.ShockRifle.ShockRifleFire'
+    FireSound=Sound'UTron2004.DSCthrow3'
     FireRate=0.750000
     AmmoClass=class'UTronIdentityDiscAmmo'
     AmmoPerFire=1

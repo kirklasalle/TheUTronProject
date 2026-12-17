@@ -20,7 +20,7 @@ static function SetMultiSkin(Actor SkinActor, string SkinName, string FaceName, 
 
     if(SkinPackage == "")
     {
-        SkinPackage="GurdSkins.";
+        SkinPackage="GuardSkins.";
         SkinName=SkinPackage$SkinName;
     }
 

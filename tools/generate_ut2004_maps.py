@@ -11,11 +11,11 @@ import math
 from pathlib import Path
 
 
-def generate_box_brush(name: str, x: float, y: float, z: float, dx: float, dy: float, dz: float, flags: int = 0) -> str:
+def generate_box_brush(name: str, x: float, y: float, z: float, dx: float, dy: float, dz: float, flags: int = 0, csg_oper: str = "CSG_Subtract") -> str:
     """Generates standard Unreal T3D box brush polygon list."""
     hx, hy, hz = dx / 2.0, dy / 2.0, dz / 2.0
     return f"""Begin Actor Class=Brush Name={name}
-    CsgOper=CSG_Subtract
+    CsgOper={csg_oper}
     PolyFlags={flags}
     Begin Brush Name={name}_Brush
         Begin PolyList
@@ -168,13 +168,17 @@ def build_discs_of_tron() -> str:
     # Vast Dark Abyss (3000 x 3000 x 1600)
     actors.append(generate_box_brush("DiscsAbyssChamber", 0, 0, 0, 3000, 3000, 1600))
 
-    # Dual Elevated Combat Pedestals (Player vs Sark)
-    actors.append(generate_actor("Engine.PlayerStart", "PlayerPedestal", (-600, 0, 100)))
-    actors.append(generate_actor("Engine.PlayerStart", "SarkPedestal", (600, 0, 100)))
+    # Solid Elevated Combat Pedestals (384 x 384 x 900 -> top deck at Z=+100)
+    actors.append(generate_box_brush("PlayerPedestalBrush", -600, 0, -350, 384, 384, 900, csg_oper="CSG_Add"))
+    actors.append(generate_box_brush("SarkPedestalBrush", 600, 0, -350, 384, 384, 900, csg_oper="CSG_Add"))
+
+    # Dual Elevated Combat Pedestal Spawns (Player vs Sark, grounded +60 UU above Z=+100 deck)
+    actors.append(generate_actor("Engine.PlayerStart", "PlayerPedestal", (-600, 0, 160)))
+    actors.append(generate_actor("Engine.PlayerStart", "SarkPedestal", (600, 0, 160)))
 
     # Identity Disc Pickups
-    actors.append(generate_actor("UTron2004.UTronIdentityDiscPickup", "DiscPickup0", (-500, 0, 110)))
-    actors.append(generate_actor("UTron2004.UTronIdentityDiscPickup", "DiscPickup1", (500, 0, 110)))
+    actors.append(generate_actor("UTron2004.UTronIdentityDiscPickup", "DiscPickup0", (-500, 0, 132)))
+    actors.append(generate_actor("UTron2004.UTronIdentityDiscPickup", "DiscPickup1", (500, 0, 132)))
 
     # Atmospheric Colosseum Lights
     actors.append(generate_actor("Engine.Light", "AbyssGlowCyan", (-600, 0, 250), {
@@ -255,8 +259,7 @@ def build_onslaught_grid() -> str:
 
 def main():
     target_dirs = [
-        Path(r"G:\UnrealTournament2004\Maps"),
-        Path(r"D:\Projects\GameDevelopment\TheUTronProject\Maps\UT2004")
+        Path(__file__).resolve().parent.parent / "Maps" / "UT2004"
     ]
 
     for d in target_dirs:

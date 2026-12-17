@@ -27,7 +27,7 @@ class tile extends Actor;
 
 #exec texture IMPORT NAME=arrowtex FILE=Textures\Parrowtex1.pcx GROUP=Skins FLAGS=2
 //#exec texture IMPORT name=arrowtex FILE=Parrowtex1.pcx GROUP=Skins PALETTE=parrowtex1
-#exec meshMAP SETTEXTURE meshMAP=arrowtile NUM=1 texture=arrowtex
+#exec meshMAP SETTEXTURE meshMAP=arrowtile NUM=0 texture=arrowtex
 
 // single poly isocelese triangle mesh
 

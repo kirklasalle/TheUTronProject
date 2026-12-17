@@ -16,17 +16,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
-      - name: Clone GitHub Wiki repository
-        id: clone-wiki
+      - name: Clone and sync GitHub Wiki repository
         continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git clone "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.wiki.git" wiki_repo
-
-      - name: Sync wiki/*.md pages and push
-        if: steps.clone-wiki.outcome == 'success'
-        run: |
+          AUTH_HEADER="$(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 -w 0)"
+          echo "::add-mask::${AUTH_HEADER}"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH_HEADER}" \
+            clone "https://github.com/${GITHUB_REPOSITORY}.wiki.git" wiki_repo
           cp -f wiki/*.md wiki_repo/
           cd wiki_repo
           git config user.name "github-actions[bot]"
@@ -36,7 +36,6 @@ jobs:
             echo "Wiki already up to date."
             exit 0
           fi
-          git commit -m "Sync Wiki from main (${{ github.sha }})"
-          git push origin HEAD
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          git commit -m "Sync Wiki from main (${GITHUB_SHA})"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH_HEADER}" \
+            push origin HEAD

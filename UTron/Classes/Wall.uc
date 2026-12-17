@@ -57,7 +57,14 @@ var float mintrail;
 var Actor Creator;
 var Wall NextRiderWall;
 var bool bFading;
-var float wlen;
+var float wlen;
+var float RepCollisionRadius;
+
+replication
+{
+    reliable if (Role == ROLE_Authority)
+        RepCollisionRadius;
+}
 var bool bHorizontal;
 var float WallWidth;
 var float DistanceFromEndOfLastWall;
@@ -141,7 +148,8 @@ function float SizeLeadWall(vector from, vector to)
 	newloc.Z = to.Z - 32.0;
 
 	SetLocation(newloc);
-	SetCollisionSize(distance * 0.5 + 4.0, 18.0);
+	RepCollisionRadius = distance * 0.5 + 4.0;
+	SetCollisionSize(RepCollisionRadius, 18.0);
 	return distance;
 }
 
@@ -168,7 +176,8 @@ function float SizeWall(vector from, vector to)
 	newloc.Z = to.Z - 32.0;
 
 	SetLocation(newloc);
-	SetCollisionSize(distance * 0.5 + 4.0, 18.0);
+	RepCollisionRadius = distance * 0.5 + 4.0;
+	SetCollisionSize(RepCollisionRadius, 18.0);
 
 	return distance;
 }
@@ -195,6 +204,13 @@ function DropDebugChipAt(vector L, int glow, float life) {
 		D.GotoState('');
 		D.SetPhysics(PHYS_None);
 	}
+}
+
+simulated event Tick(float DeltaTime)
+{
+    Super.Tick(DeltaTime);
+    if (Role < ROLE_Authority && RepCollisionRadius > 0.0 && Abs(CollisionRadius - RepCollisionRadius) > 0.5)
+        SetCollisionSize(RepCollisionRadius, 18.0);
 }
 
 defaultproperties
