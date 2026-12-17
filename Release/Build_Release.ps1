@@ -1,18 +1,15 @@
 <#
 .SYNOPSIS
-    Packages UTron into a distributable release archive.
+    Packages UTron v2.0 Clean-Core into a distributable release archive.
 .DESCRIPTION
     Assembles UTron into a zip that mirrors the Unreal Tournament folder layout.
-    Every file comes from an explicit manifest; a missing file fails the build
-    instead of producing a silently incomplete package. A SHA256SUMS.txt is
-    written into the archive.
-
-    Packages are built from repository source via tools\Test-FullBuild.ps1.
-    Interactive client/multiplayer QA remains ongoing before public release.
+    Every file comes from an explicit manifest; a missing file or any retail UT99
+    package-stem collision (REL-01) fails the build instead of producing an unsafe
+    or silently incomplete package. A SHA256SUMS.txt is written into the archive.
 #>
 
 param(
-    [string]$Version = "1.0.0-Beta",
+    [string]$Version = "2.0.0",
     [string]$OutputDir = "$PSScriptRoot",
     [switch]$IncludeRecovery
 )
@@ -20,28 +17,57 @@ param(
 $ErrorActionPreference = "Stop"
 $ProjectRoot = (Resolve-Path "$PSScriptRoot\..").Path
 
-# Target-relative path -> project-relative source. Wildcards must match at least one file.
+# Enforce REL-01 Retail UT99 Package-Stem Collision Gate
+$RetailStems = @(
+    'Botpack', 'Core', 'Editor', 'Engine', 'EpicCustomModels', 'Fire', 'IpDrv', 'IpServer',
+    'MultiMesh', 'Relics', 'UBrowser', 'UMenu', 'UTBrowser', 'UTMenu', 'UTServerAdmin',
+    'UWeb', 'UWindow', 'UnrealI', 'UnrealShare', 'udemo',
+    'Activates', 'AmbAncient', 'AmbCity', 'AmbModern', 'AmbOutside', 'Announcer', 'BossVoice',
+    'DDay', 'DMatch', 'DoorsAnc', 'DoorsMod', 'Extro', 'Female1Voice', 'Female2Voice',
+    'FemaleSounds', 'LadderSounds', 'Male1Voice', 'Male2Voice', 'MaleSounds', 'Noork',
+    'Pan1', 'Rain', 'TutVoiceAS', 'TutVoiceCTF', 'TutVoiceDM', 'TutVoiceDOM', 'VRikers',
+    'Botmca9', 'Cannon', 'Colossus', 'Course', 'Credits', 'Ending', 'Enigma', 'Firebr',
+    'Foregone', 'Godown', 'Lock', 'Mech8', 'Mission', 'Moroset', 'Nether', 'Organic',
+    'Phantom', 'Razor-ub', 'Run', 'SaveMe', 'Savemeg', 'Seeker', 'Seeker2', 'Skyward',
+    'Strider', 'Suprfist', 'UnWorld2', 'Uttitle', 'Wheels', 'Nali',
+    'ArenaTex', 'Belt_fx', 'BluffFX', 'BossSkins', 'Castle1', 'ChizraEFX', 'CityIntro',
+    'Commandoskins', 'Coret_FX', 'Creative', 'Crypt', 'Crypt2', 'Crypt_FX', 'CTF',
+    'DacomaFem', 'DacomaSkins', 'DDayFX', 'DecayS', 'DecayedS', 'Detail', 'DMeffects',
+    'Egypt', 'EgyptPan', 'Faces', 'FCommandoSkins', 'Female1Skins', 'Female2Skins',
+    'FireEng', 'FractalFX', 'GenEarth', 'GenFluid', 'GenFX', 'GenIn', 'GenTerra', 'GenWarp',
+    'GothFem', 'GothSkins', 'GreatFire', 'GreatFire2', 'HubEffects', 'Indus1', 'Indus2',
+    'Indus3', 'Indus4', 'Indus5', 'Indus6', 'Indus7', 'ISVFX', 'JWSky', 'LadderFonts',
+    'LadrArrow', 'LadrStatic', 'LavaFX', 'Lian-X', 'Liquids', 'Male1Skins', 'Male2Skins',
+    'Male3Skins', 'MenuGr', 'Metalmys', 'Mine', 'MonkStatue', 'NaliCast', 'NaliFX',
+    'NivenFX', 'Old_FX', 'Palettes', 'PhraelFx', 'PlayrShp', 'Queen', 'RainFX', 'Render',
+    'RotatingU', 'Scripted', 'SGirlSkins', 'ShaneChurch', 'ShaneDay', 'ShaneSky', 'Skaarj',
+    'SkTrooperSkins', 'SkyBox', 'SkyCity', 'Slums', 'Soldierskins', 'SpaceFX', 'Starship',
+    'TCrystal', 'Terranius', 'TrenchesFX', 'UT', 'UTbase1', 'UTcrypt', 'UTtech1',
+    'UTtech2', 'UTtech3', 'UWindowFonts', 'XbpFX', 'XFX', 'Xtortion'
+)
+
 $Manifest = [ordered]@{
     'System' = @(
         'System\UTron.u', 'System\UTronMedia.u', 'System\UTronMenu.u', 'System\UTronBrowser.u',
-        'System\UTron.int', 'System\UTronProject.int', 'System\UTronProject.ini',
-        # Third-party packages imported by shipped maps; provenance still under review (NOV-07).
+        'System\UTronDeco.u', 'System\REDScripts.u',
+        'System\UTron.int', 'System\UTronMedia.int', 'System\UTronBrowser.int', 'System\UTronProject.int',
+        'System\TronSkins.int', 'System\SarkSkins.int', 'System\FlynnSkins.int', 'System\GuardSkins.int',
+        'System\UTronProject.ini', 'System\UTronEditor.ini',
         'System\drivable.u', 'System\drivable.int', 'System\Utrdev.u'
     )
-    'Maps'     = @('Maps\*.unr')
-    'Textures' = @('Textures\*.utx')
-    'Sounds'   = @('Sounds\*.uax')
-    'Music'    = @('Music\*.umx')
-    '.'        = @('Release\UT99\*.bat')
+    'Maps'       = @('Maps\*.unr')
+    'Textures'   = @('Textures\*.utx')
+    'Sounds'     = @('Sounds\*.uax')
+    'Music'      = @('Music\*.umx')
+    '.'          = @('Release\UT99\*.bat')
     'Help\UTron' = @('LICENSE.md', 'README.md', 'docs\*.md')
 }
-# The root README is canonical; docs\README.md is a copy of it.
 $Exclude = @('docs\README.md')
 if ($IncludeRecovery) {
     $Manifest['System'] += @('System\UTronRecovery.u', 'System\UTronRecovery.int')
 }
 
-Write-Host "UTron Release Packaging Utility (v$Version)" -ForegroundColor Cyan
+Write-Host "UTron v2.0 Clean-Core Release Packaging Utility (v$Version)" -ForegroundColor Cyan
 
 $ReleaseName = "UTron-Release-$Version"
 $TempDir = Join-Path ([IO.Path]::GetTempPath()) ("$ReleaseName-" + [guid]::NewGuid().ToString('N'))
@@ -57,6 +83,11 @@ try {
                 Where-Object { $Exclude -notcontains $_.FullName.Substring($ProjectRoot.Length + 1) })
             if ($files.Count -eq 0) { throw "Manifest entry matched no files: $pattern" }
             foreach ($file in $files) {
+                if ($target -in @('System', 'Textures', 'Sounds', 'Music')) {
+                    if ($RetailStems -contains $file.BaseName) {
+                        throw "REL-01 Retail UT99 package collision detected: $($file.FullName)"
+                    }
+                }
                 $dest = Join-Path $destDir $file.Name
                 if (Test-Path -LiteralPath $dest) { throw "Two manifest entries write the same file: $dest" }
                 Copy-Item -LiteralPath $file.FullName -Destination $dest

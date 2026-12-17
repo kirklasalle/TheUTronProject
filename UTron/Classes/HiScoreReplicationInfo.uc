@@ -38,67 +38,60 @@ replication
 
 function prebeginplay()
 {
- local int i;
- for(i=0;i<9;i++) 
+    local int i;
+    for (i = 0; i < 10; i++)
     {
-     clienthighscores[i].points=highscores[i].points;
-     clienthighscores[i].points=highscores[i].points;
-     clienthighscores[i].points=highscores[i].points;
-     clientscorenames[i]=highscores[i].playername;
+        clienthighscores[i].points = highscores[i].points;
+        clienthighscores[i].lives = highscores[i].lives;
+        clienthighscores[i].playtime = highscores[i].playtime;
+        clienthighscores[i].level = highscores[i].level;
+        clientscorenames[i] = highscores[i].playername;
     }
-}     
+}
 
 function checkforhiscore(pawn player)
 {
-local int i,j;
-local playerreplicationinfo pri;
+    local int i, j;
+    local playerreplicationinfo pri;
 
-pri=player.PlayerReplicationInfo; 
-if(role==role_authority  ) //only put score into table on server
-      {
-      log("*********************go for table insertion" $self);
-        // insert latest score in table if necessary
-       for ( i=0; i<10; i++ )
-       {
-        if(highscores[i].points<pri.score || highscores[i].playername == "")
+    if (player == None || player.PlayerReplicationInfo == None)
+        return;
+    pri = player.PlayerReplicationInfo;
+    if (role == role_authority)
+    {
+        for (i = 0; i < 10; i++)
         {
-          j=i;
-          for(i=9;i>j;i--)  highscores[i]=highscores[i-1];
-          highscores[j].points=pri.score;
-          highscores[j].playername=pri.playername;
-          //highscores[j].level=UTronDOT(level.game).stage;
-          highscores[j].lives=pri.deaths; // that's 'lives used to get this far', you see!
-          i=999;
-          //add in times etc later
-          break;
+            if (highscores[i].points < pri.score || highscores[i].playername == "")
+            {
+                j = i;
+                for (i = 9; i > j; i--)
+                    highscores[i] = highscores[i - 1];
+                highscores[j].points = pri.score;
+                highscores[j].playername = pri.playername;
+                highscores[j].lives = pri.deaths;
+                break;
+            }
         }
-       }
-
-      saveconfig();
-      notifychange();
-     }
+        saveconfig();
+        notifychange();
+    }
 }
 
- 
 function notifychange()
 {
-   local int i;
-   
- if(role==role_authority)
-   {
-     for(i=0;i<9;i++) 
-       {
-        clienthighscores[i].points = highscores[i].points;
-        clienthighscores[i].lives = HighScores[i].lives;
-        clienthighscores[i].playtime = HighScores[i].playtime;
-        clientScorenames[i] = HighScores[i].playername;
-       } 
-     log(" *scorebd* clienthighscores being set on HRI "@i@clienthighscores[i].points);
-     if(role == role_authority) 
-       {
-         log(" *HRI*  respect my authoritahh! ");
-       }  
-   }  
+    local int i;
+
+    if (role == role_authority)
+    {
+        for (i = 0; i < 10; i++)
+        {
+            clienthighscores[i].points = highscores[i].points;
+            clienthighscores[i].lives = highscores[i].lives;
+            clienthighscores[i].playtime = highscores[i].playtime;
+            clienthighscores[i].level = highscores[i].level;
+            clientScorenames[i] = highscores[i].playername;
+        }
+    }
 }
 
 defaultproperties

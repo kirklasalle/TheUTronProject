@@ -16,7 +16,7 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$Workspace,
     [string]$EngineRoot = 'G:\UnrealTournament',
-    [string[]]$Packages = @('UTron', 'UTronMedia', 'UTronMenu', 'UTronBrowser'),
+    [string[]]$Packages = @('UTron', 'UTronMedia', 'UTronMenu', 'UTronBrowser', 'UTronRecovery'),
     [switch]$FailOnWarnings
 )
 # UT 469 asks interactively whether to downgrade 469-only superfields for v436 compatibility.
@@ -84,7 +84,7 @@ finally { Pop-Location }
 
 $text = Get-Content -Raw -LiteralPath $log
 $summary = [regex]::Match($text, '(Success|Failure) - (\d+) error\(s\), (\d+) warnings')
-$errors = @([regex]::Matches($text, '(?m)^.*(Error|Critical|ExecWarning)[^\r\n]*') | ForEach-Object { $_.Value.Trim() } |
+$errors = @([regex]::Matches($text, '(?m)^.*(Error,|Critical error|ExecWarning)[^\r\n]*') | ForEach-Object { $_.Value.Trim() } |
     Select-Object -Unique -First 60)
 $outputs = [ordered]@{}
 foreach ($pkg in $Packages) {

@@ -1,0 +1,10 @@
+[Public]
+Object=(Name=FlynnSkins.flyn1,Class=Texture,Description="Flynn")
+Object=(Name=FlynnSkins.Flyn2,Class=Texture)
+Object=(Name=FlynnSkins.flyn3,Class=Texture)
+Object=(Name=FlynnSkins.Flyn4,Class=Texture)
+Object=(Name=FlynnSkins.flyn1T_0,Class=Texture)
+Object=(Name=FlynnSkins.flyn1T_1,Class=Texture)
+Object=(Name=FlynnSkins.flyn1T_2,Class=Texture)
+Object=(Name=FlynnSkins.flyn1T_3,Class=Texture)
+Object=(Name=FlynnSkins.flyn5flyn,Class=Texture,Description="Flynn")

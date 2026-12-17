@@ -1,13 +1,12 @@
 // ====================================================================
-//  Class:  UTron.DOTMaplist
-//  Parent: Engine.MapList
-//
-//  <Enter a description here>
+//  UTron.DOTMaplist
+//  Canonical Discs of UTron Arcade single-arena map list (Q1, v2.0)
 // ====================================================================
-
 class DOTMaplist extends MapList
-	config(UTronProject);
+    config(UTronProject);
 
 defaultproperties
 {
+    Maps(0)="DOT-$TipTRONicIV.unr"
+    MapNum=0
 }

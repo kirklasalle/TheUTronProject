@@ -1,64 +1,6 @@
 //class UTronMenuVideoClientWindow extends UMenuPageWindow;
 class UTronMenuVideoClientWindow extends UMenuVideoClientWindow;
 
-// Driver
-var bool bInitialized;
-var UWindowLabelControl DriverLabel;
-var UWindowLabelControl DriverDesc;
-var UWindowSmallButton DriverButton;
-var localized string DriverText;
-var localized string DriverHelp;
-var localized string DriverButtonText;
-var localized string DriverButtonHelp;
-
-// Resolution
-var UWindowComboControl ResolutionCombo;
-var localized string ResolutionText;
-var localized string ResolutionHelp;
-
-var string OldSettings;
-
-// Color Depth
-var UWindowComboControl ColorDepthCombo;
-var localized string ColorDepthText;
-var localized string ColorDepthHelp;
-var localized string BitsText;
-
-// Texture Detail
-var UWindowComboControl TextureDetailCombo;
-var localized string TextureDetailText;
-var localized string TextureDetailHelp;
-var localized string Details[3];
-var int OldTextureDetail;
-
-// Skin Detail
-var UWindowComboControl SkinDetailCombo;
-var localized string SkinDetailText;
-var localized string SkinDetailHelp;
-var int OldSkinDetail;
-
-// Brightness
-var UWindowHSliderControl BrightnessSlider;
-var localized string BrightnessText;
-var localized string BrightnessHelp;
-
-// GUI Scale
-var UWindowComboControl ScaleCombo;
-var localized string ScaleText;
-var localized string ScaleHelp;
-
-var localized string ScaleSizes[2];
-
-// Mouse Speed
-var UWindowHSliderControl MouseSlider;
-var localized string MouseText;
-var localized string MouseHelp;
-
-// GUI Skin
-var UWindowComboControl GuiSkinCombo;
-var localized string GuiSkinText;
-var localized string GuiSkinHelp;
-
 // Background
 var UWindowComboControl BackgroundCombo;
 var localized string BackgroundText;
@@ -66,33 +8,6 @@ var localized string BackgroundHelp;
 var bool Initialized;
 var string bgrs[256];
 var int Maxbgr;
-
-var float ControlOffset;
-
-var UWindowMessageBox ConfirmSettings, ConfirmDriver, ConfirmWorldTextureDetail, ConfirmSkinTextureDetail;
-var localized string ConfirmSettingsTitle;
-var localized string ConfirmSettingsText;
-var localized string ConfirmSettingsCancelTitle;
-var localized string ConfirmSettingsCancelText;
-var localized string ConfirmTextureDetailTitle;
-var localized string ConfirmTextureDetailText;
-var localized string ConfirmDriverTitle;
-var localized string ConfirmDriverText;
-
-// Show Decals
-var UWindowCheckbox ShowDecalsCheck;
-var localized string ShowDecalsText;
-var localized string ShowDecalsHelp;
-
-// Min Desired Frame Rate
-var UWindowEditControl MinFramerateEdit;
-var localized string MinFramerateText;
-var localized string MinFramerateHelp;
-
-// Dynamic Lights
-var UWindowCheckbox DynamicLightsCheck;
-var localized string DynamicLightsText;
-var localized string DynamicLightsHelp;
 
 function Created()
 {

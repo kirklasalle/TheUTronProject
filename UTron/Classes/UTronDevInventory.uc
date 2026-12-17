@@ -112,6 +112,11 @@ function ModifyPlayer(Pawn Other)
 function Mutate(string MutateString, PlayerPawn Sender)
 {
     if (MutateString ~= "UTronDevInventory")
-        GrantLoadout(Sender);
+    {
+        if (Sender != None && (Level.NetMode == NM_Standalone || Sender.bAdmin || !Level.Game.bNoCheating))
+            GrantLoadout(Sender);
+        else if (Sender != None)
+            Sender.ClientMessage("UTronDevInventory requires administrator privilege on public servers.");
+    }
     Super.Mutate(MutateString, Sender);
 }

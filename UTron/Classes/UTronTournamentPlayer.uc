@@ -28,7 +28,6 @@ class UTronTournamentPlayer extends TournamentPlayer
 #exec OBJ LOAD FILE=..\Textures\UTronHUD.utx PACKAGE=UTronHUD.FX
 #exec OBJ LOAD FILE=..\Sounds\UTronMedia1.uax PACKAGE=UTronMedia1
 
-var string VoicePackMetaClass;
 var class<UTronCriticalEventPlus> UTronTimeMessageClass;
 //var Class<UTronVoicePack> UTronVoicePack;
 //var class<Actor> BossRef;
@@ -38,7 +37,6 @@ var bool bWasCrouching;
 
 //var MainMenu MM;
 
-var class<UTronCriticalEventPlus> TimeMessageClass;
 var mesh PMesh;
 var bool bLockView;
 var float lowenergythreshold;  // fraction of total energy at which depletion effects kick in... see processmove()
@@ -95,6 +93,8 @@ function EnsureDeadlyDisc()
 {
     local Weapon Disc;
     local Inventory Inv, NextInv;
+
+	if (Level.Game != None && Level.Game.IsA('UTronHubGame') && UTronHubGame(Level.Game).bPeacefulHub) return;
 
     if (Role < ROLE_Authority || IsA('Spectator') || IsA('CyclePawn'))
         return;
@@ -231,9 +231,9 @@ function UpdateRotation(float DeltaTime, float maxPitch)
 
 function TimeMessage(int Num)
 {
-    if ( TimeMessageClass == None )
-        TimeMessageClass = class<UTronCriticalEventPlus>(DynamicLoadObject("UTronTimeMessage", class'Class'));
-    ReceiveLocalizedMessage( TimeMessageClass, 16 - Num );
+    if ( UTronTimeMessageClass == None )
+        UTronTimeMessageClass = class<UTronCriticalEventPlus>(DynamicLoadObject("UTron.UTronTimeMessage", class'Class'));
+    ReceiveLocalizedMessage( UTronTimeMessageClass, 16 - Num );
 }
 
 // Console callable function to set player class
@@ -340,10 +340,11 @@ function Vote(string VoteOption, int VoteType)
 
  */
 
-exec function serversetdockslot (utrontournamentpickup pup, int slot)
+exec function serversetdockslot(utrontournamentpickup pup, int slot)
 {
-  log(" setting dockslot from playerpawn "$self$" pickup = "$pup$"slot = "$slot);
-  pup.dockslot = slot;
+    if (pup == None || pup.Owner != Self || slot < -1 || slot >= 3)
+        return;
+    pup.dockslot = slot;
 }
 
 //=================================================================
@@ -431,9 +432,9 @@ function PlayWinMessage(bool bWinner)
     local sound Announcement;
 
     if ( bWinner )
-        Announcement = Sound(DynamicLoadObject("UTronVoice1.MCP.MCPDiesPlaying", class'Sound'));
+        Announcement = Sound(DynamicLoadObject("UTronMedia1.MCP.MCPDiesPlaying", class'Sound'));
     else
-        Announcement = Sound(DynamicLoadObject("UTronVoice1.MCP.MCPEndOfLine", class'Sound'));
+        Announcement = Sound(DynamicLoadObject("UTronMedia1.MCP.MCPEndOfLine", class'Sound'));
 
     ClientPlaySound(Announcement, true, true);
 }
@@ -936,7 +937,6 @@ defaultproperties
       Deadwaittime=0
       HRI=None
       bWasCrouching=False
-      TimeMessageClass=None
       PMesh=None
       bLockView=False
       lowenergythreshold=0.200000

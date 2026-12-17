@@ -1,0 +1,10 @@
+[Public]
+Object=(Name=GuardSkins.guar1,Class=Texture,Description="MCP Guard")
+Object=(Name=GuardSkins.guar2,Class=Texture)
+Object=(Name=GuardSkins.guar3,Class=Texture)
+Object=(Name=GuardSkins.guar4,Class=Texture)
+Object=(Name=GuardSkins.guar1T_0,Class=Texture)
+Object=(Name=GuardSkins.guar1T_1,Class=Texture)
+Object=(Name=GuardSkins.guar1T_2,Class=Texture)
+Object=(Name=GuardSkins.guar1T_3,Class=Texture)
+Object=(Name=GuardSkins.guar5guar,Class=Texture,Description="MCP Guard")

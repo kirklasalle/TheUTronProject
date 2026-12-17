@@ -84,38 +84,6 @@ var Region SBHOverR;
 var Region SBHOverM;
 var Region SBHOverC;
 
-//=================
-var() Region	SBUpUp;
-var() Region	SBUpDown;
-var() Region	SBUpDisabled;
-
-var() Region	SBDownUp;
-var() Region	SBDownDown;
-var() Region	SBDownDisabled;
-
-var() Region	SBLeftUp;
-var() Region	SBLeftDown;
-var() Region	SBLeftDisabled;
-
-var() Region	SBRightUp;
-var() Region	SBRightDown;
-var() Region	SBRightDisabled;
-
-var() Region	SBBackground;
-
-var() Region	FrameSBL;
-var() Region	FrameSB;
-var() Region	FrameSBR;
-
-var() Region	CloseBoxUp;
-var() Region	CloseBoxDown;
-var() int		CloseBoxOffsetX;
-var() int		CloseBoxOffsetY;
-
-
-const SIZEBORDER = 3;
-const BRSIZEBORDER = 15;
-
 /* Framed Window Drawing Functions */
 function FW_DrawWindowFrame(UWindowFramedWindow W, Canvas C)
 {

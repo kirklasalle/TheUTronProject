@@ -15,22 +15,6 @@ class UTronTournamentWeapon extends TournamentWeapon;
 
 #exec OBJ LOAD FILE=..\Sounds\UTronMedia1.uax PACKAGE=UTronMedia1
 
-var TournamentPickup Affector;
-var float FireAdjust;
-var localized string WeaponDescription;
-var float InstFlash;
-var vector InstFog;
-var bool bCanClientFire;
-var bool bForceFire, bForceAltFire;
-var() float FireTime, AltFireTime; //used to synch server and client firing up
-var float FireStartTime;
-
-Replication
-{
-	Reliable if ( bNetOwner && (Role == ROLE_Authority) )
-		Affector, bCanClientFire;
-}
-
 function ForceFire()
 {
 	Fire(0);

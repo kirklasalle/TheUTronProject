@@ -1,6 +1,6 @@
 # UTron Redigitized — Storyline, Quests, I/O Ports & AIML
 
-**`UTron.UTronRedigitized`** is UTron's single-player and co-op **cybernetic RPG mode**, expanding on Kirk LaSalle's transmedia short film ***Tron Re-Digitized*** ([Production Bible](https://github.com/kirklasalle/TheUTronProject/blob/main/docs/film/Production_Bible.md) · [Screenplay](https://github.com/kirklasalle/TheUTronProject/blob/main/docs/film/Screenplay_Tron_ReDigitized.md)).
+**`UTron.UTronRedigitized`** is UTron's single-player and co-op **cybernetic RPG mode**, expanding on Kirk LaSalle's transmedia short film ***Tron Re-Digitized***.
 
 ---
 

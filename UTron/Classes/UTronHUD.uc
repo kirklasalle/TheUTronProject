@@ -85,7 +85,7 @@ class UTronHUD extends ChallengeTeamHUD Config(UTronUser);
 
 var class<UTronCriticalEventPlus> UTronTimeMessageClass;
 
-var color GreenColor, WhiteColor, GoldColor, BlueColor, LightCyanColor, SilverColor, BronzeColor, CyanColor, RedColor;
+var color LightCyanColor, SilverColor, BronzeColor;
 var bool DEBUG;
 
 var localized string PlayerString, FragsString, DeathsString, PingString;
@@ -123,7 +123,6 @@ var PlayerPawn Player;
 
 // vars to chat area
 var FontInfo Fonts;
-var texture FP1[3], FP2[3], FP3[3];
 
 // vars for hudstatic fx for low energy levels
 var float flickertime;
@@ -152,7 +151,7 @@ simulated function DrawTeam(Canvas Canvas, TeamInfo TI)
 
 	if ( (TI != None) && (TI.Size > 0) )
 	{
-	Canvas.Font = MyFonts.GetHugeFont( Canvas.ClipX );
+	Canvas.Font = MyFonts.GetHugeFont( 1024.0 );
 	Canvas.DrawColor = TeamColor[TI.TeamIndex];
 	Canvas.SetPos(ScaleX, ScaleY - (336 + 128 * TI.TeamIndex));
 
@@ -173,7 +172,7 @@ simulated function postbeginplay()
 	local float StashOffset;
 
 	ScaleX = canvas.ClipX / 1024.0;
-    ScaleY = canvas.ClipY / 768.0;
+    ScaleY = 768.0 / 768.0;
 
 	//StashOffset = HUDScale * Canvas.ClipX;//------------------
 
@@ -196,7 +195,7 @@ simulated function postbeginplay()
 
 	if ( (PlayerPawn(Owner).GameReplicationInfo != None)
 		&& (PlayerPawn(Owner).GameReplicationInfo.RemainingTime > 0) )
-		TimeMessageClass = class<CriticalEventPlus>(DynamicLoadObject("UTron.UTronTimeMessage", class'Class'));
+		UTronTimeMessageClass = class<UTronCriticalEventPlus>(DynamicLoadObject("UTron.UTronTimeMessage", class'Class'));
 	ServerInfo = Spawn(ServerInfoClass, Owner);
 
 }
@@ -459,7 +458,7 @@ simulated function DrawWeapons(Canvas Canvas)
 
 simulated function bool AddToStash( UtronTournamentPickup pup )
 {
-if(NumStashItems > 16)
+if (NumStashItems >= 16)
   {
      log(" *Stash*  Stash overflow! attempting to add pickup "$pup);
      NumStashItems=16;
@@ -596,6 +595,8 @@ exec function dockit(int slot)
 	local int stashaddress;
 	local UtronTournamentPickup item;
 
+    if (slot < 0 || slot >= 3 || numstashitems <= 0) return;
+
 	if(dock[slot] != none)
    	{
     	if(bdebug) log(" dockslot occupied, undocking, slot ="$slot);
@@ -635,6 +636,7 @@ exec function dockit(int slot)
 
 exec function undockit(int slot)
 {
+    if (slot < 0 || slot >= 3) return;
 	if(dock[slot]==none) return;
 	utrontournamentplayer(owner).serversetdockslot( dock[slot], -1);
 
@@ -791,7 +793,7 @@ simulated function DrawStatus(Canvas Canvas)
                         canvas.DrawColor = HUDColor;
                         //This is our HUDfx or HUDstatic as I like to call it
                         canvas.SetPos( 0, 0 );
-                        Canvas.DrawIcon(Texture'LadrStatic.Static_a00', FMax(Canvas.ClipX, Canvas.ClipY)/256.0);
+                        Canvas.DrawIcon(Texture'Botpack.LadrStatic.Static_a00', FMax(Canvas.ClipX, Canvas.ClipY)/256.0);
             	    }
                 }
             }
@@ -844,7 +846,7 @@ simulated function DrawStatus(Canvas Canvas)
     POwner = UTronTournamentPlayer(Owner);  // We need to make sure we're dealing with a player here,
                                     // because not all Owners have health
 
-    for( Inv=POwner.Inventory; Inv!=None; Inv=Inv.Inventory )
+    if (POwner != None) for( Inv=POwner.Inventory; Inv!=None; Inv=Inv.Inventory )
     {
             if (Inv.bIsAnArmor)
             {
@@ -1220,7 +1222,7 @@ simulated function DrawHealthFX(canvas canvas, playerpawn playerowner)
            canvas.DrawColor = HUDColor;
            //This is our HUDfx or HUDstatic as I like to call it
            canvas.SetPos( 0, 0 );
-           Canvas.DrawIcon(Texture'LadrStatic.Static_a00', FMax(Canvas.ClipX, Canvas.ClipY)/256.0);
+           Canvas.DrawIcon(Texture'Botpack.LadrStatic.Static_a00', FMax(Canvas.ClipX, Canvas.ClipY)/256.0);
           }
         }
    }
@@ -1344,6 +1346,7 @@ function bool DrawSpeechArea( Canvas Canvas, float XL, float YL )
 	//Third facepanel section
 	Canvas.SetPos(Yadj + WackNumber, 1000*ScaleX);
 	Canvas.DrawTile(FP3[paneltype], 64, YPos, 0, 0, FP3[paneltype].USize, FP3[paneltype].VSize);
+	return true;
 }
 
 //==================================================================

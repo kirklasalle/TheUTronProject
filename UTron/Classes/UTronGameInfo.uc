@@ -1,27 +1,43 @@
 // ====================================================================
-//  Class:  UTron.UTronGameInfo
-//  Parent: Botpack.DeathMatchPlus
-//
-//          -=ViRTUAL INTERACTiVE=-
-//  Canonical UTron Deadly Disc Combat Game Mode
+//  UTron.UTronGameInfo
+//  Clean-Core v2.0 FFA Deadly Disc Combat Base Gametype.
 // ====================================================================
-
 class UTronGameInfo extends DeathMatchPlus
     config(UTronProject);
 
 #exec OBJ LOAD FILE=..\Sounds\UTronAIvoice.uax PACKAGE=UTronAIvoice
-#exec OBJ LOAD FILE=..\Sounds\UTronvoice.uax PACKAGE=UTronVoice
-#exec OBJ LOAD FILE=..\Sounds\UTronMedia1.uax PACKAGE=UTronMedia
+#exec OBJ LOAD FILE=..\Sounds\UTronVoice.uax PACKAGE=UTronVoice
+#exec OBJ LOAD FILE=..\Sounds\UTronMedia1.uax PACKAGE=UTronMedia1
 
-function AddDefaultInventory(pawn PlayerPawn)
+event PreBeginPlay()
+{
+    local Mutator RepMut, ChatMut;
+
+    Super.PreBeginPlay();
+    Spawn(class'BloodNotify');
+    Spawn(class'UTron.caLitPlayers');
+
+    RepMut = Spawn(class'UTron.UTronWeaponReplaceMutator');
+    if (RepMut != None && BaseMutator != None)
+        BaseMutator.AddMutator(RepMut);
+
+    ChatMut = Spawn(class'UTron.UTronChatMutator');
+    if (ChatMut != None)
+    {
+        if (BaseMutator != None)
+            BaseMutator.AddMutator(ChatMut);
+        RegisterMessageMutator(ChatMut);
+    }
+}
+
+function AddDefaultInventory(Pawn PlayerPawn)
 {
     local Weapon NewWeapon;
     local Inventory Inv, NextInv;
 
-    if (PlayerPawn.IsA('Spectator'))
+    if (PlayerPawn == None || PlayerPawn.IsA('Spectator'))
         return;
 
-    // Remove default standard UT weapons if present
     for (Inv = PlayerPawn.Inventory; Inv != None; Inv = NextInv)
     {
         NextInv = Inv.Inventory;
@@ -32,7 +48,6 @@ function AddDefaultInventory(pawn PlayerPawn)
         }
     }
 
-    // Ensure signature Deadly Disc is in inventory and equipped
     NewWeapon = Weapon(PlayerPawn.FindInventoryType(class'UTron.DeadlyDisc'));
     if (NewWeapon == None)
     {
@@ -54,24 +69,20 @@ function AddDefaultInventory(pawn PlayerPawn)
         PlayerPawn.PendingWeapon = None;
         NewWeapon.Instigator = PlayerPawn;
         NewWeapon.BringUp();
-        if (PlayerPawn.IsA('PlayerPawn'))
+        if (PlayerPawn(PlayerPawn) != None)
             PlayerPawn(PlayerPawn).ChangedWeapon();
     }
+
+    if (BaseMutator != None)
+        BaseMutator.ModifyPlayer(PlayerPawn);
 }
 
-event PreBeginPlay()
-{
-    Super.PreBeginPlay();
-    Spawn(class'BloodNotify');
-    Spawn(class'UTron.caLitPlayers');
-    // Spawn(class'UTron.RadarHUDMutator'); // Disabled rogue radar HUD widget
-}
-
-function bool RestartPlayer(pawn aPlayer)
+function bool RestartPlayer(Pawn aPlayer)
 {
     local bool bSuccess;
+
     bSuccess = Super.RestartPlayer(aPlayer);
-    if (bSuccess && aPlayer != None)
+    if (bSuccess && aPlayer != None && !aPlayer.IsA('Spectator'))
     {
         aPlayer.Health = aPlayer.Default.Health;
         aPlayer.bHidden = False;
@@ -84,7 +95,7 @@ defaultproperties
 {
     DefaultWeapon=Class'UTron.DeadlyDisc'
     HUDType=Class'UTron.UTronHUD'
-    ScoreBoardType=Class'UTron.UTronTournamentScoreBoard'
+    ScoreBoardType=Class'UTron.UTronFFAScoreBoard'
     MapListType=Class'UTron.DDAMaplist'
     MapPrefix="DDA"
     BeaconName="DDA"
@@ -96,5 +107,5 @@ defaultproperties
     FragLimit=25
     TimeLimit=15
     TourneyMessage="Greetings Program!"
-    StartUpMessage="Welcome to the Grid. May the User protect you."
+    StartUpMessage="Welcome to the Grid. May the Users protect you."
 }

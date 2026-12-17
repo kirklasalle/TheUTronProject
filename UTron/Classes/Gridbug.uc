@@ -8,34 +8,34 @@ class Gridbug extends UTronScriptedPawn;
 #exec MESH IMPORT MESH=Gridbug ANIVFILE=MODELS\Gridbug_a.3d DATAFILE=MODELS\Gridbug_d.3d X=0 Y=0 Z=0
 #exec MESH ORIGIN MESH=Gridbug X=0 Y=0 Z=0 Yaw=0
 
-#exec MESH SEQUENCE MESH=Gridbug SEQ=All       STARTFRAME=0   NUMFRAMES=369
-#exec mesh SEQUENCE MESH=Gridbug SEQ=WalkFw    STARTFRAME=0   NUMFRAMES=20	RATE=15			Group=Move
-#exec MESH SEQUENCE MESH=Gridbug SEQ=WalkBw    STARTFRAME=21   NUMFRAMES=2	RATE=15			Group=Move
-#exec MESH SEQUENCE MESH=Gridbug SEQ=WalkLf    STARTFRAME=42   NUMFRAMES=20	RATE=15			Group=Move
-#exec MESH SEQUENCE MESH=Gridbug SEQ=WalkRg    STARTFRAME=63   NUMFRAMES=20	RATE=15			Group=Move
-#exec MESH SEQUENCE MESH=Gridbug SEQ=DodgeFw    STARTFRAME=85   NUMFRAMES=1				Group=Move
-#exec MESH SEQUENCE MESH=Gridbug SEQ=DodgeBw   STARTFRAME=86  NUMFRAMES=1			        Group=Move
-#exec MESH SEQUENCE MESH=Gridbug SEQ=DodgeLf   STARTFRAME=87   NUMFRAMES=1			        Group=Move
-#exec MESH SEQUENCE MESH=Gridbug SEQ=DodgeRg    STARTFRAME=88   NUMFRAMES=1            			Group=Move
-#exec MESH SEQUENCE MESH=Gridbug SEQ=Attack1    STARTFRAME=91   NUMFRAMES=14	RATE=10			Group=Fire
-#exec MESH SEQUENCE MESH=Gridbug SEQ=JumpSt    STARTFRAME=106   NUMFRAMES=10    RATE=15			Group=Jumping
-#exec MESH SEQUENCE MESH=Gridbug SEQ=JumpAir    STARTFRAME=117   NUMFRAMES=1				Group=Jumping
-#exec mesh SEQUENCE MESH=Gridbug SEQ=JumpEnd    STARTFRAME=118   NUMFRAMES=10	RATE=15			Group=Landing
-#exec MESH SEQUENCE MESH=Gridbug SEQ=Deactivate  STARTFRAME=130   NUMFRAMES=9	RATE=10
-#exec MESH SEQUENCE MESH=Gridbug SEQ=Activate    STARTFRAME=140   NUMFRAMES=9	RATE=10
-#exec MESH SEQUENCE MESH=Gridbug SEQ=Attack2   STARTFRAME=150     NUMFRAMES=19  RATE=15                Group=Fire
-#exec MESH SEQUENCE MESH=Gridbug SEQ=Taunt1    STARTFRAME=170   NUMFRAMES=27	RATE=15			Group=Gesture
-#exec MESH SEQUENCE MESH=Gridbug SEQ=Attack3    STARTFRAME=198   NUMFRAMES=36	RATE=15			Group=Fire
-#exec MESH SEQUENCE MESH=Gridbug SEQ=Idle1    STARTFRAME=235   NUMFRAMES=18	RATE=10		        Group=Waiting
-#exec MESH SEQUENCE MESH=Gridbug SEQ=Idle2    STARTFRAME=254   NUMFRAMES=19	RATE=10			Group=Waiting
-#exec MESH SEQUENCE MESH=Gridbug SEQ=Taunt2    STARTFRAME=276   NUMFRAMES=26	RATE=15			Group=Gesture
-#exec MESH SEQUENCE MESH=Gridbug SEQ=Pick    STARTFRAME=303   NUMFRAMES=21	RATE=13
-#exec MESH SEQUENCE MESH=Gridbug SEQ=Attack4    STARTFRAME=325   NUMFRAMES=20	RATE=15			Group=Fire
-#exec MESH SEQUENCE MESH=Gridbug SEQ=Shock    STARTFRAME=346   NUMFRAMES=16	RATE=10
-#exec MESH SEQUENCE MESH=Gridbug SEQ=hitfw    STARTFRAME=365   NUMFRAMES=1				Group=TakeHit
-#exec MESH SEQUENCE MESH=Gridbug SEQ=hitbw    STARTFRAME=366   NUMFRAMES=1				Group=TakeHit
-#exec MESH SEQUENCE MESH=Gridbug SEQ=hitlf    STARTFRAME=367   NUMFRAMES=1				Group=TakeHit
-#exec MESH SEQUENCE MESH=Gridbug SEQ=hitrg    STARTFRAME=368   NUMFRAMES=1				Group=TakeHit
+#exec MESH SEQUENCE MESH=Gridbug SEQ=All        STARTFRAME=0  NUMFRAMES=96
+#exec MESH SEQUENCE MESH=Gridbug SEQ=WalkFw     STARTFRAME=0  NUMFRAMES=11 RATE=15 Group=Move
+#exec MESH SEQUENCE MESH=Gridbug SEQ=WalkBw     STARTFRAME=11 NUMFRAMES=11 RATE=15 Group=Move
+#exec MESH SEQUENCE MESH=Gridbug SEQ=WalkLf     STARTFRAME=22 NUMFRAMES=11 RATE=15 Group=Move
+#exec MESH SEQUENCE MESH=Gridbug SEQ=WalkRg     STARTFRAME=33 NUMFRAMES=11 RATE=15 Group=Move
+#exec MESH SEQUENCE MESH=Gridbug SEQ=DodgeFw    STARTFRAME=45 NUMFRAMES=1          Group=Move
+#exec MESH SEQUENCE MESH=Gridbug SEQ=DodgeBw    STARTFRAME=46 NUMFRAMES=1          Group=Move
+#exec MESH SEQUENCE MESH=Gridbug SEQ=DodgeLf    STARTFRAME=47 NUMFRAMES=1          Group=Move
+#exec MESH SEQUENCE MESH=Gridbug SEQ=DodgeRg    STARTFRAME=48 NUMFRAMES=1          Group=Move
+#exec MESH SEQUENCE MESH=Gridbug SEQ=Attack1    STARTFRAME=51 NUMFRAMES=15 RATE=12 Group=Fire
+#exec MESH SEQUENCE MESH=Gridbug SEQ=Attack2    STARTFRAME=51 NUMFRAMES=15 RATE=15 Group=Fire
+#exec MESH SEQUENCE MESH=Gridbug SEQ=Attack3    STARTFRAME=51 NUMFRAMES=15 RATE=15 Group=Fire
+#exec MESH SEQUENCE MESH=Gridbug SEQ=Attack4    STARTFRAME=51 NUMFRAMES=15 RATE=15 Group=Fire
+#exec MESH SEQUENCE MESH=Gridbug SEQ=JumpSt     STARTFRAME=66 NUMFRAMES=7  RATE=15 Group=Jumping
+#exec MESH SEQUENCE MESH=Gridbug SEQ=JumpAir    STARTFRAME=73 NUMFRAMES=1          Group=Jumping
+#exec MESH SEQUENCE MESH=Gridbug SEQ=JumpEnd    STARTFRAME=74 NUMFRAMES=6  RATE=15 Group=Landing
+#exec MESH SEQUENCE MESH=Gridbug SEQ=Deactivate STARTFRAME=80 NUMFRAMES=8  RATE=10
+#exec MESH SEQUENCE MESH=Gridbug SEQ=Activate   STARTFRAME=88 NUMFRAMES=8  RATE=10
+#exec MESH SEQUENCE MESH=Gridbug SEQ=Idle1      STARTFRAME=88 NUMFRAMES=8  RATE=8  Group=Waiting
+#exec MESH SEQUENCE MESH=Gridbug SEQ=Idle2      STARTFRAME=80 NUMFRAMES=8  RATE=8  Group=Waiting
+#exec MESH SEQUENCE MESH=Gridbug SEQ=Pick       STARTFRAME=88 NUMFRAMES=8  RATE=10
+#exec MESH SEQUENCE MESH=Gridbug SEQ=Taunt1     STARTFRAME=51 NUMFRAMES=15 RATE=15 Group=Gesture
+#exec MESH SEQUENCE MESH=Gridbug SEQ=Taunt2     STARTFRAME=51 NUMFRAMES=15 RATE=15 Group=Gesture
+#exec MESH SEQUENCE MESH=Gridbug SEQ=Shock      STARTFRAME=80 NUMFRAMES=8  RATE=10
+#exec MESH SEQUENCE MESH=Gridbug SEQ=hitfw      STARTFRAME=45 NUMFRAMES=1          Group=TakeHit
+#exec MESH SEQUENCE MESH=Gridbug SEQ=hitbw      STARTFRAME=46 NUMFRAMES=1          Group=TakeHit
+#exec MESH SEQUENCE MESH=Gridbug SEQ=hitlf      STARTFRAME=47 NUMFRAMES=1          Group=TakeHit
+#exec MESH SEQUENCE MESH=Gridbug SEQ=hitrg      STARTFRAME=48 NUMFRAMES=1          Group=TakeHit
 
 #exec MESHMAP NEW   MESHMAP=Gridbug MESH=Gridbug
 #exec MESHMAP SCALE MESHMAP=Gridbug X=0.1 Y=0.1 Z=0.2
@@ -86,8 +86,7 @@ function eAttitude AttitudeToCreature(Pawn Other)
 	}
 	//else if ( Other.IsA('WarLord') || Other.IsA('Queen') )
 		//return ATTITUDE_Friendly;
-	else if ( Other.IsA('UTronTournamentPlayer') )
-		return ATTITUDE_Hate;
+	return ATTITUDE_Hate;
 
 
 }
@@ -166,13 +165,13 @@ function TweenToPatrolStop(float tweentime)
 
 function PlayRunning()
 {
-	PlaySound(sound'scuttle1pp', SLOT_Interact);
+	PlaySound(Sound'UTronMedia1.SFX.SFXbump', SLOT_Interact);
 	LoopAnim('WalkFw', -4.0/GroundSpeed,,0.4);
 }
 
 function PlayWalking()
 {
-	PlaySound(sound'scuttle1pp', SLOT_Interact);
+	PlaySound(Sound'UTronMedia1.SFX.SFXbump', SLOT_Interact);
 	LoopAnim('WalkFw', -4.0/GroundSpeed,,0.4);
 }
 
@@ -247,6 +246,8 @@ function PlayVictoryDance()
 function PlayMeleeAttack()
 {
 	local float dist, decision;
+
+	if (Target == None) return;
 
 	decision = FRand();
 	dist = VSize(Target.Location - Location);

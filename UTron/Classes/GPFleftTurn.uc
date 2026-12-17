@@ -7,7 +7,7 @@ function float evaluate()
 {
   calls ++;
   if(mypawn.isa('GPCyclebot')) GPcyclebot(mypawn).lefts ++;
-//  log(" **************** Left turn !!! *********************");
+  return 0.0;
 }
 
 function string MakeMyToken()

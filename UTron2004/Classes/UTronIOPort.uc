@@ -16,7 +16,7 @@ var() config string AllowedHosts[16];
 simulated function bool IsAllowedDestination(string DestURL)
 {
     local int I, Pos;
-    local string Base, HostPart;
+    local string BasePart, HostPart;
     local bool bExplicitRemote;
 
     if (DestURL == "")
@@ -30,31 +30,31 @@ simulated function bool IsAllowedDestination(string DestURL)
 
     Pos = InStr(DestURL, "?");
     if (Pos != -1)
-        Base = Left(DestURL, Pos);
+        BasePart = Left(DestURL, Pos);
     else
-        Base = DestURL;
+        BasePart = DestURL;
 
-    if (Base == "" || Left(Base, 1) == "#")
+    if (BasePart == "" || Left(BasePart, 1) == "#")
         return True;
 
-    if (Left(Base, 9) ~= "unreal://")
+    if (Left(BasePart, 9) ~= "unreal://")
     {
         bExplicitRemote = True;
-        Base = Mid(Base, 9);
+        BasePart = Mid(BasePart, 9);
     }
 
-    if (InStr(Base, "://") != -1 || InStr(Base, "\\") != -1)
+    if (InStr(BasePart, "://") != -1 || InStr(BasePart, "\\") != -1)
         return False;
 
-    if (!bExplicitRemote && InStr(Base, ":") == -1 && InStr(Base, "/") == -1)
+    if (!bExplicitRemote && InStr(BasePart, ":") == -1 && InStr(BasePart, "/") == -1)
     {
-        if (InStr(Base, ".") == -1)
+        if (InStr(BasePart, ".") == -1)
             return True;
-        if (((Right(Base, 4) ~= ".ut2") || (Right(Base, 4) ~= ".unr")) && InStr(Base, "..") == -1)
+        if (((Right(BasePart, 4) ~= ".ut2") || (Right(BasePart, 4) ~= ".unr")) && InStr(BasePart, "..") == -1)
             return True;
     }
 
-    HostPart = Base;
+    HostPart = BasePart;
     Pos = InStr(HostPart, "/");
     if (Pos != -1)
         HostPart = Left(HostPart, Pos);
@@ -127,6 +127,7 @@ defaultproperties
 {
     PortTitle="Main I/O Gateway Alpha"
     DestinationDescription="Direct uplink to central Game Grid arena."
+    TeleportSound=Sound'UTron2004.ARCADESFXSpawn'
     bAllowExternalTravel=False
     DrawType=DT_StaticMesh
     StaticMesh=StaticMesh'XGame_rc.BallMesh'

@@ -199,17 +199,32 @@ function IterateMaps(string DefaultMap)
 	}
 	else if (GName ~= "Deadly Disc Arena" || (BotmatchParent.GameClass != None && ClassIsChildOf(BotmatchParent.GameClass, class'UTron.UTronDDA')))
 	{
-		// Deadly Disc Arena: open/unlimited community & mapper arena roster
+		// Deadly Disc Arena: open community roster + Jai-Lai + secondary DOT arenas (Q1)
 		AddMapsByPrefix("DDA-");
 		AddMapsByPrefix("UTron-DDA-");
-		AddMapsByPrefix("DM-UTron");
 		AddMapsByPrefix("DM-Tron");
 		AddMapsByPrefix("DM-BattleArena");
+		AddMapsByPrefix("DM-Discs_Of_Tron");
 		AddMapsByPrefix("UTron-DiskArena");
 		AddMapsByPrefix("UTron1-");
 		AddMapsByPrefix("UTron5-");
 		AddMapsByPrefix("JL-");
 		AddMapsByPrefix("UTron-JL-");
+		AddExactMap("DOT-$TipTRONic");
+		AddExactMap("DOT-Discs_OF_UTron2002");
+		AddExactMap("DOT-UTronRise1");
+	}
+	else if (GName ~= "Light Cycle Arena" || (BotmatchParent.GameClass != None && ClassIsChildOf(BotmatchParent.GameClass, class'UTron.LightCycleGame')))
+	{
+		AddExactMap("UTron-LC-LightCycleGrid");
+		AddMapsByPrefix("Cycle-");
+		AddMapsByPrefix("DDA-Tron_BikeGame_");
+		AddMapsByPrefix("UTron-DDA-LC-");
+	}
+	else if (GName ~= "Tank Battle Arena" || (BotmatchParent.GameClass != None && ClassIsChildOf(BotmatchParent.GameClass, class'UTron.TankGame')))
+	{
+		AddExactMap("UTron-Tank-IOTower-42");
+		AddMapsByPrefix("UTron-Tank-");
 	}
 	else if (GName ~= "UTron Redigitized" || (BotmatchParent.GameClass != None && ClassIsChildOf(BotmatchParent.GameClass, class'UTron.UTronRedigitized')))
 	{

@@ -7,15 +7,20 @@ function MutatorTakeDamage( out int ActualDamage, Pawn Victim, Pawn InstigatedBy
                         out Vector Momentum, name DamageType)
 {
 //log("###########################################################damage mut called");
-    if(victim != none )
-      if(level.game.isa('UTronArcadeGame'))
+    if (Victim != None && InstigatedBy != None && Victim != InstigatedBy)
+    {
+        if (UTronArcadeGame(Level.Game) != None)
         {
-         if(victim != instigatedby) // don't award points for self mutilation!
-          if(victim.health > actualdamage )UTronArcadeGame(level.game).scorepoints(instigatedby,actualdamage);
-            else UTronArcadeGame(level.game).scorepoints(instigatedby,victim.health);
+            if (Victim.Health > ActualDamage)
+                UTronArcadeGame(Level.Game).scorepoints(InstigatedBy, ActualDamage);
+            else
+                UTronArcadeGame(Level.Game).scorepoints(InstigatedBy, Max(0, Victim.Health));
         }
-      else
-        if(victim != instigatedby) instigatedby.PlayerReplicationInfo.Score +=actualdamage;
+        else if (InstigatedBy.PlayerReplicationInfo != None)
+        {
+            InstigatedBy.PlayerReplicationInfo.Score += ActualDamage;
+        }
+    }
     if ( NextDamageMutator != None )
         NextDamageMutator.MutatorTakeDamage( ActualDamage, Victim, InstigatedBy, HitLocation, Momentum, DamageType );
 }

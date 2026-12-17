@@ -16,22 +16,22 @@
 > **TheUTronProject** is an independent, non-commercial, open-source fan tribute and total conversion for *Unreal Tournament (1999)* created solely for historical preservation, digital archaeology, and community gameplay. This project is **not** affiliated with, authorized by, sponsored by, or endorsed by Disney, Epic Games, or Digital Extremes. No commercial rights are claimed, and zero revenue or donations are accepted.
 
 
-> ### ✅ Verified Public Release Baseline (`v1.0.0-Beta.8` — 2026-12-04)
-> - **Documentation & Guides:** Browse the **[Official GitHub Wiki](https://github.com/kirklasalle/TheUTronProject/wiki)** (mirrored in [`wiki/`](wiki/Home.md)) and read [`LICENSE.md`](LICENSE.md).
+> ### ✅ Verified Public Release Baseline (`v2.0.0` Clean-Core — 2026-12-17)
+> - **Documentation & Guides:** Browse the **[Official GitHub Wiki](https://github.com/kirklasalle/TheUTronProject/wiki)** (mirrored in [`wiki/`](wiki/Home.md)), the **[UTron v2.0 Master Blueprint](docs/UTron_v2_Master_Blueprint.md)**, and [`LICENSE.md`](LICENSE.md).
 > - **Canonical 4-Gametype Architecture:**
->   1. **UTron Arcade Classic (`UTron.UTronArcadeClassic`) — 5 Maps:** I/O Tower 4-portal hub (`UTron-IO-Center2-Beta1`) connecting **Battle Tanks** (`UTron-Tank-IOTower-42`), **Light Cycles** (`UTron-LC-LightCycleGrid`), **Gridbugs / Spiders** (`DOT-gridbug`), and **MCP Barrier** (`UTron-AST-UTron-Beta-CommandCenter`).
+>   1. **UTron Arcade Classic (`UTron.UTronArcadeClassic`) — 5 Maps:** I/O Tower 4-portal hub (`UTron-IO-Center2-Beta1`) wired directly to **Battle Tanks** (`UTron-Tank-IOTower-42`), **Light Cycles** (`UTron-LC-LightCycleGrid`), **Gridbugs / Spiders** (`DOT-gridbug`), and **MCP Barrier Boss** (`UTron-AST-UTron-Beta-CommandCenter`, featuring the animated `UTronMCPCoreBoss` and 8-sector `UTronMCPShieldRing`).
 >   2. **Discs of UTron Arcade (`UTron.UTronDOT`) — 1 Map:** Exclusive canonical platform disc ring arena (`DOT-$TipTRONicIV`).
->   3. **Deadly Disc Arena (`UTron.UTronDDA`) — Open Community & Mapper Roster:** Team & free-for-all disc combat (`TeamGamePlus` subclass; supports all `DDA-*`, `DM-*`, `DOM-*`, and custom mapper maps).
->   4. **UTron Redigitized (`UTron.UTronRedigitized`) — Standalone SP / Co-Op RPG Storyline:** 5-stage *Tron Re-Digitized* campaign (`UTronQuestManager.uc`), Cyberic City hubs (`DC-UTron-Cyberic-SECTOR4b`), Living Logic Tiles, AIML NPCs, and allow-listed I/O Ports.
-> - **Reproducible Source & Verification:** All `439` `#exec` inputs restored (`0` missing); **4/4** UT99 469e packages + `UTronRecovery.u` + **UT2004 Patch 3374** (`Release/UT2004/UTron2004.u` + `.ucl`) compiled from source (`0` errors); **`77`** curated `.unr` maps (`0` inspection errors, `0` duplicates, `0` package-stem collisions); **9/9** canonical server smoke checks (`issues=0`), **45/45** netplay soak checks + **2/2** live 469e client sessions, **73/73** GP Bot & **47/47** Living Grid CA benchmarks, and **78** passing `pytest` unit tests.
-> - **Engineering & Modding Manuals:** [Status Dashboard](UTron_STATUS.md) · [Due-Diligence Report](docs/UTron_Engineering_Due_Diligence_2026-12-04.md) · [Blender & UnrealEd Pipeline](docs/UTron_Blender_and_UnrealEd_Production_Pipeline.md) · [Asset Provenance & Collision Register](docs/UTron_Asset_Provenance_and_Collision_Register.md) · [GP & Living Grid R&D Track](docs/UTron_RD_Track_GP_and_Living_Grid.md) · [Resource Catalogue](docs/UTron_Resource_Catalogue.md).
+>   3. **Deadly Disc Arena (`UTron.UTronDDA`) — Open Community & Jai-Lai Roster:** Team & free-for-all disc combat (`TeamGamePlus` subclass; includes all `DDA-*`, remaining `DOT-*`, and **Jai-Lai** `JL-*` / `UTron-JL-*` arenas with 22-bone skeletal `JaiLai.PSA` animations and `UTronWeaponReplaceMutator` stock-weapon conversion).
+>   4. **UTron Redigitized (`UTron.UTronRedigitized`) — Standalone SP / Co-Op RPG Storyline:** 5-stage *Tron Re-Digitized* campaign (`UTronQuestManager.uc` + travel-persistent `UTronQuestInventory`), `UTronDigitronCar` (*Apex Digitron*), Cyberic City hubs (`DC-UTron-Cyberic-SECTOR4b`), Living Logic Tiles, live `TcpLink` AIML NPCs (`127.0.0.1:8089`), and allow-listed I/O Ports.
+> - **Reproducible Clean-Core Source & Verification:** **5/5** UT99 469e packages (`UTron.u` 202 classes, `UTronMedia.u` 10, `UTronMenu.u` 70, clean-room MIT `UTronBrowser.u` 3, `UTronRecovery.u` 3) + **UT2004 Patch 3374** (`Release/UT2004/UTron2004.u` 40 classes + `.ucl`) compiled from source with **`0` errors and `0` warnings**; **`77`** curated `.unr` maps (`0` inspection errors, `0` duplicates, `0` retail collisions); **11/11** `UTronProject.ini` server smoke checks (`issues=0`), **45/45** netplay soak checks + **2/2** live 469e client sessions (`0` load/script warnings), **73/73** GP Bot & **47/47** Living Grid CA benchmarks, and full `pytest` + UAH `v3.4.0` watertight T3D certification.
+> - **Engineering & Modding Manuals:** [v2.0 Master Blueprint](docs/UTron_v2_Master_Blueprint.md) · [Status Dashboard](UTron_STATUS.md) · [Due-Diligence Report](docs/UTron_Engineering_Due_Diligence_2026-12-04.md) · [Blender & UnrealEd Pipeline](docs/UTron_Blender_and_UnrealEd_Production_Pipeline.md) · [Asset Provenance & Collision Register](docs/UTron_Asset_Provenance_and_Collision_Register.md) · [GP & Living Grid R&D Track](docs/UTron_RD_Track_GP_and_Living_Grid.md) · [Resource Catalogue](docs/UTron_Resource_Catalogue.md).
 
 ![UTron Hero Banner](docs/images/hero_banner.jpg)
 *⚡ Note on Visuals: Above image is a 2026 AI Concept Illustration (Revival Art).*
 
 > *"On the other side of the screen, it all looks so easy."* — Kevin Flynn, TRON (1982)
 
-[![Version](https://img.shields.io/badge/Release-v1.0.0--Beta.8-00f0ff.svg)](UTron_STATUS.md)
+[![Version](https://img.shields.io/badge/Release-v2.0.0--CleanCore-00f0ff.svg)](UTron_STATUS.md)
 [![UT99 Engine](https://img.shields.io/badge/UT99-OldUnreal%20v469e%20%2F%20v469f-ff6600.svg)](UTron_STATUS.md)
 [![UT2004 Engine](https://img.shields.io/badge/UT2004-Patch%20v3374%20(Stage%202)-00ff66.svg)](docs/UTron2004_Porting_Guide.md)
 [![Preservation](https://img.shields.io/badge/Heritage-1999--2003%20Archive%20Preserved-yellow.svg)](docs/UTron_Asset_Provenance_and_Collision_Register.md)
@@ -76,7 +76,7 @@ flowchart LR
    Dual-development track porting UTron to UE2.5 (`UTron2004.u` + `.ucl`, rebuilt cleanly against Patch 3374): `SVehicle` / Karma physics for Light Cycles, Tanks, Recognizers, and the *Apex Digitron* sports car, StaticMesh neon architecture, and Blender + UnrealEd 3.0 pipelines.
 3. **Stage 3: Unreal Engine 5.8+ — The Ultimate Horizon:**  
    Rebuilding UTron as a modern high-fidelity AAA experience: Nanite geometry for colossal I/O Towers, Lumen real-time cybernetic illumination, Chaos physics, and neural AI agent programs.
-4. **Stage 4: Transmedia Short Film — *Tron Re-Digitized* ([Production Bible](docs/film/Production_Bible.md)):**  
+4. **Stage 4: Transmedia Short Film — *Tron Re-Digitized*:**  
    An independent live-action / CGI sci-fi short film exploring the creation of a portable digitizer capable of translating real-world matter into digital code on the fly, featuring the ultra-performance digital sports car (*Apex Digitron*) whose story quests and assets anchor `UTronRedigitized` and Stage 2/3 builds.
 
 ---

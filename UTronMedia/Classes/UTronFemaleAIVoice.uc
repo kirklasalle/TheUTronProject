@@ -12,71 +12,75 @@ class UTronFemaleAIVoice extends VoiceFemale;
 
 function SetOtherMessage(int messageIndex, PlayerReplicationInfo Recipient, out Sound MessageSound, out Float MessageTime)
 {
-	if ( messageIndex == 3 )
-	{
-		if ( FRand() < 0.4 )
-			messageIndex = 7;
-	}
-	else if ( messageIndex == 4 )
-	{
-		if ( FRand() < 0.3 )
-			messageIndex = 6;
-		else if ( FRand() < 0.5 )
-			messageIndex = 13;
-	}
-	else if ( messageIndex == 10 )
-	{
-		SetTimer(3 + FRand(), false); // wait for initial request to be spoken
-		if ( FRand() < 0.5 )
-		{
-			DelayedResponse = AckString[2]$CommaText$GetCallSign(recipient);
-			Phrase[0] = AckSound[2];
-			PhraseTime[0] = AckTime[2];
-			if ( (Level.NetMode == NM_Standalone) && (recipient.TeamID == 0) )
-			{
-				Phrase[1] = NameSound[recipient.Team];
-				PhraseTime[1] = NameTime[recipient.Team];
-			}
-			return;
-		}
-	}
-	Super.SetOtherMessage(messageIndex, Recipient, MessageSound, MessageTime);
+    local int AckIdx;
+
+    if (messageIndex == 3)
+    {
+        if (FRand() < 0.3)
+            messageIndex = 7;
+    }
+    else if (messageIndex == 4)
+    {
+        if (FRand() < 0.3)
+            messageIndex = 6;
+    }
+    else if (messageIndex == 10)
+    {
+        SetTimer(3.0 + FRand(), false);
+        if (FRand() < 0.5 && numAcks > 0)
+        {
+            AckIdx = Min(2, numAcks - 1);
+            if (Recipient != None)
+                DelayedResponse = AckString[AckIdx] $ CommaText $ GetCallSign(Recipient);
+            else
+                DelayedResponse = AckString[AckIdx];
+            Phrase[0] = AckSound[AckIdx];
+            PhraseTime[0] = AckTime[AckIdx];
+            if (Level.NetMode == NM_Standalone && Recipient != None && Recipient.TeamID == 0 && Recipient.Team < 4)
+            {
+                Phrase[1] = NameSound[Recipient.Team];
+                PhraseTime[1] = NameTime[Recipient.Team];
+            }
+            return;
+        }
+    }
+    Super.SetOtherMessage(messageIndex, Recipient, MessageSound, MessageTime);
 }
 
 defaultproperties
 {
-      AckSound(0)=Sound'UTronVoice.AI.AIasistance'
-      AckSound(1)=Sound'UTronVoice.AI.AIconfirmed'
+      AckSound(0)=Sound'UTronAIVoice.All.AIasistance'
+      AckSound(1)=Sound'UTronAIVoice.All.AIconfirmed'
       AckString(0)="How can I be of assistance?"
       AckString(1)="Confirmed"
       AckString(2)="What are your instructions"
       numAcks=3
-      FFireSound(0)=Sound'UTronVoice.AI.AIdont'
-      FFireSound(1)=Sound'UTronVoice.AI.AIdontdothat'
+      FFireSound(0)=Sound'UTronAIVoice.All.AIdont'
+      FFireSound(1)=Sound'UTronAIVoice.All.AIdontdothat'
       FFireString(0)="Don't!"
       FFireString(1)="Don't do that"
       FFireAbbrev(1)="On your team!"
       numFFires=2
-      TauntSound(0)=Sound'UTronVoice.AI.AIalertalert'
-      TauntSound(1)=Sound'UTronVoice.AI.AIalertatmospheric'
-      TauntSound(3)=Sound'UTronVoice.AI.AIalertpleuge'
-      TauntSound(4)=Sound'UTronVoice.AI.AIbecareful'
-      TauntSound(5)=Sound'UTronVoice.AI.AIbecarefulputeyeout'
-      TauntSound(6)=Sound'UTronVoice.AI.AIbuttonhelp'
-      TauntSound(7)=Sound'UTronVoice.AI.AIdead'
-      TauntSound(8)=Sound'UTronVoice.AI.AIdetonationwilloccur'
-      TauntSound(9)=Sound'UTronVoice.AI.AIdiplomaticcontact'
-      TauntSound(10)=Sound'UTronVoice.AI.AIdontpanic'
-      TauntSound(11)=Sound'UTronVoice.AI.AIdonttouchme'
-      TauntSound(12)=Sound'UTronVoice.AI.AIdonttouchthat'
-      TauntSound(13)=Sound'UTronVoice.AI.AIdosomething'
-      TauntSound(14)=Sound'UTronVoice.AI.AIeveryoneisdead'
-      TauntSound(15)=Sound'UTronVoice.AI.AIgoawaybusy'
-      TauntSound(16)=Sound'UTronVoice.AI.AIniceday'
-      TauntSound(17)=Sound'UTronVoice.AI.AInicetry-cantdothat'
-      TauntSound(18)=Sound'UTronVoice.AI.AIno_onealive'
-      TauntSound(19)=Sound'UTronVoice.AI.AIstopthat'
-      TauntSound(20)=Sound'UTronVoice.AI.AIwishtocontinue'
+      TauntSound(0)=Sound'UTronAIVoice.All.AIalertalert'
+      TauntSound(1)=Sound'UTronAIVoice.All.AIalertatmospheric'
+      TauntSound(3)=Sound'UTronAIVoice.All.AIalertpleuge'
+      TauntSound(4)=Sound'UTronAIVoice.All.AIbecareful'
+      TauntSound(5)=Sound'UTronAIVoice.All.AIbecarefulputeyeout'
+      TauntSound(6)=Sound'UTronAIVoice.All.AIbuttonhelp'
+      TauntSound(7)=Sound'UTronAIVoice.All.AIdead'
+      TauntSound(8)=Sound'UTronAIVoice.All.AIdetonationwilloccur'
+      TauntSound(9)=Sound'UTronAIVoice.All.AIdiplomaticcontact'
+      TauntSound(10)=Sound'UTronAIVoice.All.AIdontpanic'
+      TauntSound(11)=Sound'UTronAIVoice.All.AIdonttouchme'
+      TauntSound(12)=Sound'UTronAIVoice.All.AIdonttouchthat'
+      TauntSound(13)=Sound'UTronAIVoice.All.AIdosomething'
+      TauntSound(14)=Sound'UTronAIVoice.All.AIeveryoneisdead'
+      TauntSound(15)=Sound'UTronAIVoice.All.AIgoawaybusy'
+      TauntSound(16)=Sound'UTronAIVoice.All.AIniceday'
+      TauntSound(17)=Sound'UTronAIVoice.All.AInicetry-cantdothat'
+      TauntSound(18)=Sound'UTronAIVoice.All.AIno_onealive'
+      TauntSound(19)=Sound'UTronAIVoice.All.AIstopthat'
+      TauntSound(20)=Sound'UTronAIVoice.All.AIwishtocontinue'
       TauntString(0)="Alert alert!"
       TauntString(1)="Alert alert, atmospheric turbulance increasing!"
       TauntString(2)="Alert alert, a plauge is spreading fast!"
@@ -124,11 +128,11 @@ defaultproperties
       TauntAbbrev(21)="Panic button"
       numTaunts=22
       MatureTaunt(7)=1
-      OrderSound(0)=Sound'UTronVoice.AI.AIalertalert'
-      OrderSound(2)=Sound'UTronVoice.AI.AIdosomething'
-      OrderSound(3)=Sound'UTronVoice.AI.AIhelp'
-      OrderSound(4)=Sound'UTronVoice.AI.AIdiplomaticcontact'
-      OrderSound(11)=Sound'UTronVoice.AI.AIdiplomaticcontactFULL'
+      OrderSound(0)=Sound'UTronAIVoice.All.AIalertalert'
+      OrderSound(2)=Sound'UTronAIVoice.All.AIdosomething'
+      OrderSound(3)=Sound'UTronAIVoice.All.AIhelp'
+      OrderSound(4)=Sound'UTronAIVoice.All.AIdiplomaticcontact'
+      OrderSound(11)=Sound'UTronAIVoice.All.AIdiplomaticcontactFULL'
       OrderString(0)="Alert alert - Defend the base."
       OrderString(1)="Hold this position."
       OrderString(2)="Why don't you do something?!?!."
@@ -141,17 +145,17 @@ defaultproperties
       OrderAbbrev(2)="Attack"
       OrderAbbrev(3)="Help"
       OrderAbbrev(4)="Freelance."
-      OtherSound(0)=Sound'UTronVoice.AI.AIalpha'
-      OtherSound(1)=Sound'UTronVoice.AI.AIbeta'
-      OtherSound(2)=Sound'UTronVoice.AI.AIdelta'
-      OtherSound(3)=Sound'UTronVoice.AI.AIepsolan'
-      OtherSound(6)=Sound'UTronVoice.AI.AIalertpleuge'
-      OtherSound(7)=Sound'UTronVoice.AI.AIyourincommand'
-      OtherSound(9)=Sound'UTronVoice.AI.AIwhat-instructions'
-      OtherSound(10)=Sound'UTronVoice.AI.AIboldadministrator'
-      OtherSound(12)=Sound'UTronVoice.AI.AIatemptopen'
-      OtherSound(15)=Sound'UTronVoice.AI.AIdeepandinsightful'
-      OtherSound(16)=Sound'UTronVoice.AI.AIdetonationwilloccur'
+      OtherSound(0)=Sound'UTronAIVoice.All.AIalpha'
+      OtherSound(1)=Sound'UTronAIVoice.All.AIbeta'
+      OtherSound(2)=Sound'UTronAIVoice.All.AIdelta'
+      OtherSound(3)=Sound'UTronAIVoice.All.AIepsolan'
+      OtherSound(6)=Sound'UTronAIVoice.All.AIalertpleuge'
+      OtherSound(7)=Sound'UTronAIVoice.All.AIyourincommand'
+      OtherSound(9)=Sound'UTronAIVoice.All.AIwhat-instructions'
+      OtherSound(10)=Sound'UTronAIVoice.All.AIboldadministrator'
+      OtherSound(12)=Sound'UTronAIVoice.All.AIatemptopen'
+      OtherSound(15)=Sound'UTronAIVoice.All.AIdeepandinsightful'
+      OtherSound(16)=Sound'UTronAIVoice.All.AIdetonationwilloccur'
       otherstring(0)="Alpha"
       otherstring(1)="Beta"
       otherstring(2)="Delta"

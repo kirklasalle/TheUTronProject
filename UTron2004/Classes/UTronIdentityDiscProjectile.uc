@@ -13,6 +13,7 @@ simulated function PostBeginPlay()
 {
     Super.PostBeginPlay();
     Velocity = Vector(Rotation) * Speed;
+    LoopAnim('Spin', 1.5);
     if (Level.NetMode != NM_DedicatedServer)
     {
         TrailEmitter = Spawn(class'XEffects.ShockProjElec', self);
@@ -150,17 +151,15 @@ defaultproperties
     MaxBounces=5
     ReturnSpeed=2200.000000
     LifeSpan=8.000000
-    DrawType=DT_StaticMesh
-    StaticMesh=StaticMesh'XGame_rc.BallMesh'
-    DrawScale3D=(X=0.600000,Y=0.600000,Z=0.080000)
+    RicochetSound=Sound'UTron2004.DiscBounce'
+    RecallSound=Sound'UTron2004.DSCreturn1'
+    CatchSound=Sound'UTron2004.DSCdeflect'
+    DrawType=DT_Mesh
+    Mesh=LodMesh'UTron2004.DiscProj'
+    DrawScale=1.200000
+    bUnlit=True
     AmbientGlow=255
-    bDynamicLight=True
-    LightType=LT_Steady
-    LightEffect=LE_QuadraticNonIncidence
-    LightBrightness=255.000000
-    LightHue=140
-    LightSaturation=30
-    LightRadius=6.000000
+    bDynamicLight=False
     bCollideActors=True
     bCollideWorld=True
     bBounce=True

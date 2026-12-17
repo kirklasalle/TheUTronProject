@@ -34,7 +34,7 @@ from pathlib import Path, PureWindowsPath
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DB = ROOT / ".mcp" / ".cache" / "utron-catalog" / "catalog.sqlite3"
 PACKAGES = ("UTron", "UTronMedia", "UTronMenu", "UTronBrowser", "UTronRecovery")
-FILE_ARG = re.compile(r'(?i)\b(FILE|ANIVFILE|DATAFILE)\s*=\s*(?:"([^"]+)"|(\S+))')
+FILE_ARG = re.compile(r'(?i)\b(FILE|ANIVFILE|DATAFILE|ANIMFILE|MODELFILE)\s*=\s*(?:"([^"]+)"|(\S+))')
 KEY_ARG = r'(?i)\b{}\s*=\s*(?:"([^"]+)"|(\S+))'
 # Directories searched by name for OBJ LOAD packages (the build's Paths=).
 PACKAGE_DIRS = ("System", "Textures", "Sounds", "Music")

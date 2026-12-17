@@ -54,7 +54,7 @@ function DrawHeader( canvas Canvas )
 
       PRI = pawn(owner).playerreplicationinfo;
       j=PRI.TeamID;
-      PRI.TEamID=utronarcadegame(level.game).stage;
+      PRI.TEamID=1;
       DrawNameAndStats( Canvas, PRI, 0, ScoreStart, false, true);
       PRI.teamID=j;
     }
@@ -114,7 +114,7 @@ function DrawNameAndStats(Canvas Canvas, PlayerReplicationInfo PRI, float XOffse
     else
         Canvas.DrawColor = CyanColor;
 
-    Canvas.DrawIcon(TeamIcon[TI.TeamIndex], 0);//-------------------------
+    if (TI != None) Canvas.DrawIcon(TeamIcon[TI.TeamIndex], 0);//-------------------------
     Canvas.SetPos(Canvas.ClipX * 0.1875, YOffset);
     Canvas.DrawText(PRI.PlayerName, False);
 
@@ -178,7 +178,7 @@ function ShowScores( canvas Canvas )
     DrawHeader(Canvas);
 
     PRI=pawn(owner).playerreplicationinfo;
-    HRI=utronTournamentPlayer(owner).HRI;
+    if (UTronTournamentPlayer(Owner) != None) HRI = UTronTournamentPlayer(Owner).HRI;
     CanvasFont = Canvas.Font;
     Canvas.Font = MyFonts.GetBigFont(Canvas.ClipX);
 

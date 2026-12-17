@@ -86,7 +86,7 @@ simulated function BeginPlay() {
 	setTeamSkin();
 	if (MyRotationActor == None) MyRotationActor = spawn(class'RotationActor');
 	if (Role == ROLE_Authority) {
-		PlaySound(Sound(DynamicLoadObject("UTronMedia1.CYCLEstart", class'sound')), SLOT_Interface, 10.0);
+		PlaySound(Sound(DynamicLoadObject("UTronMedia1.Cycle.CYCLEstart", class'sound')), SLOT_Interface, 10.0);
 	}
 }
 
@@ -361,7 +361,7 @@ ignores SeePlayer, HearNoise;
 				bTurboBoost = true;
 				TurboTimer = 4.0;
 				bAirBrake = false;
-				PlaySound(Sound(DynamicLoadObject("UTronSFX.DiscCatch", class'Sound')), SLOT_Misc, 2.0);
+				PlaySound(Sound(DynamicLoadObject("UTronMedia1.disc.DSCdeflect", class'Sound')), SLOT_Misc, 2.0);
 			}
 			else if (bAirBrake)
 			{
@@ -375,7 +375,7 @@ ignores SeePlayer, HearNoise;
 			{
 				bAirBrake = true;
 				bTurboBoost = false;
-				PlaySound(Sound(DynamicLoadObject("UTronSFX.DiscCatch", class'Sound')), SLOT_Misc, 2.0);
+				PlaySound(Sound(DynamicLoadObject("UTronMedia1.disc.DSCdeflect", class'Sound')), SLOT_Misc, 2.0);
 			}
 			LastBackTapTime = Level.TimeSeconds;
 		}
@@ -1461,6 +1461,7 @@ exec function ToggleCycleWall()
 
 function ServerToggleCycleWall()
 {
+	if (LightCycleGame(Level.Game) != None && !LightCycleGame(Level.Game).bAllowWallToggle) return;
 	bDroppingTrail = !bDroppingTrail;
 	if (!bDroppingTrail)
 	{
@@ -1471,14 +1472,14 @@ function ServerToggleCycleWall()
 		}
 		LastWallSpot = vect(0,0,0);
 		ClientMessage("CYCLE TRAIL: [OFF]");
-		ClientPlaySound(Sound(DynamicLoadObject("UTronSFX.DiscReturn", class'Sound')),, true);
+		ClientPlaySound(Sound(DynamicLoadObject("UTronMedia1.disc.DSCreturn1", class'Sound')),, true);
 	}
 	else
 	{
 		LastWallSpot = Location - vector(Rotation) * 55.0;
 		bDontDropWallThisTick = true;
 		ClientMessage("CYCLE TRAIL: [ACTIVE]");
-		ClientPlaySound(Sound(DynamicLoadObject("UTronSFX.DiscThrow", class'Sound')),, true);
+		ClientPlaySound(Sound(DynamicLoadObject("UTronMedia1.disc.DSCthrow", class'Sound')),, true);
 	}
 }
 
@@ -1490,7 +1491,7 @@ exec function CycleTurbo()
 	if (Role < ROLE_Authority)
 		SendCycleSpeed();
 	ClientMessage("TURBO BOOST ACTIVATED (+35%)");
-	PlaySound(Sound(DynamicLoadObject("UTronSFX.DiscCatch", class'Sound')), SLOT_Misc, 2.0);
+	PlaySound(Sound(DynamicLoadObject("UTronMedia1.disc.DSCdeflect", class'Sound')), SLOT_Misc, 2.0);
 }
 
 exec function CycleBrake()
@@ -1500,7 +1501,7 @@ exec function CycleBrake()
 	if (Role < ROLE_Authority)
 		SendCycleSpeed();
 	ClientMessage("AIRBRAKE ENGAGED (-50%)");
-	PlaySound(Sound(DynamicLoadObject("UTronSFX.DiscCatch", class'Sound')), SLOT_Misc, 2.0);
+	PlaySound(Sound(DynamicLoadObject("UTronMedia1.disc.DSCdeflect", class'Sound')), SLOT_Misc, 2.0);
 }
 
 exec function TurnLeft90()

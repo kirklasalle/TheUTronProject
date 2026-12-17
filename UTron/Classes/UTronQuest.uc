@@ -1,12 +1,7 @@
 // ====================================================================
-//  Class:  UTron.UTronQuest
-//  Parent: Engine.Info
-//
-//          -=ViRTUAL INTERACTiVE=-
-//  Modular Quest Entity for UTron Open World & Storylines
-//  Designed for modders and AI/LLM narrative generation.
+//  UTron.UTronQuest
+//  Modular Quest Entity for UTron Redigitized (v2.0, null-safe & player-bound).
 // ====================================================================
-
 class UTronQuest extends Info
     config(UTronQuests);
 
@@ -30,6 +25,7 @@ var(Quest) config string NextQuestID;
 var(Quest) config int RewardScore;
 var(Quest) config string RewardItemClass;
 
+var Pawn QuestOwner;
 var bool bActive;
 var bool bCompleted;
 
@@ -39,19 +35,24 @@ replication
         QuestID, QuestTitle, QuestDescription, QuestObjective, ObjectiveType, bActive, bCompleted;
 }
 
-function ActivateQuest(pawn Player)
+function ActivateQuest(Pawn Player)
 {
-    bActive = true;
-    bCompleted = false;
+    bActive = True;
+    bCompleted = False;
+    QuestOwner = Player;
+
+    if (Player == None)
+        return;
+
     Log("[UTronQuest] Activated Quest:" @ QuestTitle @ "(" $ QuestID $ ") for Player:" @ Player.GetHumanName());
-    if (Player.IsA('PlayerPawn'))
+    if (PlayerPawn(Player) != None)
     {
         PlayerPawn(Player).ClientMessage("NEW MISSION: " $ QuestTitle);
         PlayerPawn(Player).ClientMessage("OBJECTIVE: " $ QuestObjective);
     }
 }
 
-function CompleteQuest(pawn Player)
+function CompleteQuest(Pawn Player)
 {
     local class<Inventory> ItemClass;
     local Inventory NewInv;
@@ -59,8 +60,12 @@ function CompleteQuest(pawn Player)
     if (bCompleted)
         return;
 
-    bActive = false;
-    bCompleted = true;
+    bActive = False;
+    bCompleted = True;
+
+    if (Player == None)
+        return;
+
     Log("[UTronQuest] COMPLETED Quest:" @ QuestTitle @ "(" $ QuestID $ ") by Player:" @ Player.GetHumanName());
 
     if (RewardScore > 0 && Player.PlayerReplicationInfo != None)
@@ -69,7 +74,7 @@ function CompleteQuest(pawn Player)
     if (RewardItemClass != "")
     {
         ItemClass = class<Inventory>(DynamicLoadObject(RewardItemClass, class'Class'));
-        if (ItemClass != None)
+        if (ItemClass != None && Player.FindInventoryType(ItemClass) == None)
         {
             NewInv = Spawn(ItemClass);
             if (NewInv != None)
@@ -81,7 +86,7 @@ function CompleteQuest(pawn Player)
         }
     }
 
-    if (Player.IsA('PlayerPawn'))
+    if (PlayerPawn(Player) != None)
     {
         PlayerPawn(Player).ClientMessage("MISSION COMPLETE: " $ QuestTitle);
         if (RewardScore > 0)
@@ -99,6 +104,6 @@ defaultproperties
     RewardScore=100
     bActive=False
     bCompleted=False
-    bAlwaysRelevant=True
+    bAlwaysRelevant=False
     RemoteRole=ROLE_SimulatedProxy
 }

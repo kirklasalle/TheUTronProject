@@ -9,9 +9,9 @@ class cycleMorph extends Effects;
 #exec MESHMAP NEW MESHMAP=LightCycle MESH=LightCycle
 #exec MESHMAP SCALE MESHMAP=LightCycle X=0.1 Y=0.1 Z=0.2
 //#exec MESH MODELIMPORT MESH=Lightcycle_tronMesh MODELFILE=models\lightcycle_tron.PSK LODSTYLE=10
-#exec MESH  ORIGIN MESH=Lightcycle_tronMesh X=0 Y=0 Z=0 YAW=0 PITCH=0 ROLL=0
+//#exec MESH  ORIGIN MESH=Lightcycle_tronMesh X=0 Y=0 Z=0 YAW=0 PITCH=0 ROLL=0
 //#exec ANIM IMPORT ANIM=Lightcycle_tronAnims ANIMFILE=models\Lightcycle_tron.PSA COMPRESS=1 MAXKEYS=999999
-#exec MESHMAP   SCALE MESHMAP=Lightcycle_tronMesh X=1.0 Y=1.0 Z=1.0
+//#exec MESHMAP   SCALE MESHMAP=Lightcycle_tronMesh X=1.0 Y=1.0 Z=1.0
 //#exec MESH DEFAULTANIM MESH=Lightcycle_tronMesh ANIM=Lightcycle_tronAnims
 
 // Animation sequences. These can replace or override the implicit (exporter-defined) sequences.

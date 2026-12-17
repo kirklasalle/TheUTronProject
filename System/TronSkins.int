@@ -1,0 +1,10 @@
+[Public]
+Object=(Name=TronSkins.tron1,Class=Texture,Description="Tron")
+Object=(Name=TronSkins.tron2,Class=Texture)
+Object=(Name=TronSkins.tron3,Class=Texture)
+Object=(Name=TronSkins.tron4,Class=Texture)
+Object=(Name=TronSkins.tron1T_0,Class=Texture)
+Object=(Name=TronSkins.tron1T_1,Class=Texture)
+Object=(Name=TronSkins.tron1T_2,Class=Texture)
+Object=(Name=TronSkins.tron1T_3,Class=Texture)
+Object=(Name=TronSkins.tron5tron,Class=Texture,Description="Tron")

@@ -26,7 +26,7 @@ class bit extends UTronScriptedPawn;
 
 
 
-#exec OBJ LOAD FILE=..\Sounds\UTronVoice.uax PACKAGE=UTronVoice.Bit
+#exec OBJ LOAD FILE=..\Sounds\UTronVoice.uax PACKAGE=UTronVoice
 
 var() 	name GoalTag;  //scripting and other mapping uses~
 var()	Actor GoalActor;
@@ -48,7 +48,7 @@ function PreBeginPlay()
 		AirSpeed = 5 * AirSpeed;
 		foreach AllActors(class 'Actor', GoalActor, GoalTag)
 
-		if (GoalActor.IsA('UTronTournamentPlayer') )
+		if (GoalActor != None && GoalActor.IsA('UTronTournamentPlayer') && Pawn(GoalActor).PlayerReplicationInfo != None && Pawn(GoalActor).PlayerReplicationInfo.Team < 4)
 		{
 		Skin=BitSkins[Pawn(GoalActor).PlayerReplicationInfo.Team];
 		Texture=BitSkins[Pawn(GoalActor).PlayerReplicationInfo.Team];
@@ -73,22 +73,22 @@ function PlayCall()
 {
 	if ( FRand() < 0.7 )
 		{
-        //PlaySound(sound'BITYes',,3 + FRand(),,, 1 + 0.7 * FRand());
-		PlaySound(sound'BITYes');
+        //PlaySound(Sound'UTronVoice.Bit.BITyes',,3 + FRand(),,, 1 + 0.7 * FRand());
+		PlaySound(Sound'UTronVoice.Bit.BITyes');
 		TweenAnim('Yes', 1.0);
 		}
     else if ( FRand() < 0.1 )
             {
-             PlaySound(sound'BITNo');
+             PlaySound(Sound'UTronVoice.Bit.BITno');
              TweenAnim('No', 0.1);
             }
             else if ((health < 10 ) && ( FRand() < 0.7 ))
-		    //PlaySound(sound'BITNo',,3 + FRand(),,, 0.8 + 0.4 * FRand());
-		    PlaySound(sound'BITNo');
+		    //PlaySound(Sound'UTronVoice.Bit.BITno',,3 + FRand(),,, 0.8 + 0.4 * FRand());
+		    PlaySound(Sound'UTronVoice.Bit.BITno');
             TweenAnim('No', 0.1);
-            PlaySound(sound'BITNo');
+            PlaySound(Sound'UTronVoice.Bit.BITno');
             TweenAnim('No', 0.1);
-            PlaySound(sound'BITNo');
+            PlaySound(Sound'UTronVoice.Bit.BITno');
             TweenAnim('No', 0.1);
 
 }
@@ -97,11 +97,11 @@ function PlayHit(float Damage, vector HitLocation, name damageType, vector Momen
 {
 	if ( FRand() < 0.15 )
 		TweenAnim('No', 0.1);
-		PlaySound(sound'BITNo');
+		PlaySound(Sound'UTronVoice.Bit.BITno');
 		TweenAnim('No', 0.1);
-		PlaySound(sound'BITNo');
+		PlaySound(Sound'UTronVoice.Bit.BITno');
 		TweenAnim('No', 0.1);
-		PlaySound(sound'BITNo');
+		PlaySound(Sound'UTronVoice.Bit.BITno');
 
         AirSpeed = 1.5 * Default.AirSpeed;
         bCircle = false;
@@ -116,7 +116,7 @@ state TakeHit
 Begin:
 	FinishAnim();
 	Sleep(0.3);
-	PlaySound(sound'BITNo');
+	PlaySound(Sound'UTronVoice.Bit.BITno');
 	TweenAnim('No', 0.1);
 	//WhatToDoNext();
 	GotoState('Meander');
@@ -147,11 +147,11 @@ wander:
 		Destination.Z = CircleCenter.Z;
 	if ( (Destination.Z >= Location.Z) || (FRand() < 3.0) )
 		TweenAnim('Yes',0.5);
-		//PlaySound(sound'BITYes'); //I has to shut the damn thing up a lil 8)
+		//PlaySound(Sound'UTronVoice.Bit.BITyes'); //I has to shut the damn thing up a lil 8)
 
 		/*if ( FRand() < 0.2 )
 		TweenAnim('No',2.0);
-		PlaySound(sound'BITNo');*/
+		PlaySound(Sound'UTronVoice.Bit.BITno');*/
 
 	MoveTo(Destination);
 	Goto('Wander');
@@ -160,11 +160,11 @@ wander:
 function PlayDeathHit(float Damage, vector HitLocation, name damageType, vector Momentum)
 {
 	if ( FRand() < 0.5 )
-	PlaySound(sound'BITNo');
+	PlaySound(Sound'UTronVoice.Bit.BITno');
 	TweenAnim('No', 0.2);
-	PlaySound(sound'BITNo');
+	PlaySound(Sound'UTronVoice.Bit.BITno');
 	TweenAnim('No', 0.2);
-	PlaySound(sound'BITNo');
+	PlaySound(Sound'UTronVoice.Bit.BITno');
 	TweenAnim('No', 0.2);
 }
 
@@ -185,7 +185,7 @@ function Died(pawn Killer, name damageType, vector HitLocation)
 		return;
 	}
 	GotoState('Dying');
-	PlaySound(sound'BITNo');
+	PlaySound(Sound'UTronVoice.Bit.BITno');
 	TweenAnim('No', 0.05);
 }
 
@@ -220,7 +220,7 @@ wander:
 	if ( FRand() < 0.5 )
 		PlayCall();
 	TweenAnim('Yes', 0.5);
-	//PlaySound(sound'BITYes');
+	//PlaySound(Sound'UTronVoice.Bit.BITyes');
 	MoveTo(GoalActor.Location);
 	If ( VSize(Location - GoalActor.Location) < 100 )
 		Destroy();
@@ -251,7 +251,7 @@ wander:
 	if ( FRand() < 0.2 )
 	{
 		TweenAnim('Yes',0.5);
-		//PlaySound(sound'BITYes');
+		//PlaySound(Sound'UTronVoice.Bit.BITyes');
 		PlayCall();
 	Angle += 1.0484; //2*3.1415/6;
 	Destination.X = CircleCenter.X - CircleRadius * Sin(Angle);
@@ -281,13 +281,13 @@ State Dying
 		newRot.Roll = 0;
 		If ( FRand() < 10.5 )
 			TweenAnim('No', 0.2);
-			PlaySound(sound'BITNo');
+			PlaySound(Sound'UTronVoice.Bit.BITno');
 		//else
 
 		If ( FRand() < 5.3 )
 
 		TweenAnim('No', 0.2);
-		PlaySound(sound'BITNo');
+		PlaySound(Sound'UTronVoice.Bit.BITno');
 		SetRotation(newRot);
 		SetPhysics(PHYS_None);
 		SetTimer(2.0, True);
@@ -323,7 +323,7 @@ simulated function Timer()
           {
                If (i != Instigator && I.Health >0)
                {
-                   if(GoalActor==none || vsize(i.location-location)< vsize(ci.location-location))
+                   if(GoalActor==none || vsize(i.location-location)< vsize(GoalActor.location-location))
                       	   GoalActor=i;
 		    log("found a target"$i);
                       Seeking = I;

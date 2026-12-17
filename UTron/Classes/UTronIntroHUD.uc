@@ -1,93 +1,84 @@
-//=============================================================================
-// UTronIntroHUD
-//=============================================================================
-
+// ====================================================================
+//  UTron.UTronIntroHUD
+//  Clean v2.0 Intro Logo HUD (plays SFXLogo once, zero per-frame audio flood).
+// ====================================================================
 class UTronIntroHUD extends CHNullHud;
 
+#exec OBJ LOAD FILE=..\Sounds\UTronMedia1.uax PACKAGE=UTronMedia1
+#exec TEXTURE IMPORT NAME=UTNLogo11 FILE=..\UTronMenu\Textures\UTNLogo11.pcx MIPS=OFF FLAGS=2
+#exec TEXTURE IMPORT NAME=UTNLogo22 FILE=..\UTronMenu\Textures\UTNLogo22.pcx MIPS=OFF FLAGS=2
+#exec TEXTURE IMPORT NAME=UTNLogo33 FILE=..\UTronMenu\Textures\UTNLogo33.pcx MIPS=OFF FLAGS=2
 
-#exec TEXTURE IMPORT NAME=UTNLogo11 FILE=..\UTronMenu\Textures\UTNLogo11.pcx MIPS=OFF FLAGS=2 
-#exec TEXTURE IMPORT NAME=UTNLogo22 FILE=..\UTronMenu\Textures\UTNLogo22.pcx MIPS=OFF FLAGS=2 
-#exec TEXTURE IMPORT NAME=UTNLogo33 FILE=..\UTronMenu\Textures\UTNLogo33.pcx MIPS=OFF FLAGS=2 
+var float LogoFadeTime, OldScale;
+var float Scale, Scale256, Scale128, XO, YO;
+var bool bPlayedLogoSound;
 
-
-var	float		LogoFadeTime, OldScale;
-var	float		Scale, Scale256, Scale128, XO, YO;
-
-function PreRender( Canvas C )
+simulated function PostBeginPlay()
 {
-	//if (Level.TimeSeconds < 1.5)
-		//C.DrawTile( texture'BlackTexture', C.ClipX, C.ClipY, 0, 0, 256, 256 );
-
-	Super(HUD).PreRender(C);
+    Super.PostBeginPlay();
+    bPlayedLogoSound = False;
 }
 
-function PostRender( canvas Canvas )
+simulated function PreRender(Canvas C)
 {
-	local	color	currentcolor;
-	
-	Scale = Canvas.ClipX / 1024;
-
-	if (Scale != OldScale)
-	{
-		OldScale = Scale;
-		Scale256 = 256 * Scale;
-		Scale128 = 128 * Scale;
-		XO = Canvas.ClipX / 2;
-		YO = Canvas.ClipY / 2 - Scale128;
-	}
-
-	currentcolor = Canvas.DrawColor;
-	Canvas.Style = ERenderStyle.STY_Translucent;
-	//Canvas.DrawColor = WhiteColor * LogoFadeTime;
-	Canvas.DrawColor = HUDColor * LogoFadeTime;
-	Canvas.SetPos(0, 0);
-	Canvas.SetPos(XO - Scale128 - Scale256, YO);
-	Canvas.DrawTile(Texture'UTNLogo11', Scale256, Scale256, 0, 0, 256, 256);
-	Canvas.SetPos(XO - Scale128, YO);
-	Canvas.DrawTile(Texture'UTNLogo22', Scale256, Scale256, 0, 0, 256, 256);
-	Canvas.SetPos(XO + Scale128, YO);
-	Canvas.DrawTile(Texture'UTNLogo33', Scale256, Scale256, 0, 0, 256, 256);
-	Canvas.DrawColor = currentcolor;
-	
-	PlaySound(sound'UTronMedia1.SFX.SFXLogo');
-	
-	Super.PostRender(Canvas);
-	
+    Super(HUD).PreRender(C);
 }
 
-function Tick(float Delta)
+simulated function PostRender(Canvas Canvas)
 {
-	if (LogoFadeTime < 1.0)
-	{
-		LogoFadeTime += Delta / 4;
-		if (LogoFadeTime > 1.0)
-			LogoFadeTime = 1.0;
-	}
+    local color CurrentColor;
 
-	if (ESCFadeTime < 1.0 && Level.TimeSeconds > 3)
-	{
-		ESCFadeTime += Delta / 4;
-		if (ESCFadeTime > 1.0)
-			ESCFadeTime = 1.0;
-	}
+    if (!bPlayedLogoSound)
+    {
+        bPlayedLogoSound = True;
+        if (PlayerOwner != None)
+            PlayerOwner.PlaySound(Sound'UTronMedia1.SFX.SFXLogo', SLOT_Interface, 2.0);
+    }
+
+    Scale = Canvas.ClipX / 1024.0;
+    if (Scale != OldScale)
+    {
+        OldScale = Scale;
+        Scale256 = 256.0 * Scale;
+        Scale128 = 128.0 * Scale;
+        XO = Canvas.ClipX * 0.5;
+        YO = Canvas.ClipY * 0.5 - Scale128;
+    }
+
+    CurrentColor = Canvas.DrawColor;
+    Canvas.Style = ERenderStyle.STY_Translucent;
+    Canvas.DrawColor = HUDColor * LogoFadeTime;
+    Canvas.SetPos(XO - Scale128 - Scale256, YO);
+    Canvas.DrawTile(Texture'UTNLogo11', Scale256, Scale256, 0, 0, 256, 256);
+    Canvas.SetPos(XO - Scale128, YO);
+    Canvas.DrawTile(Texture'UTNLogo22', Scale256, Scale256, 0, 0, 256, 256);
+    Canvas.SetPos(XO + Scale128, YO);
+    Canvas.DrawTile(Texture'UTNLogo33', Scale256, Scale256, 0, 0, 256, 256);
+    Canvas.DrawColor = CurrentColor;
+
+    Super.PostRender(Canvas);
 }
 
-simulated function bool DisplayMessages( canvas C )
+simulated function Tick(float Delta)
 {
-	if ( PlayerPawn(Owner).Player.Console.bTyping )
-		DrawTypingPrompt(C, PlayerPawn(Owner).Player.Console);
+    if (LogoFadeTime < 1.0)
+        LogoFadeTime = FMin(1.0, LogoFadeTime + Delta * 0.25);
 
-	return true;
+    if (ESCFadeTime < 1.0 && Level.TimeSeconds > 3.0)
+        ESCFadeTime = FMin(1.0, ESCFadeTime + Delta * 0.25);
+}
+
+simulated function bool DisplayMessages(Canvas C)
+{
+    if (PlayerPawn(Owner) != None && PlayerPawn(Owner).Player != None
+        && PlayerPawn(Owner).Player.Console != None && PlayerPawn(Owner).Player.Console.bTyping)
+    {
+        DrawTypingPrompt(C, PlayerPawn(Owner).Player.Console);
+    }
+    return True;
 }
 
 defaultproperties
 {
-      LogoFadeTime=0.000000
-      OldScale=0.000000
-      Scale=0.000000
-      Scale256=0.000000
-      Scale128=0.000000
-      XO=0.000000
-      YO=0.000000
-      ESCMessage="Press ESC to start new simulation."
+    ESCMessage="Press ESC to enter the UTron Game Grid."
 }

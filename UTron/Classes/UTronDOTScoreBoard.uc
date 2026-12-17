@@ -170,7 +170,7 @@ function ShowScores( canvas Canvas )
     DrawHeader(Canvas);
         
     PRI=pawn(owner).playerreplicationinfo;
-    HRI=utronTournamentPlayer(owner).HRI;
+    if (UTronTournamentPlayer(Owner) != None) HRI = UTronTournamentPlayer(Owner).HRI;
     CanvasFont = Canvas.Font;
     Canvas.Font = MyFonts.GetBigFont(Canvas.ClipX);
 

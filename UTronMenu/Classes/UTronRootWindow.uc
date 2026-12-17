@@ -19,28 +19,22 @@ class UTronRootWindow extends UMenuRootWindow;  //UWindowRootWindow
 #exec TEXTURE IMPORT NAME=MouseWait FILE=Textures\MouseWait.pcx GROUP="Icons" FLAGS=2 MIPS=OFF		
 */
 		
-var	UTronMenuBar MenuBar;
-var	UTronStatusBar StatusBar;
-
-
-var Font BetaFont;
+var	UTronMenuBar UTronBar;
 //var bool bShowUTron;			
 var config string TeamChanger;	
 var bool bCursorSet;
 
 function Created() 
 {
-	Super.Created();
+	Super(UWindowRootWindow).Created();
 
-	StatusBar = UTronStatusBar(CreateWindow(class'UTronMenu.UTronStatusBar', 50, 0, 500, 16));//0, 0, 50, 16)); 
-	//StatusBar.HideWindow();
+	StatusBar = UMenuStatusBar(CreateWindow(class'UTronMenu.UTronStatusBar', 50, 0, 500, 16));
 	ResolutionChanged(WinWidth, WinHeight);
 
-	MenuBar = UTronMenuBar(CreateWindow(class'UTronMenu.UTronMenuBar', 50, 0, 500, 16));//50, 0, 500, 16));
+	UTronBar = UTronMenuBar(CreateWindow(class'UTronMenu.UTronMenuBar', 50, 0, 500, 16));
 	ResolutionChanged(WinWidth, WinHeight);
 	
 	BetaFont = Font(DynamicLoadObject("UWindowFonts.UTFont40", class'Font'));
-	//BetaFont = Font(DynamicLoadObject("UTronFonts.", class'Font'));
 	Resized();
 }
 
@@ -74,7 +68,10 @@ function Paint(Canvas C, float MouseX, float MouseY)
 
 		if (Console.bBlackOut)
 			return;
-		BG=class<TeamChanger>(Dynamicloadobject(TeamChanger, class'class'));
+		if (TeamChanger != "")
+			BG=class<TeamChanger>(Dynamicloadobject(TeamChanger, class'class'));
+		if (BG == None)
+			return;
 
 
 		W = WinWidth / 4;
@@ -112,25 +109,30 @@ function Paint(Canvas C, float MouseX, float MouseY)
 
 function Resized()
 {
+	Super(UWindowRootWindow).Resized();
+	if (UTronBar != None)
+	{
+		UTronBar.WinLeft = 0;
+		UTronBar.WinTop = 0;
+		UTronBar.WinWidth = WinWidth;
+		UTronBar.WinHeight = 16;
+	}
+	ResolutionChanged(WinWidth,WinHeight);
 	
-	Super.Resized();
-	MenuBar.WinLeft = 0;;
-	MenuBar.WinTop = 0;
-	MenuBar.WinWidth = WinWidth;;
-	MenuBar.WinHeight = 16;
-	ResolutionChanged(WinWidth,WinHeight);//one line to resize the menu bar to scale, man it took forever to find this ;-)
-	
-	StatusBar.WinLeft = 0;
-	StatusBar.WinTop = WinHeight;// - StatusBar.WinHeight;
-	StatusBar.WinWidth = WinWidth;
-	StatusBar.WinHeight = 16;
-	ResolutionChanged(WinWidth,WinHeight);//one line to resize the menu bar to scale, man it took forever to find this ;-)
-	
+	if (StatusBar != None)
+	{
+		StatusBar.WinLeft = 0;
+		StatusBar.WinTop = WinHeight - StatusBar.WinHeight;
+		StatusBar.WinWidth = WinWidth;
+		StatusBar.WinHeight = 16;
+	}
+	ResolutionChanged(WinWidth,WinHeight);
 }
 
 function DoQuitGame()
 {
-	MenuBar.SaveConfig();
+	if (UTronBar != None)
+		UTronBar.SaveConfig();
 	if ( GetLevel().Game != None )
 	{
 		GetLevel().Game.SaveConfig();
@@ -149,10 +151,10 @@ function CloseActiveWindow()
 
 defaultproperties
 {
-      MenuBar=None
+      UTronBar=None
       StatusBar=None
       BetaFont=None
-      TeamChanger=""
+      TeamChanger="UTronMenu.UTronTeamAlpha"
       bCursorSet=False
       LookAndFeelClass="UTronMenu.UTronLookAndFeelAlpha"
 }

@@ -4,11 +4,13 @@
 
 //=============================================================================
 // projectile mesh
-#exec mesh IMPORT MESH=DiscProj ANIVFILE=MODELS\pickup_a.3d DATAFILE=MODELS\pickup_d.3d X=0 Y=0 Z=0
+#exec OBJ LOAD FILE=..\Textures\UTrondiscs.utx PACKAGE=UTrondiscs
+#exec mesh IMPORT MESH=DiscProj ANIVFILE=MODELS\DiscProj_a.3d DATAFILE=MODELS\DiscProj_d.3d X=0 Y=0 Z=0
 #exec mesh ORIGIN MESH=DiscProj X=0 Y=40 Z=30
-#exec mesh SEQUENCE MESH=DiscProj SEQ=All                      STARTFRAME=0 NUMFRAMES=2
+#exec mesh SEQUENCE MESH=DiscProj SEQ=All STARTFRAME=0 NUMFRAMES=2
+#exec MESHMAP NEW MESHMAP=DiscProj MESH=DiscProj
 #exec MESHMAP SCALE MESHMAP=DiscProj X=0.02 Y=0.02 Z=0.04
-#exec MESHMAP SETTEXTURE MESHMAP=DiscProj NUM=1 TEXTURE=metalDisc_01
+#exec MESHMAP SETTEXTURE MESHMAP=DiscProj NUM=1 TEXTURE=UTrondiscs.Base.metalDisc_01
 
 //#exec OBJ LOAD FILE=..\Sounds\UTronMedia.uax PACKAGE=UTronMedia
 class DiscFlying extends Projectile;
@@ -188,7 +190,7 @@ simulated function dotrail(float deltatime)
         if(b!=none)
            {
              b.multiskins[1]=multiskins[1];
-             b.fade( counter*(trailsize/vsize(velocity))); //prefade
+             if (VSize(velocity) > 1.0) b.fade(counter * (trailsize / VSize(velocity))); //prefade
            }
 
         traildist=vsize(Segment_location-Location);
@@ -278,6 +280,7 @@ simulated function Tick(float deltatime)
      }
     }
 
+  if (bswooping && playerpawn(instigator) == None) bswooping = false;
   if(bswooping)
     {
       steer=rot(0,0,0);
@@ -403,7 +406,7 @@ simulated function ProcessTouch( Actor Other, Vector HitLocation )
       if( Other.IsA('Pawn') )
       {
         p = pawn(Other);
-        if( p.Weapon.IsA('DeadlyDisc') && p.Weapon.IsInState('Blocking') )
+        if( p.Weapon != None && p.Weapon.IsA('DeadlyDisc') && p.Weapon.IsInState('Blocking') )
         {
          // log("past first block test");
           setlocation(oldlocation); //test to prevent bad blocks in netplay;
@@ -619,6 +622,7 @@ simulated function Timer()
   {
     local rotator dest;
 
+    if (Owner == None || Owner.bDeleteMe) { Destroy(); return; }
     dest = rotator(Normal(Owner.Location-Location));
     SetRotation(dest);
     // speed up turn rate when in close to avoid orbit traps

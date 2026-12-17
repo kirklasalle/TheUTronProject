@@ -84,7 +84,7 @@ function bool InternalOnClick(GUIComponent Sender)
     else if (Sender == b_ArcadeClassic)
     {
         // Launch UTron Arcade Classic Match (90-Degree Light Cycles & Recognizers)
-        PlayerOwner().ClientTravel("ONS-Torlan?Game=UTron2004.UTronDiscArena?Mutator=UTron2004.UTronMutator", TRAVEL_Absolute, false);
+        PlayerOwner().ClientTravel("ONS-Torlan?Game=UTron2004.UTronArcadeClassic?Mutator=UTron2004.UTronMutator", TRAVEL_Absolute, false);
         Controller.CloseAll(false, true);
         return true;
     }

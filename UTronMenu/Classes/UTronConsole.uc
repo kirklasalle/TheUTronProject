@@ -70,7 +70,8 @@ event bool KeyEvent( EInputKey Key, EInputAction Action, FLOAT Delta )
 			bQuickKeyEnable = False;
 			LaunchUWindow();
 			bLocked = True;
-			UMenuRootWindow(Root).MenuBar.HideWindow();
+			if (UTronRootWindow(Root) != None && UTronRootWindow(Root).UTronBar != None)
+				UTronRootWindow(Root).UTronBar.HideWindow();
 			ManagerMenu = ManagerWindowStub(Root.CreateWindow(class<UWindowWindow>(DynamicLoadObject(ManagerWindowClass, Class'Class')), 100, 100, 200, 200, Root, True));
 			return true;
 		}
@@ -78,8 +79,8 @@ event bool KeyEvent( EInputKey Key, EInputAction Action, FLOAT Delta )
 		bLocked = False;
 		bQuickKeyEnable = False;
 		LaunchUWindow();
-		if (UTronRootWindow(Root) != None && UTronRootWindow(Root).MenuBar != None)
-			UTronRootWindow(Root).MenuBar.ShowWindow();
+		if (UTronRootWindow(Root) != None && UTronRootWindow(Root).UTronBar != None)
+			UTronRootWindow(Root).UTronBar.ShowWindow();
 		return true;
 	}
 	return Super.KeyEvent(Key, Action, Delta );
@@ -151,7 +152,7 @@ function LaunchUWindow()
 	if( !bQuickKeyEnable &&
 	    ( Left(Viewport.Actor.Level.GetLocalURL(), 10) ~= "UTronIntro" ||
 	      Left(Viewport.Actor.Level.GetLocalURL(), 9) ~= "utcredits") )
-		Viewport.Actor.ClientTravel( "?UTronEntry", TRAVEL_Absolute, False );
+		Viewport.Actor.ClientTravel( "?entry", TRAVEL_Absolute, False );
 
 	if (bShowMessage)
 	{
@@ -238,8 +239,8 @@ function LoadGame()
 	// Create load game dialog.
 	bNoDrawWorld = True;
 	bLocked = True;
-	//UMenuRootWindow(Root).MenuBar.HideWindow();
-	UTronRootWindow(Root).MenuBar.HideWindow();
+	if (UTronRootWindow(Root) != None && UTronRootWindow(Root).UTronBar != None)
+		UTronRootWindow(Root).UTronBar.HideWindow();
 
 	// Go to the slot window.
 	Root.CreateWindow(Class<UWindowWindow>(DynamicLoadObject(SlotWindowType, class'Class')), 100, 100, 200, 200, Root, True);
@@ -349,7 +350,8 @@ exec function ShowObjectives()
 		{
 			bLocked = True;
 			bNoDrawWorld = True;
-			UMenuRootWindow(Root).MenuBar.HideWindow();
+			if (UTronRootWindow(Root) != None && UTronRootWindow(Root).UTronBar != None)
+				UTronRootWindow(Root).UTronBar.HideWindow();
 			LaunchUWindow();
 			Root.CreateWindow(class<UWindowWindow>(DynamicLoadObject("UTMenu.InGameObjectives", class'Class')), 100, 100, 100, 100);
 		}
@@ -362,16 +364,16 @@ event ConnectFailure( string FailCode, string URL )
 	local string Server;
 	local UTronPasswordWindow W;
 
-	if(FailCode == "NEEDPW")
+	if (FailCode == "NEEDPW" && InStr(URL, "/") > 0)
 	{
 		Server = Left(URL, InStr(URL, "/"));
-		for(i=0; i<10; i++)
+		for (i = 0; i < 10; i++)
 		{
 			j = InStr(SavedPasswords[i], "=");
-			if(Left(SavedPasswords[i], j) == Server)
+			if (j > 0 && Left(SavedPasswords[i], j) == Server)
 			{
 				Viewport.Actor.ClearProgressMessages();
-				Viewport.Actor.ClientTravel(URL$"?password="$Mid(SavedPasswords[i], j+1), TRAVEL_Absolute, false);
+				Viewport.Actor.ClientTravel(URL $ "?password=" $ Mid(SavedPasswords[i], j + 1), TRAVEL_Absolute, false);
 				return;
 			}
 		}
@@ -433,7 +435,8 @@ exec function MenuCmd(int Menu, int Item)
 	LaunchUWindow();
 	if(!bCreatedRoot)
 		CreateRootWindow(None);
-	UTronRootWindow(Root).MenuBar.MenuCmd(Menu, Item);
+	if (UTronRootWindow(Root) != None && UTronRootWindow(Root).UTronBar != None)
+		UTronRootWindow(Root).UTronBar.MenuCmd(Menu, Item);
 }
 
 function StartTimeDemo()

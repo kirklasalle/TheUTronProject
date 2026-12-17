@@ -95,7 +95,7 @@ simulated function SpawnEffects()
 {
 	 local WarExplosion W;
 
-	 W.RemoteRole = ROLE_None;
+	 if (W != None) W.RemoteRole = ROLE_None;
 }
 
 defaultproperties

@@ -1,38 +1,42 @@
-//=============================================================================
-// UTIntro.
-//=============================================================================
+// ====================================================================
+//  UTron.UTronIntro
+//  Clean v2.0 Boot Intro Gametype (spawns UTron.Tron safely, zero Accessed None).
+// ====================================================================
 class UTronIntro extends UTIntro;
 
-
-event playerpawn Login
+event PlayerPawn Login
 (
     string Portal,
     string Options,
     out string Error,
-    class<playerpawn> SpawnClass
+    class<PlayerPawn> SpawnClass
 )
 {
     local PlayerPawn NewPlayer;
     local SpectatorCam Cam;
 
-    // Don't allow player to be a spectator
-    //if( !SpawnClass.Default.bCollideActors )
-    SpawnClass = class<PlayerPawn>(DynamicLoadObject("UTron.Bit", class'Class'));
+    SpawnClass = class'UTron.Tron';
 
-    bRatedGame = true;
+    bRatedGame = True;
     NewPlayer = Super(TournamentGameInfo).Login(Portal, Options, Error, SpawnClass);
-    bRatedGame = false;
-    NewPlayer.bHidden = True;
+    bRatedGame = False;
 
-    foreach AllActors(class'SpectatorCam', Cam)
-        NewPlayer.ViewTarget = Cam;
+    if (NewPlayer != None)
+    {
+        NewPlayer.bHidden = True;
+        foreach AllActors(class'SpectatorCam', Cam)
+        {
+            NewPlayer.ViewTarget = Cam;
+            break;
+        }
+    }
 
     return NewPlayer;
 }
 
 defaultproperties
 {
-      GameUMenuType="UTronMenu.UTronGameMenu"
-      MultiplayerUMenuType="UTronMenu.UTronMultiplayerMenu"
-      HUDType=Class'UTron.UTronIntroHUD'
+    GameUMenuType="UTronMenu.UTronGameMenu"
+    MultiplayerUMenuType="UTronMenu.UTronMultiplayerMenu"
+    HUDType=Class'UTron.UTronIntroHUD'
 }

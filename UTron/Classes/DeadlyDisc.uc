@@ -71,7 +71,9 @@ class DeadlyDisc extends UTronTournamentWeapon;
 
 
 //====World Mesh===================================
-#exec MESH IMPORT MESH=DiscPickup ANIVFILE=MODELS\pickup_a.3d DATAFILE=MODELS\pickup_d.3d X=0 Y=0 Z=0
+#exec MESH IMPORT MESH=DiscPickup ANIVFILE=MODELS\DiscPickup_a.3d DATAFILE=MODELS\DiscPickup_d.3d X=0 Y=0 Z=0
+
+#exec MESHMAP NEW MESHMAP=DiscPickup MESH=DiscPickup
 #exec MESH ORIGIN MESH=DiscPickup X=-300 Y=64 Z=0 Roll=64 Yaw=-30
 #exec MESH SEQUENCE MESH=DiscPickup SEQ=All                      STARTFRAME=0 NUMFRAMES=2
 #exec MESH SEQUENCE MESH=DiscPickup SEQ=pickup                   STARTFRAME=0 NUMFRAMES=2
@@ -82,7 +84,7 @@ class DeadlyDisc extends UTronTournamentWeapon;
 #exec TEXTURE IMPORT NAME=GreenDisc_01 FILE=Textures\GreenDisc_01.PCX GROUP=Skins TLOD=30
 #exec TEXTURE IMPORT NAME=YellowDisc_01 FILE=Textures\YellowDisc_01.PCX GROUP=Skins TLOD=30
 #exec TEXTURE IMPORT NAME=metalDisc_02 FILE=Textures\metalDisc_02.PCX GROUP=Skins TLOD=30
-#exec TEXTURE IMPORT NAME=metalDisc_01 FILE=Textures\metalDisc_01.PCX GROUP=Skins TOD=30
+#exec TEXTURE IMPORT NAME=metalDisc_01 FILE=Textures\metalDisc_01.PCX GROUP=Skins TLOD=30
 
 #exec MESHMAP SETTEXTURE MESHMAP=DiscPickup NUM=1 TEXTURE=RedDisc_01
 #exec MESHMAP SETTEXTURE MESHMAP=DiscPickup NUM=1 TEXTURE=BlueDisc_01
@@ -854,7 +856,7 @@ simulated state ClientFiring
                case 4: PlayAnim( 'Attack4', 2.0 * FireAdjust, 0.05 ); break;
               }
 
-	 PlayerPawn(Owner).PlaySound(ThrowSound, SLOT_None, 2.7*PlayerPawn(Owner).SoundDampening);
+	 if (PlayerPawn(Owner) != None) PlayerPawn(Owner).PlaySound(ThrowSound, SLOT_None, 2.7*PlayerPawn(Owner).SoundDampening);
 
 	 }
      }
@@ -886,10 +888,12 @@ simulated function altfire(float F)
 
 simulated function bool clientaltfire(float value)
 {
+	return false;
 }
 
 simulated function bool clientfire(float value)
 {
+	return false;
 }
 
 
@@ -943,7 +947,7 @@ if(bDebug)log("**disc** playing cock back anim in catching state");
      case 4: PlayAnim( 'Catch4', 2.0 * FireAdjust, 0.3 ); break;
    }
 
- PlayerPawn(Owner).PlaySound(CatchingSound, SLOT_None, 2.7*PlayerPawn(Owner).SoundDampening);
+ if (PlayerPawn(Owner) != None) PlayerPawn(Owner).PlaySound(CatchingSound, SLOT_None, 2.7*PlayerPawn(Owner).SoundDampening);
  //Owner.PlayOwnedSound(CatchingSound, SLOT_Misc, 1.7*Pawn(Owner).SoundDampening,,,);//test
  finishanim();
  ThirdPersonScale=default.ThirdPersonScale;
@@ -1004,14 +1008,14 @@ defaultproperties
       locklevel=0
       locklevel2=0
       crosses(0)=Texture'UTron.UTronXhair003_lvl01'
-      crosses(1)=Texture'UTron.UTronXhair003_lvl01'
-      crosses(2)=Texture'UTron.UTronXhair003_lvl01'
-      crosses(3)=Texture'UTron.UTronXhair003_lvl01'
-      crosses(4)=Texture'UTron.UTronXhair003_lvl01'
-      crosses(5)=Texture'UTron.UTronXhair003_lvl01'
-      crosses(6)=Texture'UTron.UTronXhair003_lvl01'
-      crosses(7)=Texture'UTron.UTronXhair003_lvl01'
-      crosses(8)=Texture'UTron.UTronXhair003_lvl01'
+      crosses(1)=Texture'UTron.UTronXhair003_lvl02'
+      crosses(2)=Texture'UTron.UTronXhair003_lvl03'
+      crosses(3)=Texture'UTron.UTronXhair003_lvl04'
+      crosses(4)=Texture'UTron.UTronXhair003_lvl05'
+      crosses(5)=Texture'UTron.UTronXhair003_lvl06'
+      crosses(6)=Texture'UTron.UTronXhair003_lvl07'
+      crosses(7)=Texture'UTron.UTronXhair003_lvl08'
+      crosses(8)=Texture'UTron.UTronXhair003_lvl09'
       crosses(9)=None
       crosses(10)=None
       TeamProjSkins(0)=Texture'UTronDiscs.Base.RedDisc_01'

@@ -15,9 +15,21 @@ class GuardStaff extends UTronTournamentWeapon;
 #exec mesh import mesh=GuardStaff anivfile=Models\GuardStaff_a.3d datafile=Models\GuardStaff_d.3d x=0 y=0 z=0 mlod=0
 #exec mesh origin mesh=GuardStaff x=-50 y=0 z=0 PITCH=64 YAW=-64
 #exec mesh sequence mesh=GuardStaff seq=All startframe=0 numframes=1
-
 #exec meshmap new meshmap=GuardStaff mesh=GuardStaff
-#exec meshmap scale meshmap=GuardStaff x=0.13923 y=0.13923 z=0.27846   
+#exec meshmap scale meshmap=GuardStaff x=0.13923 y=0.13923 z=0.27846
+
+#exec MESH IMPORT MESH=GuardStick1st ANIVFILE=MODELS\stick_a.3d DATAFILE=MODELS\stick_d.3d X=0 Y=0 Z=0
+#exec MESH ORIGIN MESH=GuardStick1st X=0 Y=0 Z=0 ROLL=64 PITCH=64
+#exec MESH SEQUENCE MESH=GuardStick1st SEQ=All         STARTFRAME=0   NUMFRAMES=302
+#exec MESH SEQUENCE MESH=GuardStick1st SEQ=DownSwing   STARTFRAME=0   NUMFRAMES=23
+#exec MESH SEQUENCE MESH=GuardStick1st SEQ=cross2right STARTFRAME=24  NUMFRAMES=19
+#exec MESH SEQUENCE MESH=GuardStick1st SEQ=cross2left  STARTFRAME=44  NUMFRAMES=17
+#exec MESH SEQUENCE MESH=GuardStick1st SEQ=horzcopter  STARTFRAME=161 NUMFRAMES=79
+#exec MESHMAP NEW MESHMAP=GuardStick1st MESH=GuardStick1st
+#exec MESHMAP SCALE MESHMAP=GuardStick1st X=0.1 Y=0.1 Z=0.2
+#exec TEXTURE IMPORT NAME=Staff_01 FILE=Textures\Staff_01.pcx GROUP=Skins FLAGS=2
+#exec MESHMAP SETTEXTURE MESHMAP=GuardStick1st NUM=0 TEXTURE=Staff_01 TLOD=30
+#exec MESHMAP SETTEXTURE MESHMAP=GuardStaff NUM=0 TEXTURE=Staff_01 TLOD=30   
 
 // Customisation variables
 
@@ -70,7 +82,7 @@ function MeleeFire(bool bPrimary)
     foreach TraceActors(class'Actor', Other, HitLocation, HitNormal, EndTrace, Start, PriArea)
     {
       // Don't damage self
-      if ((Other != Owner) || (Other != self))
+      if ((Other != Owner) && (Other != self))
         Other.TakeDamage(Damage, Pawn(Owner), HitLocation, Recoil * X, MyDamageType);
       // Spawn sparks, but not on players or dead bodies
       if (!Other.bIsPawn && !Other.IsA('Carcass'))
@@ -210,7 +222,7 @@ state Active
   {
     bChangeWeapon = false;
     // Switch to 3rd person if not in 3rd person already
-    PlayerPawn(Owner).bBehindView = True;
+    if (HasAnim('DownSwing')) PlayAnim('DownSwing', 1.2, 0.05);
     // If a bot's using this weapon, update their MeleeRange
     if (Owner.IsA('Bot'))
     {

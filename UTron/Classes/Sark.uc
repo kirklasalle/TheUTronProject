@@ -58,7 +58,7 @@ class Sark extends UTronTournamentPlayer;
 #exec MESH SEQUENCE MESH=Sark SEQ=StillLgFr                STARTFRAME=462 NUMFRAMES=15 Rate=15 Group=Waiting
 #exec MESH SEQUENCE MESH=Sark SEQ=StillSm                  STARTFRAME=477 NUMFRAMES=10 Rate=15
 #exec MESH SEQUENCE MESH=Sark SEQ=StrafeL                  STARTFRAME=487 NUMFRAMES=15 Rate=15  Group=MovingFire
-#exec MESH SEQUENCE MESH=Sark SEQ=StarfeR                  STARTFRAME=502 NUMFRAMES=10 Rate=15  Group=MovingFire
+#exec MESH SEQUENCE MESH=Sark SEQ=StrafeR                  STARTFRAME=502 NUMFRAMES=10 Rate=15  Group=MovingFire
 #exec MESH SEQUENCE MESH=Sark SEQ=SwimSm                   STARTFRAME=512 NUMFRAMES=15 Rate=15 Group=Swimming
 #exec MESH SEQUENCE MESH=Sark SEQ=SwimLg                   STARTFRAME=527 NUMFRAMES=15 Rate=15 Group=Swimming
 #exec MESH SEQUENCE MESH=Sark SEQ=Taunt1                   STARTFRAME=542 NUMFRAMES=25 Rate=15 Group=Gesture

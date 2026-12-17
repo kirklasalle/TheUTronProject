@@ -1,4 +1,4 @@
-﻿// ====================================================================
+// ====================================================================
 //  Class:  UTron.UTronArcadeGame
 //  Parent: Botpack.DeathMatchPlus
 //
@@ -47,9 +47,6 @@ var localized string OutOfLivesMessage;
 var localized string NextPLayerMessage;
 var localized string PlayAgainMessage;
 
-var localized string LeftMessage;
-var localized string EnteredMessage;
-
 var pawn waiter;
 var HiScoreReplicationInfo HRI;
 var GPMaster GPM; // for games that use GP AI
@@ -73,11 +70,11 @@ function bool HandleEnergyChange(int delta, pawn subject, bool bSafe)
 
  if(newnrg<=0 && (delta <0))
    {
-      subject.TakeDamage(delta,none,vect(0,0,0),vect(0,0,0),'none'); // use our own damage type maybe?
+      subject.TakeDamage(-delta, none, vect(0,0,0), vect(0,0,0), 'none'); // use our own damage type maybe?
       return(subject.Health >0 );
    }
 
-  subject.Health = clamp(nowNRG,0,maxNRG);  //subject.Health = clamp(nowhealth,0,maxNRG);
+  subject.Health = clamp(newNRG, 0, maxNRG);  //subject.Health = clamp(nowhealth,0,maxNRG);
   // now slow down subject when energy is low
 
   if(subject.Health < safetymargin)
@@ -130,8 +127,7 @@ event prebeginplay()
     if(GPM == none) GPM=spawn(class'UTron.GPmaster');
     if(GPM!=none) log( "  *Game*  spawned GPM"@GPM);
    }
-  class'Bot'.Default.PlayerReplicationInfoClass = class'UTronArcadePRI';
-  class'Pawn'.Default.PlayerReplicationInfoClass = class'BotUTronArcadePRI';
+  // Per-instance PRI assignment handled in Login / SpawnBot (no global Default mutation)
 }
 
 //================================
@@ -223,7 +219,7 @@ event InitGame( string Options, out string Error )
         StartLives = 3;
     else
         StartLives = Fraglimit;
-    Pointspernewlife = 500;
+    if (PointsPerNewLife <= 0) PointsPerNewLife = 500;
 }
 
 
@@ -387,18 +383,17 @@ function bool RestartPlayer( pawn aPlayer )
             else
                 aPlayer.bHidden = true;
             aPlayer.PlayerRestartState = 'PlayerSpectating';
-            PP.SetProgressMessage(NextPlayerMessage,1);
-            log(" *game* restarting player as spectator " $UAPRI.playername);
+            PP = PlayerPawn(aPlayer);
+            if (PP != None)
+                PP.SetProgressMessage(NextPlayerMessage,1);
         }
         else
         {
-            log("PP.SetProgressMessage(PlayagainMessage,1);");
-            PP.SetProgressMessage(PlayagainMessage,1);
-            log("startSpot.PlayTeleportEffect(aPlayer, true);");
+            PP = PlayerPawn(aPlayer);
+            if (PP != None)
+                PP.SetProgressMessage(PlayagainMessage,1);
             startSpot.PlayTeleportEffect(aPlayer, true);
-            log(" aPlayer.SetCollision( true, true, true );");
             aPlayer.SetCollision( true, true, true );
-            log("AddDefaultInventory(aPlayer);");
             AddDefaultInventory(aPlayer);
         }
     }
@@ -477,7 +472,8 @@ function pawn LetInNextPlayer()
      WaitingTimer=WaitTimeout;
    }
 
- return(pawn(oldest.owner));
+ if (oldest != None) return Pawn(oldest.Owner);
+    return None;
 
 }
 
@@ -545,39 +541,19 @@ function bool NeedPlayers()
 }
 
 
-function PlayTeleportEffect( actor Incoming, bool bOut, bool bSound)
+function PlayTeleportEffect(actor Incoming, bool bOut, bool bSound)
 {
     local UTronSpawnEffect PTE;
-    local vector PauseHere;
-    local Pawn playerpawn;
 
-    if ( bRequireReady && (Countdown > 0) )
+    if (bRequireReady && Countdown > 0)
         return;
-
-    if ( Incoming.bIsPawn && (Incoming.Mesh != None) )
+    if (Incoming != None && Incoming.bIsPawn && Incoming.Mesh != None && bSound)
     {
-        if ( bSound )
+        PTE = Spawn(class'UTronSpawnEffect', Incoming, , Incoming.Location, Incoming.Rotation);
+        if (PTE != None)
         {
-            PTE = Spawn(class'UTronSpawnEffect',Incoming,, Incoming.Location, Incoming.Rotation);
             PTE.Initialize(Pawn(Incoming), bOut);
-            GotoState ('PauseMovement');//need to pause movement until effect finishes
-	    //if( FRand() < 10.0 )
-            PTE.PlaySound(sound'UTronMedia.SFXspawn',, 10.0);
-            //else
-            //PTE.PlaySound(sound'UTronMedia.ARCADESFXspawn',, 10.0);
-	    playerpawn = Pawn(Owner);
-
-    		PauseHere = Owner.Location;
-    		PauseHere = vect(0, 0, 0);
-    		playerPawn.Acceleration = PauseHere;
-    		playerPawn.Velocity = PauseHere;
-    		playerPawn.bAnimFinished = true;
-    		playerPawn.bAnimLoop = false;
-    		playerPawn.AnimRate = 0.0;
-    		playerPawn.SetRotation(rotator(PauseHere));
-    		playerPawn.SetLocation(PauseHere);
-    		SetTimer(3.0,true);
-    		GotoState('');
+            PTE.PlaySound(Sound'UTronMedia1.SFX.SFXspawn', , 10.0);
         }
     }
 }
@@ -817,12 +793,12 @@ function scorepoints(pawn killer, int points)
     if(UTronArcadePRI(killer.PlayerReplicationInfo).lastscore%pointspernewlife > killer.playerreplicationinfo.score%PointsPernewLife)
      {
       UTronArcadePRI(killer.PlayerReplicationInfo).lives ++;
-      TournamentPlayer(killer).clientplaysound(Sound'Botpack.Pickups.UTHealth',true,true);
+      if (TournamentPlayer(killer) != None) TournamentPlayer(killer).ClientPlaySound(Sound'Botpack.Pickups.UTHealth',true,true);
        // make sound configurable ?
        //UTronMedia1.SFX.SFXGeneric02 or UTronMedia1.Arcade.ARCADESFXSpawn for new life sound
 
        // display a message or something here....
-       Pawn(Owner).ClientMessage("New Life Earned!",'CriticalEvent');
+       if (PlayerPawn(killer) != None) PlayerPawn(killer).ClientMessage("New Life Earned!",'CriticalEvent');
      }
      UTronArcadePRI(killer.PlayerReplicationInfo).lastscore = killer.playerreplicationinfo.score;
   }

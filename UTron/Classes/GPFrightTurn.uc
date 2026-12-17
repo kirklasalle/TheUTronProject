@@ -12,7 +12,7 @@ function float evaluate()
 {
    calls ++;
   if(mypawn.isa('GPCyclebot')) GPcyclebot(mypawn).rights ++;
- // log(" **************** Right turn !!! *********************");
+  return 0.0;
 }
 
 defaultproperties

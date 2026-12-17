@@ -77,7 +77,7 @@ if ($compileExit -ne 0 -or !$success.Success -or !(Test-Path -LiteralPath (Join-
 }
 
 # Add ServerPackages to Server INI
-$srvIni = $buildIni -replace '\[Engine\.GameEngine\]', "[Engine.GameEngine]`r`nServerPackages=UTron`r`nServerPackages=UTronPawns`r`nServerPackages=UTronMedia`r`nServerPackages=UTronMenu`r`nServerPackages=UTronBrowser"
+$srvIni = $buildIni -replace '\[Engine\.GameEngine\]', "[Engine.GameEngine]`r`nServerPackages=UTron`r`nServerPackages=UTronMedia`r`nServerPackages=UTronMenu`r`nServerPackages=TronSkins`r`nServerPackages=SarkSkins`r`nServerPackages=FlynnSkins`r`nServerPackages=GuardSkins"
 [IO.File]::WriteAllText((Join-Path $system 'NetSoakServer.ini'), $srvIni, [Text.Encoding]::ASCII)
 
 # Build isolated windowed client INIs from UTronProject.ini

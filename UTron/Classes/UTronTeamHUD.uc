@@ -36,16 +36,6 @@ class UTronTeamHUD extends UTronHUD Config(UTronProject);
 #exec OBJ LOAD FILE=UTronHUD.utx PACKAGE=UTronHUD
 #exec OBJ LOAD FILE=LadrStatic.utx PACKAGE=Botpack.LadrStatic
 
-var Texture TeamIcon[4];
-var() color TeamColor[4];
-var() color AltTeamColor[4];
-
-var bool DEBUG;
-var class<UTronCriticalEventPlus> UTronTimeMessageClass;
-
-var PlayerPawn Player;
-var FontInfo Fonts;
-var float ScaleX, ScaleY;
 var float TileW, TileH;
 
 // Whether or not Team Beacon is enabled
@@ -93,6 +83,8 @@ simulated function Tick(float Delta)
   
   local PlayerReplicationInfo PRI;
   local TeamBeaconTag s;
+
+  Super.Tick(Delta);
 
   // Don't continue if no PlayerOwner or Team Beacon is turned off
   if (PlayerOwner == None || !bTeamBeacon)
